@@ -231,14 +231,23 @@ tags:
 ## 08. 节点购入后必做的 5 步网络体检 SOP
 
 1. **第 1 步：查 IP 属性与类型**
+
 - 使用 [Ping0.cc](https://ping0.cc/) 确认 IP 属于 DataCenter (机房托管) 还是 Residential (原生住宅 ISP)，查看综合风控数值。
+
 2. **第 2 步：交叉核验风险评分**
+
 - 使用 [Scamalytics](https://scamalytics.com/ip) 查看 Fraud Score 欺诈得分（0-100）。若得分大于 50，极易触发人机验证或拒登。
+
 3. **第 3 步：排查恶意举报案底**
+
 - 使用 [AbuseIPDB](https://www.abuseipdb.com/check/) 查验该 IP 历史上是否有 DDoS 攻击、SSH 爆破或垃圾邮件举报记录。
+
 4. **第 4 步：核对 BGP 路由与上游线路**
+
 - 使用 [BGP.Tools](https://bgp.tools/) 查询 ASN 关系，核对上游是否包含 AS4809 (CN2 GIA)、AS9929 或 CMIN2 等优质线路。
+
 5. **第 5 步：测试国内三网延迟与丢包**
+
 - 使用 [ITDOG](https://www.itdog.cn/) 测试全国电信、联通、移动数百个测试点的真实延迟与去回程路由走向。
 
 ---
