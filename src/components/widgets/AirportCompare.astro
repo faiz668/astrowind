@@ -1,0 +1,333 @@
+---
+// 首页机场展示区（Gemini 融合版 D+F+C）：本月 Top 3 精选直推 + 全部机场
+// 场景 Tab + 轻量筛选对比区。机场数据（价格/流量/线路/带邀请码官网链接）
+// 全部取自唯一数据源 src/data/airports.ts，不再手写；计数从数据长度算。
+import Headline from '~/components/ui/Headline.astro';
+import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
+import { AIRPORTS, getAirportsSortedByMonthlyValue, getGroupCounts, getTop3, type Airport } from '~/data/airports';
+
+// 本月 Top 3 精选：每组取一家的主力；核心优势取自各详情页“核心亮点”。
+const TOP3 = getTop3();
+
+const detailHref = (a: Airport) => `/reviews/airport/${a.slug}/`;
+
+// 对比区默认按折合月价从低到高排列（月付原价、季付÷3、年付÷12），Tab 筛选只隐藏条目、不改顺序：
+// MESL 155÷12≈12.92 / 扬帆云 19.99 / 尔湾云 24.99 / 疾风 24.99 /
+// SSRDOG 105÷3=35.00 /
+// TAG 185÷3≈61.67 / WgetCloud 99.00
+const AIRPORTS_SORTED = getAirportsSortedByMonthlyValue();
+const GROUP_COUNTS = getGroupCounts();
+const AIRPORT_COUNT = AIRPORTS.length;
+---
+
+<!-- 本月 Top 3 精选直推 ******************* -->
+<WidgetWrapper id="top3" containerClass="pb-0 md:pb-0">
+  <Headline title="本月 Top 3 精选直推" subtitle="三家主力先看：合眼缘直接点官网直达，想核对再进详情页。" />
+  <div class="grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-6">
+    {
+      TOP3.map(({ airport: a, pick, advantage }) => (
+        <article class="flex flex-col rounded-xl border-2 border-primary/40 bg-white p-5 shadow-[0_4px_30px_rgba(0,0,0,0.08)] dark:border-primary/50 dark:bg-slate-900">
+          <p class="mb-2 text-xs font-bold tracking-wide text-primary uppercase">{pick}</p>
+          <h3 class="text-xl font-bold">
+            <a href={detailHref(a)} class="hover:text-primary">
+              {a.name}
+            </a>
+          </h3>
+          <p class="mt-2 text-2xl font-bold text-heading">
+            {a.price} <span class="text-base font-semibold text-muted">/ {a.traffic}</span>
+          </p>
+          {(a.monthly || a.billing) && (
+            <p class="mt-1 text-sm font-semibold text-amber-600 dark:text-amber-400">
+              {[a.monthly, a.billing ? `⚠️ ${a.billing}` : null].filter(Boolean).join(' · ')}
+            </p>
+          )}
+          <p class="mt-2 flex-1 text-[15px] leading-relaxed text-muted">{advantage}</p>
+          <div class="mt-4 flex flex-col gap-2 sm:flex-row">
+            <a
+              href={a.officialUrl}
+              target="_blank"
+              rel="sponsored noopener noreferrer"
+              class="btn-primary flex-1 justify-center text-center"
+            >
+              官网直达 →
+            </a>
+            <a href={detailHref(a)} class="btn-secondary flex-1 justify-center text-center">
+              看详情 →
+            </a>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+</WidgetWrapper>
+
+<!-- 全部 7 家：场景 Tab + 轻量筛选对比区 ******************* -->
+<WidgetWrapper id="compare">
+  <Headline
+    title={`${AIRPORT_COUNT} 家机场对比`}
+    subtitle="按场景分组，先点 Tab 缩小范围；每张卡都能直接点官网直达（带邀请码），也可以先进详情页核对。"
+  />
+
+  <!-- Tab 切换 + 视图切换 -->
+  <div class="mb-6 flex flex-wrap items-center gap-2">
+    <div class="flex flex-wrap gap-2" role="tablist" aria-label="按场景筛选">
+      <button type="button" data-tab="all" class="compare-tab tab-active" role="tab" aria-selected="true">
+        全部 ({AIRPORT_COUNT})
+      </button>
+      <button type="button" data-tab="top" class="compare-tab" role="tab" aria-selected="false">
+        顶级 ({GROUP_COUNTS.top})
+      </button>
+      <button type="button" data-tab="premium" class="compare-tab" role="tab" aria-selected="false">
+        高端专线 ({GROUP_COUNTS.premium})
+      </button>
+      <button type="button" data-tab="balanced" class="compare-tab" role="tab" aria-selected="false">
+        性价比均衡 ({GROUP_COUNTS.balanced})
+      </button>
+    </div>
+    <button
+      type="button"
+      id="monthly-only-toggle"
+      class="compare-tab"
+      aria-pressed="false"
+      title="只显示支持月付的机场，隐藏仅年付/季付起步的"
+    >
+      仅看支持月付
+    </button>
+    <div class="ml-auto hidden gap-2 md:flex" role="group" aria-label="切换视图">
+      <button type="button" data-view="grid" class="compare-view view-active"> 卡片网格 </button>
+      <button type="button" data-view="table" class="compare-view"> 紧凑榜单 </button>
+    </div>
+  </div>
+
+  <p class="mb-6 text-sm text-muted">
+    流量参考：50G 约等于每天看 1 小时 1080P 视频 + 正常网页和 AI
+    用一个月，具体够用多久看画质和实际用量。对比区默认按折合月价从低到高排列（月付原价、季付÷3、年付÷12）。
+  </p>
+
+  <!-- 卡片网格：桌面竖卡；手机横向紧凑列表卡 -->
+  <div id="compare-grid" class="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3 lg:gap-6">
+    {
+      AIRPORTS_SORTED.map((a) => (
+        <article
+          data-group={a.group}
+          data-monthly={a.billing ? 'false' : 'true'}
+          class="flex gap-3 rounded-lg border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-700 dark:bg-slate-900 sm:flex-col sm:gap-0 sm:p-5"
+        >
+          <div class="min-w-0 flex-1">
+            <div class="mb-2 flex flex-wrap gap-1.5">
+              <span class="rounded-full bg-primary/10 px-2 py-0.5 text-xs font-semibold text-primary dark:bg-primary/25 dark:text-blue-200">
+                {a.groupLabel}
+              </span>
+              <span class="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-700 dark:bg-slate-800 dark:text-slate-200">
+                {a.price}
+              </span>
+              <span class="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-700 dark:bg-slate-800 dark:text-slate-200">
+                {a.traffic}
+              </span>
+              {a.billing && (
+                <span class="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-800 dark:bg-amber-900/40 dark:text-amber-200">
+                  ⚠️ {a.billing}
+                </span>
+              )}
+              {a.monthly && (
+                <span class="rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-semibold text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-200">
+                  {a.monthly}
+                </span>
+              )}
+            </div>
+            <h3 class="text-base font-bold sm:text-lg">
+              <a href={detailHref(a)} class="hover:text-primary">
+                {a.name}
+              </a>
+            </h3>
+            <p class="mt-1 hidden text-[15px] leading-relaxed text-muted sm:block">{a.line}</p>
+          </div>
+          <div class="flex w-[104px] shrink-0 flex-col gap-2 sm:mt-4 sm:w-full sm:flex-row">
+            <a
+              href={a.officialUrl}
+              target="_blank"
+              rel="sponsored noopener noreferrer"
+              class="btn-primary justify-center px-2 py-1.5 text-center text-xs sm:flex-1 sm:px-4 sm:py-2 sm:text-sm"
+            >
+              官网直达 →
+            </a>
+            <a
+              href={detailHref(a)}
+              class="btn-secondary justify-center px-2 py-1.5 text-center text-xs sm:flex-1 sm:px-4 sm:py-2 sm:text-sm"
+            >
+              看详情 →
+            </a>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+
+  <!-- 紧凑榜单表：仅桌面端（手机端统一用上面紧凑列表卡） -->
+  <div id="compare-table-wrap" class="hidden overflow-x-auto md:block">
+    <table class="w-full border-collapse text-left text-[15px]">
+      <thead>
+        <tr class="border-b border-slate-200 text-sm text-muted dark:border-slate-700">
+          <th class="py-3 pr-4 font-semibold">机场</th>
+          <th class="py-3 pr-4 font-semibold">场景</th>
+          <th class="py-3 pr-4 font-semibold">价格</th>
+          <th class="py-3 pr-4 font-semibold">流量</th>
+          <th class="py-3 pr-4 font-semibold">核心优势</th>
+          <th class="py-3 font-semibold">操作</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          AIRPORTS_SORTED.map((a) => (
+            <tr
+              data-group={a.group}
+              data-monthly={a.billing ? 'false' : 'true'}
+              class="border-b border-slate-100 dark:border-slate-800"
+            >
+              <td class="py-3 pr-4 font-bold whitespace-nowrap">
+                <a href={detailHref(a)} class="hover:text-primary">
+                  {a.name}
+                </a>
+              </td>
+              <td class="py-3 pr-4 whitespace-nowrap text-muted">{a.groupLabel}</td>
+              <td class="py-3 pr-4 font-semibold whitespace-nowrap">
+                {a.price}
+                {a.monthly ? `（${a.monthly}）` : ''}
+                {a.billing && (
+                  <span class="ml-1 rounded-full bg-amber-100 px-2 py-0.5 text-xs font-semibold whitespace-nowrap text-amber-800 dark:bg-amber-900/40 dark:text-amber-200">
+                    ⚠️ {a.billing}
+                  </span>
+                )}
+              </td>
+              <td class="py-3 pr-4 whitespace-nowrap">{a.traffic}</td>
+              <td class="py-3 pr-4 text-muted">{a.line}</td>
+              <td class="py-3 whitespace-nowrap">
+                <a
+                  href={a.officialUrl}
+                  target="_blank"
+                  rel="sponsored noopener noreferrer"
+                  class="mr-3 font-semibold text-primary hover:underline"
+                >
+                  官网直达 →
+                </a>
+                <a href={detailHref(a)} class="font-semibold text-primary hover:underline">
+                  看详情 →
+                </a>
+              </td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <p class="mt-6 text-sm text-muted">
+    免费试用与按量计费：{AIRPORT_COUNT} 家里暂无已核实试用或按量套餐的机场，本页不列未核实的卡片；有核实结果后会补上。价格以各机场官网为准，点官网直达即带本站邀请码。
+  </p>
+</WidgetWrapper>
+
+<style>
+  .compare-tab,
+  .compare-view {
+    border-radius: 9999px;
+    border: 1px solid var(--aw-color-border, #e2e8f0);
+    padding: 0.4rem 1rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.25rem;
+    color: var(--aw-color-text-muted, #64748b);
+    background: transparent;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .compare-tab:hover,
+  .compare-view:hover {
+    border-color: var(--aw-color-primary, #2563eb);
+    color: var(--aw-color-primary, #2563eb);
+  }
+  .compare-tab.tab-active,
+  .compare-view.view-active {
+    border-color: var(--aw-color-primary, #2563eb);
+    background: var(--aw-color-primary, #2563eb);
+    color: #fff;
+  }
+</style>
+
+<script>
+  (function () {
+    const root = document.getElementById('compare');
+    if (!root) return;
+    const grid = document.getElementById('compare-grid');
+    const tableWrap = document.getElementById('compare-table-wrap');
+    const tabs = Array.prototype.slice.call(root.querySelectorAll('[data-tab]'));
+    const views = Array.prototype.slice.call(root.querySelectorAll('[data-view]'));
+    const items = Array.prototype.slice.call(root.querySelectorAll('[data-group]'));
+    const monthlyToggle = document.getElementById('monthly-only-toggle');
+    let currentTab = 'all';
+    let monthlyOnly = false;
+    let currentView = 'grid';
+
+    function applyFilters() {
+      tabs.forEach(function (b) {
+        const active = b.getAttribute('data-tab') === currentTab;
+        b.classList.toggle('tab-active', active);
+        b.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      items.forEach(function (el) {
+        const tabHidden = currentTab !== 'all' && el.getAttribute('data-group') !== currentTab;
+        const monthlyHidden = monthlyOnly && el.getAttribute('data-monthly') === 'false';
+        el.classList.toggle('hidden', tabHidden || monthlyHidden);
+      });
+      if (monthlyToggle) {
+        monthlyToggle.classList.toggle('tab-active', monthlyOnly);
+        monthlyToggle.setAttribute('aria-pressed', monthlyOnly ? 'true' : 'false');
+      }
+    }
+
+    function applyTab(group: string) {
+      currentTab = group;
+      applyFilters();
+    }
+
+    function isDesktop() {
+      return window.matchMedia('(min-width: 768px)').matches;
+    }
+
+    function applyView(view: string) {
+      // 手机端统一紧凑列表卡：榜单表只在桌面端生效
+      if (view === 'table' && !isDesktop()) view = 'grid';
+      currentView = view;
+      views.forEach(function (b) {
+        b.classList.toggle('view-active', b.getAttribute('data-view') === view);
+      });
+      if (!grid || !tableWrap) return;
+      if (view === 'table') {
+        grid.classList.add('hidden');
+        tableWrap.classList.remove('hidden');
+      } else {
+        tableWrap.classList.add('hidden');
+        grid.classList.remove('hidden');
+      }
+    }
+
+    tabs.forEach(function (b) {
+      b.addEventListener('click', function () {
+        applyTab(b.getAttribute('data-tab') || 'all');
+      });
+    });
+    if (monthlyToggle) {
+      monthlyToggle.addEventListener('click', function () {
+        monthlyOnly = !monthlyOnly;
+        applyFilters();
+      });
+    }
+    views.forEach(function (b) {
+      b.addEventListener('click', function () {
+        applyView(b.getAttribute('data-view') || 'grid');
+      });
+    });
+    window.addEventListener('resize', function () {
+      applyView(currentView);
+    });
+  })();
+</script>

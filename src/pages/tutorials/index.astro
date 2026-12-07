@@ -1,0 +1,63 @@
+---
+// 真实内容页：使用教程。正文为通用选型/方法/教程内容，口径按 vpsknow 现场原文；
+// 未实测的类目明确标注“待实测”，不编造商家数据与测试结果。
+import Layout from '~/layouts/PageLayout.astro';
+import Hero from '~/components/widgets/Hero.astro';
+import Features2 from '~/components/widgets/Features2.astro';
+
+const metadata = {
+  title: '使用教程',
+  description: '科学上网选路、AI 网络环境与账号网络 FAQ：先分清买机场、下客户端还是自建，再按需求选。',
+};
+---
+
+<Layout metadata={metadata}>
+  <Hero
+    title="使用教程"
+    subtitle="科学上网选路、AI 网络环境与账号网络 FAQ。先选路，再按需深入。"
+    actions={[{ variant: 'primary', text: '返回首页', href: '/' }]}
+  />
+
+  <Features2
+    tagline="教程目录"
+    title="教程目录"
+    subtitle="3 篇教程，按顺序读效果最好。"
+    columns={3}
+    items={[
+      {
+        title: '科学上网怎么选路线',
+        description: '先分清买机场、下客户端还是自建，再按需求选。',
+        icon: 'tabler:route',
+        href: '/tutorials/choose-route/',
+      },
+      {
+        title: '稳定 AI 网络环境',
+        description: 'ChatGPT / Cursor 等开发出口怎么规划。',
+        icon: 'tabler:robot',
+        href: '/tutorials/ai-network/',
+      },
+      {
+        title: '账号网络 FAQ',
+        description: '账号与网络相关的常见问题与解答。',
+        icon: 'tabler:messages',
+        href: '/tutorials/account-network-faq/',
+      },
+    ]}
+  />
+
+  <Features2
+    title="相关入口"
+    subtitle="从这里继续找对应的分类、测评或教程。"
+    columns={3}
+    items={[
+      { title: '机场推荐', description: '科学上网订阅推荐。', icon: 'tabler:rocket', href: '/airport/' },
+      {
+        title: '机场测评',
+        description: '全部 7 个机场价格与线路核对。',
+        icon: 'tabler:flask',
+        href: '/reviews/airport/',
+      },
+      { title: '常见问题', description: '全站高频问题汇总。', icon: 'tabler:help', href: '/faq/' },
+    ]}
+  />
+</Layout>

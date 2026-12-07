@@ -1,0 +1,79 @@
+---
+// IP 工具箱：对标 vpsknow /ip-check 的 7 类工具 + 检测前硬规则。
+// 本页不显示任何 IP：不查出口公网 IP，不做 WebRTC 本地 IP 检测；只做工具入口聚合。
+import Layout from '~/layouts/PageLayout.astro';
+import Hero from '~/components/widgets/Hero.astro';
+import Features2 from '~/components/widgets/Features2.astro';
+import Note from '~/components/widgets/Note.astro';
+
+const metadata = {
+  title: 'IP 工具箱',
+  description: 'IP 查询、欺诈检测、BGP 分析、DNS 泄露测试：按需查风险、路由与泄露。',
+};
+---
+
+<Layout metadata={metadata}>
+  <Hero
+    tagline="IP & 网络工具箱"
+    title="IP 工具箱"
+    subtitle="按需查风险、查路由还是查泄露。工具分 7 类：极简查询、深度定位、BGP 分析、欺诈检测、隐私 / DNS、网络连通、公网暴露。"
+  />
+
+  <Note
+    variant="warning"
+    title="⚠️ 检测前的硬规则"
+    description="代理前后各测一次：先记录本机出口，再开启代理对比结果。<br />不要只看一个评分：欺诈分、黑名单、ASN、地区和用途要一起判断。<br />晚高峰再复测：线路和延迟在不同时段可能完全不同。<br />隐私项单独看：DNS 泄露、WebRTC 和 IPv6 泄露不要混进 IP 纯净度结论。"
+  />
+
+  <Features2
+    title="7 类工具入口"
+    subtitle="站内只做轻量自测；深度检测跳转到对应公开工具站（外部链接，点开即对方站点）。"
+    columns={3}
+    items={[
+      {
+        title: '🚀 极简 IP 查询',
+        description:
+          '打开即看 IP、地区、运营商和 ASN。新手第一步。Ping0.cc（综合展示 IP 类型与风控值）／ip.sb／ipinfo.io。',
+        icon: 'tabler:eye',
+        href: 'https://ping0.cc/',
+      },
+      {
+        title: '🌍 深度定位',
+        description: 'IP 归属、ASN、机房 / 住宅 / ISP 类型交叉核对。ipinfo.io／ip.sb。',
+        icon: 'tabler:world',
+        href: 'https://ipinfo.io/',
+      },
+      {
+        title: '📡 BGP 分析',
+        description: '怀疑线路绕路时看 BGP、MTR 和回程。bgp.tools／bgp.he.net。',
+        icon: 'tabler:route',
+        href: 'https://bgp.tools/',
+      },
+      {
+        title: '🛡️ 欺诈检测',
+        description: '欺诈分与黑名单：机房 IP、住宅 IP、历史滥用记录要分开判断。Scamalytics／AbuseIPDB。',
+        icon: 'tabler:shield-check',
+        href: 'https://scamalytics.com/',
+      },
+      {
+        title: '🕵️ 隐私 / DNS',
+        description: 'DNS 泄露、WebRTC 与 IPv6 泄露单独查。dnsleaktest.com／browserleaks.com。',
+        icon: 'tabler:lock',
+        href: 'https://dnsleaktest.com/',
+      },
+      {
+        title: '⚡ 网络连通',
+        description: 'Ping / MTR / TCP 定位网络哪里断了。ping.pe（多地 Ping / MTR）。',
+        icon: 'tabler:bolt',
+        href: 'https://ping.pe/',
+      },
+      {
+        title: '🧰 测速与解锁',
+        description: '晚高峰复测速度与流媒体 / AI 解锁。nPerf 测速；解锁情况以各机场详情页为准。',
+        icon: 'tabler:gauge',
+        href: '/reviews/airport/',
+      },
+    ]}
+  />
+
+</Layout>

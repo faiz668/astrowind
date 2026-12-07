@@ -1,0 +1,206 @@
+---
+// 首页（Gemini 融合版 D+F+C 布局）：机场优先，工具降级。
+// 顺序：Hero（压缩）→ 本月 Top 3 精选直推 → 对比区（场景 Tab + 轻量筛选）
+// → 30 秒先选方向 → 新手快速通道 → 工具小入口 → 关于。
+// 机场价格/流量/官网链接见 AirportCompare 组件，全部取自唯一数据源
+// src/data/airports.ts；首页的机场计数也从数据长度算，不再手写。
+import Layout from '~/layouts/PageLayout.astro';
+
+import Hero from '~/components/widgets/Hero.astro';
+import AirportCompare from '~/components/widgets/AirportCompare.astro';
+import BeginnerGuide from '~/components/widgets/BeginnerGuide.astro';
+import FAQs from '~/components/widgets/FAQs.astro';
+import Features from '~/components/widgets/Features.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+import Note from '~/components/widgets/Note.astro';
+import StructuredData from '~/components/common/StructuredData.astro';
+import { SITE, METADATA, I18N } from 'astrowind:config';
+import favIconSvg from '~/assets/favicons/favicon.svg';
+import { AIRPORTS, getAirportsSortedByMonthlyValue } from '~/data/airports';
+
+const AIRPORT_COUNT = AIRPORTS.length;
+
+const metadata = {
+  title: 'jichang.world — 专业的机场推荐与科学上网指南',
+  ignoreTitleTemplate: true,
+};
+
+const organizationId = `${SITE?.site}/#organization`;
+const structuredData = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': `${SITE?.site}/#website`,
+    name: SITE?.name,
+    url: SITE?.site,
+    inLanguage: I18N?.language,
+    publisher: { '@id': organizationId },
+    potentialAction: {
+      '@type': 'SearchAction',
+      target: `${SITE?.site}/search/?q={search_term_string}`,
+      'query-input': 'required name=search_term_string',
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    '@id': organizationId,
+    name: SITE?.name,
+    url: SITE?.site,
+    logo: new URL(favIconSvg.src, SITE?.site).toString(),
+    ...(METADATA?.twitter?.handle ? { sameAs: [`https://x.com/${METADATA.twitter.handle.replace(/^@/, '')}`] } : {}),
+  },
+  // 对比区 7 家：顺序与页面上的折合月价升序一致，名字与 URL 都是页面可见内容。
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: '7 家机场对比',
+    itemListOrder: 'https://schema.org/ItemListOrderAscending',
+    itemListElement: getAirportsSortedByMonthlyValue().map((a, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: a.name,
+      url: `${SITE?.site}/reviews/airport/${a.slug}/`,
+    })),
+  },
+];
+---
+
+<Layout metadata={metadata}>
+  <StructuredData slot="head" schema={structuredData} />
+
+  <!-- (1) 顶部标题区：压缩 Hero，占高 25% 以内 ******************* -->
+
+  <Hero
+    compact
+    actions={[
+      { variant: 'primary', text: `直接看 ${AIRPORT_COUNT} 家对比`, href: '/#compare' },
+      { variant: 'secondary', text: '新手 30 秒选路', href: '/#direction' },
+    ]}
+  >
+    <Fragment slot="title">
+      2026 精选 <span class="text-blue-600 dark:text-blue-400">{AIRPORT_COUNT} 家稳定机场</span>推荐
+    </Fragment>
+
+    <Fragment slot="subtitle">
+      2026.12 核对 {AIRPORT_COUNT} 家机场价格与套餐：尔湾云、疾风云、MESL 官网登录核实，其余 4 家为第三方资料整理。先看推荐再点官网直达。
+    </Fragment>
+  </Hero>
+
+  <!-- (2) 本月 Top 3 精选直推 + (3) 对比区 ******************* -->
+
+  <AirportCompare />
+
+  <!-- (4) 30 秒先选方向 ******************* -->
+
+  <FAQs
+    id="direction"
+    title="30 秒先选方向"
+    subtitle="别在入口里猜；先回答你现在要解决什么。"
+    items={[
+      {
+        title: '科学上网订阅',
+        description:
+          '先试用或月付，再对照测评与风险状态。→ <a class="text-primary underline" href="/airport/">去机场推荐</a>',
+        icon: 'tabler:world',
+      },
+      {
+        title: '还不懂怎么买',
+        description:
+          '先分清买机场、下客户端还是自建，再按需求选。→ <a class="text-primary underline" href="/tutorials/choose-route/">从教程学起</a>',
+        icon: 'tabler:book',
+      },
+    ]}
+  />
+
+  <!-- (4b) 下单与学习前先记住：警示框（vpsknow 原文） ******************* -->
+
+  <Note
+    variant="warning"
+    title="下单与学习前先记住"
+    description="推荐选 → 测评证 → 教程做：先缩小范围，再看证据，最后按步骤操作。<br />陌生商家先月付：重要业务不要只看最低价或年付折扣。"
+  />
+
+  <!-- (5) 新手快速通道：6 步从零连上，图文对照 ******************* -->
+
+  <BeginnerGuide />
+
+  <!-- (6) 工具小入口：原“决策入口”与“工具与学习”合并精简 ******************* -->
+
+  <section class="relative not-prose scroll-mt-[72px]" id="tools">
+    <div class="relative mx-auto max-w-7xl px-4 md:px-6 py-10 md:py-14 text-default">
+      <div class="mb-6 text-center">
+        <h2
+          class="font-bold font-heading leading-tighter tracking-tighter text-balance text-heading md:text-4xl text-3xl"
+        >
+          工具与入口
+        </h2>
+        <p class="mt-3 text-lg text-muted">机场看完再说工具：教程、客户端、IP 检测与常见问题都在这里。</p>
+      </div>
+      <div class="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-6">
+        <a
+          href="/tutorials/"
+          class="rounded-lg border border-slate-200 bg-white p-4 shadow-sm hover:border-primary dark:border-slate-700 dark:bg-slate-900"
+        >
+          <p class="font-bold">使用教程</p>
+          <p class="mt-1 text-sm text-muted">从选路、买机场到配客户端。</p>
+        </a>
+        <a
+          href="/clients/download/"
+          class="rounded-lg border border-slate-200 bg-white p-4 shadow-sm hover:border-primary dark:border-slate-700 dark:bg-slate-900"
+        >
+          <p class="font-bold">客户端下载</p>
+          <p class="mt-1 text-sm text-muted">按平台选代理客户端。</p>
+        </a>
+        <a
+          href="/ip-check/"
+          class="rounded-lg border border-slate-200 bg-white p-4 shadow-sm hover:border-primary dark:border-slate-700 dark:bg-slate-900"
+        >
+          <p class="font-bold">IP 工具箱</p>
+          <p class="mt-1 text-sm text-muted">IP 查询、欺诈检测与 DNS 泄露测试。</p>
+        </a>
+        <a
+          href="/faq/"
+          class="rounded-lg border border-slate-200 bg-white p-4 shadow-sm hover:border-primary dark:border-slate-700 dark:bg-slate-900"
+        >
+          <p class="font-bold">常见问题</p>
+          <p class="mt-1 text-sm text-muted">买机场前先看的问答。</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- (7) 关于 ******************* -->
+
+  <Features
+    id="about"
+    tagline="关于"
+    title="关于 jichang.world"
+    subtitle="jichang.world（机场世界）致力于消除信息差，为用户提供可验证的机场信息、代理客户端与科学上网参考。我们关注线路、IP 风险、退款规则和长期维护状态，帮助不同需求的用户先避坑再下单。机场信息来自 jichang.world 两篇榜单原文，页面结构参考 vpsknow.com。"
+    columns={3}
+    items={[
+      {
+        title: '严选推荐',
+        description: '人工筛选的机场推荐。',
+        icon: 'tabler:target',
+      },
+      {
+        title: '工具集成',
+        description: '一站式代理脚本。',
+        icon: 'tabler:refresh',
+      },
+      {
+        title: '完全免费',
+        description: '内容永久开放。',
+        icon: 'tabler:star',
+      },
+    ]}
+  />
+
+  <!-- 收尾 ******************* -->
+
+  <CallToAction actions={[{ variant: 'primary', text: `直接看 ${AIRPORT_COUNT} 家对比`, href: '/#compare' }]}>
+    <Fragment slot="title">先选方向，<br class="block sm:hidden" />再看推荐与详情</Fragment>
+    <Fragment slot="subtitle"> {AIRPORT_COUNT} 家机场已按场景分组，点官网直达即带本站邀请码。 </Fragment>
+  </CallToAction>
+</Layout>

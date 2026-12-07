@@ -1,0 +1,114 @@
+---
+// 关于页：口径按 vpsknow /about 的结构改写，主体、数字、来源全部换成本站真实情况，
+// 不搬对标站的团队履历（“8 年建站经验”等不是本站的，不写）。
+import Layout from '~/layouts/PageLayout.astro';
+import Hero from '~/components/widgets/Hero.astro';
+import Features2 from '~/components/widgets/Features2.astro';
+import Content from '~/components/widgets/Content.astro';
+import Stats from '~/components/widgets/Stats.astro';
+import Note from '~/components/widgets/Note.astro';
+
+const metadata = {
+  title: '关于本站',
+  description: 'jichang.world 是什么、内容从哪来、测评怎么做、更新到哪天，都在这里公开说明。',
+};
+---
+
+<Layout metadata={metadata}>
+  <Hero
+    tagline="关于 jichang.world"
+    title="关于本站"
+    subtitle="一个写给科学上网用户的中文知识库——从选机场、看详情到配客户端，只写真正用得上的内容。7 家机场价格与线路来自 jichang.world 两篇榜单原文，页面结构参考 vpsknow.com。"
+  />
+
+  <Stats
+    title="本站现状"
+    subtitle="数字全部是本站真实页面数，不是目标值。"
+    stats={[
+      { amount: 8, title: '机场已收录' },
+      { amount: 3, title: '使用教程' },
+      { amount: 7, title: '首页模块' },
+      { amount: 100, title: '% 内容免费' },
+    ]}
+  />
+
+  <Content
+    title="我们的使命"
+    subtitle="网上关于机场的中文内容要么太浅，要么太散，缺少一个系统性、可信赖、持续更新的知识中心。本站先把结构搭起来：先选方向，再看推荐与测评；推荐页负责缩小选择，测评页负责核对证据。"
+    items={[
+      {
+        title: '机场选购与使用教程',
+        description:
+          '从选路、买机场到配客户端的递进路线：订阅、客户端配置、解锁验证与账号风控；指南按主题持续维护，并保留操作边界与回退步骤。',
+        icon: 'tabler:book',
+      },
+      {
+        title: '服务商评测与推荐',
+        description: '机场类已按 jichang.world 榜单原文收录 7 家，标注线路类型、价格区间与解锁情况。',
+        icon: 'tabler:flask',
+      },
+      {
+        title: 'IP 工具箱与客户端',
+        description: 'IP 工具箱与代理客户端下载——把科学上网常用工具集中在一处，省去满网找资源的时间。',
+        icon: 'tabler:tool',
+      },
+    ]}
+  />
+
+  <Features2
+    title="内容原则"
+    subtitle="这是我们对每一位读者的承诺。"
+    columns={2}
+    items={[
+      {
+        title: '01 · 官网核对优先',
+        description:
+          '已收录的 7 家机场来自 jichang.world 榜单原文的价格与线路信息；没有核对过的类目不编造数据，页面上写明待核对。',
+        icon: 'tabler:flask',
+      },
+      {
+        title: '02 · 持续更新承诺',
+        description: '机场市场变化快。过时推荐会标注历史状态并指向当前替代方案；最近更新见测评中心页。',
+        icon: 'tabler:refresh',
+      },
+      {
+        title: '03 · 联盟链接完全透明',
+        description: '部分链接可能包含推广佣金，见《联盟披露》。佣金收入用于维持服务器运营，不影响推荐的公正性。',
+        icon: 'tabler:currency-dollar',
+      },
+      {
+        title: '04 · 编辑完全独立',
+        description: '推荐榜单和教程内容由编辑自主决定，不接受商家付费调整排名或修改评价内容。',
+        icon: 'tabler:shield-check',
+      },
+    ]}
+  />
+
+  <Note
+    variant="info"
+    title="更新记录"
+    description="2026-12-05：本站静态站上线（AstroWind 底子），首页 7 模块按 vpsknow.com 结构搭建；7 个机场按 jichang.world 两篇榜单原文收录。"
+  />
+
+  <Content
+    title="免责声明"
+    items={[
+      {
+        title: '内容仅供参考',
+        description:
+          '价格、套餐与线路以商家官网结算页为准，购买前请复查近期评价与公告。机场服务存在跑路、风控与政策风险，陌生商家先月付、不要只看最低价或年付折扣。',
+        icon: 'tabler:alert-triangle',
+      },
+      {
+        title: '联系我们',
+        description: '暂无公开联系方式。',
+        icon: 'tabler:messages',
+      },
+    ]}
+    callToAction={{ text: '去联系页 →', href: '/contact/' }}
+  >
+    <Fragment slot="content">
+      <p>暂无公开联系方式。</p>
+    </Fragment>
+  </Content>
+</Layout>

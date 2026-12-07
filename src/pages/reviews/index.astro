@@ -1,0 +1,54 @@
+---
+// 真实内容页：测评中心。正文为通用选型/方法/教程内容，口径按 vpsknow 现场原文；
+// 未实测的类目明确标注“待实测”，不编造商家数据与测试结果。
+import Layout from '~/layouts/PageLayout.astro';
+import Hero from '~/components/widgets/Hero.astro';
+import Content from '~/components/widgets/Content.astro';
+import Features2 from '~/components/widgets/Features2.astro';
+import { AIRPORTS } from '~/data/airports';
+
+const COUNT = AIRPORTS.length;
+
+const metadata = {
+  title: '测评中心',
+  description: '推荐页负责缩小选择，测评页负责核对证据。机场测评分开索引，结论只讲机场。最近更新：2026-12-05。',
+};
+---
+
+<Layout metadata={metadata}>
+  <Hero
+    title="测评中心"
+    subtitle="推荐页负责缩小选择，测评页负责核对证据。机场测评分开索引，结论只讲机场。"
+    actions={[{ variant: 'primary', text: '返回首页', href: '/' }]}
+  />
+
+  <Content
+    tagline="证据入口"
+    title="一类测评专注机场"
+    subtitle="最近更新 · 2026-12-05。"
+    items={[
+      {
+        title: '机场测评',
+        description: `全部 ${COUNT} 个机场价格与线路已收录，按使用场景分组：顶级、高端专线、性价比均衡。另有客户端兼容、售后与备用方案。`,
+        icon: 'tabler:rocket',
+        callToAction: { text: '查看机场测评 →', href: '/reviews/airport/' },
+      },
+    ]}
+  />
+
+  <Features2
+    title="相关入口"
+    subtitle="从这里继续找对应的分类、测评或教程。"
+    columns={3}
+    items={[
+      { title: '机场推荐', description: '科学上网订阅推荐。', icon: 'tabler:rocket', href: '/airport/' },
+      {
+        title: '测试方法',
+        description: '住宅代理测试方法与证据边界。',
+        icon: 'tabler:flask',
+        href: '/reviews/method/',
+      },
+      { title: '常见问题', description: '全站高频问题汇总。', icon: 'tabler:help', href: '/faq/' },
+    ]}
+  />
+</Layout>

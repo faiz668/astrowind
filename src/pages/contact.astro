@@ -1,0 +1,22 @@
+---
+// 联系页：静态站没有后端表单，不放提交后无处可去的假表单；
+// 暂无公开联系方式（TG 群 / 客服 / GitHub 入口均已删除）。
+import Layout from '~/layouts/PageLayout.astro';
+import Hero from '~/components/widgets/Hero.astro';
+import Note from '~/components/widgets/Note.astro';
+
+const metadata = {
+  title: '联系我们',
+  description: '暂无公开联系方式。',
+};
+---
+
+<Layout metadata={metadata}>
+  <Hero tagline="联系我们" title="联系我们" subtitle="本站是静态站，没有账号系统与后端表单；暂无公开联系方式。" />
+
+  <Note
+    variant="info"
+    title="暂无公开联系方式"
+    description="发现价格、线路或链接过期，请留意测评中心页的更新日期，核实后我们会在该页回填。"
+  />
+</Layout>
