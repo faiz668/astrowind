@@ -13,7 +13,7 @@ V2RayNG 是安卓手机上的 V2Ray 客户端，免费、开源，支持 VMess�
 
 ## V2RayNG 是什么？
 
-V2RayNG 是安卓上的免费 V2Ray 客户端，支持 VMess、VLESS、Trojan 等协议，配好订阅就能在手机上用机场节点。
+V2RayNG 是安卓上的免费 V2Ray 客户端，支持 VMess、VLESS 等协议，配好订阅就能用机场节点。
 
 它是安卓上最常用的 V2Ray 客户端之一。界面简单，装好、导入订阅、选节点、点连接，四步就能用。适合安卓用户日常上网、看视频和用 ChatGPT。如果你用的是 iPhone，要去看 Shadowrocket，不用 V2RayNG。
 
