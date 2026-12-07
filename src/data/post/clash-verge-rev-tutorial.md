@@ -2,8 +2,8 @@
 publishDate: 2026-07-31T00:00:00Z
 title: 'Clash Verge Rev 详细使用教程与节点配置指南 (2026最新版)'
 excerpt: '2026最新 Clash Verge Rev 详细使用教程与节点配置指南。涵盖 Windows 与 Mac 官方正版下载、中文语言设置、机场节点订阅一键导入、TUN 模式开启及常见连不上、端口冲突等问题快速解决方案。'
-image: '/images/tutorials/clash-verge-rev-tutorial/run-as-admin.png'
-imageAlt: '以管理员身份运行 Clash Verge'
+image: '/images/tutorials/clash-verge-rev-tutorial/home-traffic.png'
+imageAlt: '首页展示订阅及流量详情'
 category: 'tutorials'
 tags:
   - 'Clash'
@@ -74,10 +74,10 @@ tags:
 1. **异常排错（虚拟网卡 / TUN 模式）**：若开启系统代理后浏览器或特定应用仍无法连接外网，可尝试开启【虚拟网卡】（TUN 模式），接管系统全局网络流量。
 > [!TIP] **节点选型与连接优化建议**
 > 客户端仅作为本地网络代理引擎，其实际测速带宽、晚高峰稳定性与流媒体/ChatGPT 解锁能力，完全取决于后端节点的线路质量：
-> - 🚀 **追求极致稳定（4K秒开/低延迟）**：推荐搭配物理 IPLC/IEPL 专线，参阅 👉 [2026年第一梯队顶级专线机场测评指南](https://app.notion.com/article/tier1-airports-2026)
-> - 💰 **追求多设备兼容与高性价比**：参阅 👉 [2026年高质量第二梯队机场推荐清单](https://app.notion.com/article/tuijian)
+> - 🚀 **追求极致稳定（4K秒开/低延迟）**：推荐搭配物理 IPLC/IEPL 专线，参阅 👉 [2026年第一梯队顶级专线机场测评指南](/reviews/airport/)
+> - 💰 **追求多设备兼容与高性价比**：参阅 👉 [2026年高质量第二梯队机场推荐清单](/reviews/airport/)
 ---
 ## 🔗 延伸阅读
-- [2026年最新好用的机场推荐与节点分享](https://app.notion.com/article/tier1-airports-2026)
+- [2026年最新好用的机场推荐与节点分享](/reviews/airport/)
 - [Mihomo Party (Clash Party) 详细使用教程](https://www.jichang.world/article/mihomo-party-tutorial)
 - [v2rayN 详细使用教程](https://www.jichang.world/article/v2rayn-tutorial)

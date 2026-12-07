@@ -28,10 +28,10 @@ v2rayN从入门到精通
 安装目录
 找到软件主程序 `v2rayN.exe` 双击鼠标左键即可开始使用，程序启动后会最小化到任务右小角的托盘，鼠标双击蓝色的 `V` 字小图标，即可打开软件的主界面。
 ## 节点
-节点即软件中的服务器，在使用之前，首先需要添加一个**v2rayN节点**即服务端才能使用代理上网功能，更多节点可参考本站 [2026年第一梯队顶级专线机场测评指南](https://app.notion.com/article/tier1-airports-2026)。
+节点即软件中的服务器，在使用之前，首先需要添加一个**v2rayN节点**即服务端才能使用代理上网功能，更多节点可参考本站 [2026年第一梯队顶级专线机场测评指南](/reviews/airport/)。
 ### 免费节点
 由于软件支持HTTP、Hysteria、Hysteria2、Juicity、Naive、Reality、Shadowsocks、Shadowsocks-2022、ShadowsocksR、SOCKS、Trojan、TUIC、VLESS、VLESS-Reality、VLESS-Visison、VLESS-XTLS、VMess、WireGuard等代理协议，如需**免费节点**可以使用搜索引擎搜索。
-👉 **专线节点推荐**：参阅 [2026年第一梯队顶级专线机场测评指南](https://app.notion.com/article/tier1-airports-2026) 获取高速稳定节点。
+👉 **专线节点推荐**：参阅 [2026年第一梯队顶级专线机场测评指南](/reviews/airport/) 获取高速稳定节点。
 ### 自己搭建节点
 如果对稳定性要求高且有一定的技术基础，推荐自己搭建节点，速度有保证且安全性也最高，具体搭建教程可参考下面的链接。
 - [V2Ray 搭建](https://www.linuxv2ray.com/) (VMess)
@@ -122,7 +122,7 @@ v2rayN从入门到精通
 ## 使用教程
 在添加完节点信息后，开启系统代理并选择路由模式，即可开始使用代理服务器上网了，如下面**系统代理**及**路由模式**章节所述。
 ### 选择节点
-在软件主界面选择任意节点，单击鼠标右键，在弹出的窗口中扎到设为活动服务器即可选择节点，如下图所示，然后开启系统代理即可，也可以选择任意节点，双击鼠标左键选择节点。
+在软件主界面选择任意节点，单击鼠标右键，在弹出的窗口中找到并设为活动服务器即可选择节点，如下图所示，然后开启系统代理即可，也可以选择任意节点，双击鼠标左键选择节点。
 选择节点
 ### 系统代理
 按照上面的配置教程配置完服务器（节点）后，需要设置系统代理才能让浏览器支持科学上网功能，在任务栏右下角系统托盘找到软件的图标，在图标上**单击鼠标右键**，点击**自动配置系统代理**，此时软件的图标会标称**红色**，至此就可以开始使用了，打开 [Google](https://www.google.com/) 试试能不能访问吧。
@@ -150,10 +150,10 @@ v2rayN从入门到精通
 更多有关软件的问题可查看[常见问题](https://v2rayn.org/v2rayn-faqs/)。
 > [!TIP] **节点选型与连接优化建议**
 > 客户端仅作为本地网络代理引擎，其实际测速带宽、晚高峰稳定性与流媒体/ChatGPT 解锁能力，完全取决于后端节点的线路质量：
-> - 🚀 **追求极致稳定（4K秒开/低延迟）**：推荐搭配物理 IPLC/IEPL 专线，参阅 👉 [2026年第一梯队顶级专线机场测评指南](https://app.notion.com/article/tier1-airports-2026)
-> - 💰 **追求多设备兼容与高性价比**：参阅 👉 [2026年高质量第二梯队机场推荐清单](https://app.notion.com/article/tuijian)
+> - 🚀 **追求极致稳定（4K秒开/低延迟）**：推荐搭配物理 IPLC/IEPL 专线，参阅 👉 [2026年第一梯队顶级专线机场测评指南](/reviews/airport/)
+> - 💰 **追求多设备兼容与高性价比**：参阅 👉 [2026年高质量第二梯队机场推荐清单](/reviews/airport/)
 ---
 ## 🔗 延伸阅读
-- [2026年第一梯队顶级专线机场测评指南](https://app.notion.com/article/tier1-airports-2026)
-- [Clash Verge Rev 详细使用教程](https://app.notion.com/article/clash-verge-tutorial)
-- [Mihomo Party 详细使用教程](https://app.notion.com/article/mihomo-party-tutorial)
+- [2026年第一梯队顶级专线机场测评指南](/reviews/airport/)
+- [Clash Verge Rev 详细使用教程](/article/clash-verge-rev-tutorial/)
+- [Mihomo Party 详细使用教程](/article/mihomo-party-tutorial/)

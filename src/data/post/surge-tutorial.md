@@ -21,7 +21,7 @@ Surge是iOS及macOS平台下一款网络代理软件客户端，同时支持苹�
 ## 下载
 > [!NOTE]{icon="🍎"} **前置准备：美区 Apple ID**
 > 该应用已在大陆区 App Store 下架，下载需要登录美区 Apple ID。
-> 若暂无海外账号，可参考教程：👉 [2026美区 Apple ID 注册与激活全流程教程 (免海外手机与信用卡)](https://app.notion.com/article/how-to-register-us-apple-id) 免费 5 分钟完成。
+> 若暂无海外账号，可参考教程：👉 [2026美区 Apple ID 注册与激活全流程教程 (免海外手机与信用卡)](/article/how-to-register-us-apple-id/) 免费 5 分钟完成。
 ### 官网下载
 **Surge官网**下载地址：[https://apps.apple.com/us/app/surge-5/id1442620678](https://apps.apple.com/us/app/surge-5/id1442620678) ，也可使用非大陆区苹果 Apple Store 直接下载，推荐使用美区 Apple ID 登录后在美区 Apple Store 下载。
 ![Surge App Store 页面](/images/tutorials/surge-tutorial/app-store.jpg)
@@ -37,7 +37,7 @@ Surge是iOS及macOS平台下一款网络代理软件客户端，同时支持苹�
 ---
 ## 服务器节点
 在使用之前，首先需要添加一个 Surge 节点即服务端才能使用代理上网功能。
-👉 **最新高速机场推荐榜单**：请参阅 [2026年第一梯队顶级专线机场测评指南](https://app.notion.com/article/tier1-airports-2026)，包含了支持 IPLC 专线与全解锁的优质机场。
+👉 **最新高速机场推荐榜单**：请参阅 [2026年第一梯队顶级专线机场测评指南](/reviews/airport/)，包含了支持 IPLC 专线与全解锁的优质机场。
 ---
 ## 使用教程
 ### 配置列表
@@ -56,10 +56,10 @@ Surge是iOS及macOS平台下一款网络代理软件客户端，同时支持苹�
 1. 出站模式支持 **规则 (Rule)**、**全局 (Global)**、**直连 (Direct)**，默认选择规则分流模式。
 > [!TIP] **节点选型与连接优化建议**
 > 客户端仅作为本地网络代理引擎，其实际测速带宽、晚高峰稳定性与流媒体/ChatGPT 解锁能力，完全取决于后端节点的线路质量：
-> - 🚀 **追求极致稳定（4K秒开/低延迟）**：推荐搭配物理 IPLC/IEPL 专线，参阅 👉 [2026年第一梯队顶级专线机场测评指南](https://app.notion.com/article/tier1-airports-2026)
-> - 💰 **追求多设备兼容与高性价比**：参阅 👉 [2026年高质量第二梯队机场推荐清单](https://app.notion.com/article/tuijian)
+> - 🚀 **追求极致稳定（4K秒开/低延迟）**：推荐搭配物理 IPLC/IEPL 专线，参阅 👉 [2026年第一梯队顶级专线机场测评指南](/reviews/airport/)
+> - 💰 **追求多设备兼容与高性价比**：参阅 👉 [2026年高质量第二梯队机场推荐清单](/reviews/airport/)
 ---
 ## 🔗 延伸阅读
-- [2026年第一梯队顶级专线机场测评指南](https://app.notion.com/article/tier1-airports-2026)
-- [Stash (iOS) 详细使用教程](https://app.notion.com/p/3ae4f4cfc8e28196bd9ad2039cd781b8)
-- [Shadowrocket (小火箭) 详细使用教程](https://app.notion.com/p/3ae4f4cfc8e28143a984e6a6fc30ffb4)
+- [2026年第一梯队顶级专线机场测评指南](/reviews/airport/)
+- [Stash (iOS) 详细使用教程](/article/stash-tutorial/)
+- [Shadowrocket (小火箭) 详细使用教程](/article/how-to-use-shadowrocket/)

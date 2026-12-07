@@ -32,7 +32,7 @@ sing-box GitHub 仓库下载地址：[https://github.com/SagerNet/sing-box/relea
 ### 全平台下载表格
 | 操作系统 | 最新版文件名 | 下载地址 | 说明 |
 | --- | --- | --- | --- |
-| Windows | [sing-box-1.13.14-windows-amd64.zip](http://sing-box-1.13.14-windows-amd64.zip/) | [下载 Windows x64](https://github.com/SagerNet/sing-box/releases/download/v1.13.14/sing-box-1.13.14-windows-amd64.zip) | Windows 10+ x64 压缩包（含 GUI） |
+| Windows | sing-box-1.13.14-windows-amd64.zip | [下载 Windows x64](https://github.com/SagerNet/sing-box/releases/download/v1.13.14/sing-box-1.13.14-windows-amd64.zip) | Windows 10+ x64 压缩包（含 GUI） |
 | Windows | [sing-box-1.13.14-windows-386.zip](http://sing-box-1.13.14-windows-386.zip/) | [下载 Windows x86](https://github.com/SagerNet/sing-box/releases/download/v1.13.14/sing-box-1.13.14-windows-386.zip) | Windows 10+ x86 压缩包 |
 | Windows | [sing-box-1.13.14-windows-arm64.zip](http://sing-box-1.13.14-windows-arm64.zip/) | [下载 Windows ARM64](https://github.com/SagerNet/sing-box/releases/download/v1.13.14/sing-box-1.13.14-windows-arm64.zip) | Windows ARM64 压缩包 |
 | macOS | sing-box-1.13.14-darwin-arm64.tar.gz | [下载 macOS ARM64](https://github.com/SagerNet/sing-box/releases/download/v1.13.14/sing-box-1.13.14-darwin-arm64.tar.gz) | macOS 11+ Apple Silicon 安装包 |
@@ -112,13 +112,13 @@ sing-box GitHub 仓库下载地址：[https://github.com/SagerNet/sing-box/relea
 1. 手动到"订阅"页面更新订阅后重试
 1. 检查是否有其他代理软件冲突（360、卡巴斯基等）
 ### iOS 版本找不到 App Store？
-需要在非大陆区 Apple ID 的 App Store 中搜索 `sing-box`。可参考教程免费自行注册：👉 [2026美区 Apple ID 注册与激活全流程教程 (免海外手机与信用卡)](https://app.notion.com/article/how-to-register-us-apple-id)。
+需要在非大陆区 Apple ID 的 App Store 中搜索 `sing-box`。可参考教程免费自行注册：👉 [2026美区 Apple ID 注册与激活全流程教程 (免海外手机与信用卡)](/article/how-to-register-us-apple-id/)。
 > [!TIP] **节点选型与连接优化建议**
 > 客户端仅作为本地网络代理引擎，其实际测速带宽、晚高峰稳定性与流媒体/ChatGPT 解锁能力，完全取决于后端节点的线路质量：
-> - 🚀 **追求极致稳定（4K秒开/低延迟）**：推荐搭配物理 IPLC/IEPL 专线，参阅 👉 [2026年第一梯队顶级专线机场测评指南](https://app.notion.com/article/tier1-airports-2026)
-> - 💰 **追求多设备兼容与高性价比**：参阅 👉 [2026年高质量第二梯队机场推荐清单](https://app.notion.com/article/tuijian)
+> - 🚀 **追求极致稳定（4K秒开/低延迟）**：推荐搭配物理 IPLC/IEPL 专线，参阅 👉 [2026年第一梯队顶级专线机场测评指南](/reviews/airport/)
+> - 💰 **追求多设备兼容与高性价比**：参阅 👉 [2026年高质量第二梯队机场推荐清单](/reviews/airport/)
 ---
 ## 🔗 延伸阅读
-- [2026年第一梯队顶级专线机场测评指南](https://app.notion.com/article/tier1-airports-2026)
-- [Clash Verge Rev 详细使用教程](https://app.notion.com/p/3ae4f4cfc8e281bc90bae09afbd54d9e)
-- [v2rayN 详细使用教程](https://app.notion.com/p/3ae4f4cfc8e281f88d05f76341d27a45)
+- [2026年第一梯队顶级专线机场测评指南](/reviews/airport/)
+- [Clash Verge Rev 详细使用教程](/article/clash-verge-rev-tutorial/)
+- [v2rayN 详细使用教程](/article/v2rayn-tutorial/)

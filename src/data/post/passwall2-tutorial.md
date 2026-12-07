@@ -31,7 +31,7 @@ PassWall2 是 OpenWrt 软路由系统下的科学上网代理软件客户端，O
 由于软件支持HTTP、Hysteria、Hysteria2、Shadowsocks (SS)、ShadowsocksR (SSR)、sing-box、Socks5、Trojan、TUIC、V2Ray、WireGuard、Xray等代理协议，如需**免费节点**可以使用搜索引擎搜索。
 ### 收费节点
 免费节点资源少或者觉得免费节点不稳定的话可以考虑购买收费节点。推荐使用全专线 IPLC 机场，技术小白建议购买机场，无需编写配置文件，直接导入节点订阅地址链接即可使用。
-👉 **最新高速机场推荐榜单**：请参阅 [2026年第一梯队顶级专线机场测评指南](https://app.notion.com/article/tier1-airports-2026)，包含了支持 IPLC 专线与全解锁的优质机场。
+👉 **最新高速机场推荐榜单**：请参阅 [2026年第一梯队顶级专线机场测评指南](/reviews/airport/)，包含了支持 IPLC 专线与全解锁的优质机场。
 ---
 ## 添加节点
 作为快速入门篇教程，本文主要讲述从节点订阅地址方式添加节点，主要有三个步骤，分别是复制节点订阅地址、导入节点订阅地址、开启系统代理。
@@ -56,10 +56,10 @@ PassWall2 是 OpenWrt 软路由系统下的科学上网代理软件客户端，O
 支持HTTP、Hysteria、Hysteria2、Shadowsocks (SS)、ShadowsocksR (SSR)、sing-box、Socks5、Trojan、TUIC、V2Ray、WireGuard、Xray等代理协议。
 > [!TIP] **节点选型与连接优化建议**
 > 客户端仅作为本地网络代理引擎，其实际测速带宽、晚高峰稳定性与流媒体/ChatGPT 解锁能力，完全取决于后端节点的线路质量：
-> - 🚀 **追求极致稳定（4K秒开/低延迟）**：推荐搭配物理 IPLC/IEPL 专线，参阅 👉 [2026年第一梯队顶级专线机场测评指南](https://app.notion.com/article/tier1-airports-2026)
-> - 💰 **追求多设备兼容与高性价比**：参阅 👉 [2026年高质量第二梯队机场推荐清单](https://app.notion.com/article/tuijian)
+> - 🚀 **追求极致稳定（4K秒开/低延迟）**：推荐搭配物理 IPLC/IEPL 专线，参阅 👉 [2026年第一梯队顶级专线机场测评指南](/reviews/airport/)
+> - 💰 **追求多设备兼容与高性价比**：参阅 👉 [2026年高质量第二梯队机场推荐清单](/reviews/airport/)
 ---
 ## 🔗 延伸阅读
-- [2026年第一梯队顶级专线机场测评指南](https://app.notion.com/article/tier1-airports-2026)
-- [OpenClash 详细使用教程](https://app.notion.com/p/3ae4f4cfc8e28128a2feec6aa2f4f228)
-- [Clash Verge Rev 详细使用教程](https://app.notion.com/p/3ae4f4cfc8e281bc90bae09afbd54d9e)
+- [2026年第一梯队顶级专线机场测评指南](/reviews/airport/)
+- [OpenClash 详细使用教程](/article/openclash-tutorial/)
+- [Clash Verge Rev 详细使用教程](/article/clash-verge-rev-tutorial/)

@@ -115,5 +115,5 @@ tags:
   - 若后续需要更新之前在国区下载的 App，只需重新切回国区账号，或根据提示输入原国区账号密码更新即可。
 ---
 > [!NOTE]{icon="🎉"} **美区账号注册成功后，下一步建议**
-> 1. **下载推荐客户端**：前往美区 App Store 搜索下载 [Shadowrocket (小火箭)](https://app.notion.com/article/shadowrocket-tutorial) 或 [Stash](https://app.notion.com/article/stash-tutorial)；
-> 1. **搭配优质专线节点**：参考 [2026年第一梯队顶级专线机场测评指南](https://app.notion.com/article/tier1-airports-2026) 获取高速防封节点。
+> 1. **下载推荐客户端**：前往美区 App Store 搜索下载 [Shadowrocket (小火箭)](/article/how-to-use-shadowrocket/) 或 [Stash](/article/stash-tutorial/)；
+> 1. **搭配优质专线节点**：参考 [2026年第一梯队顶级专线机场测评指南](/reviews/airport/) 获取高速防封节点。

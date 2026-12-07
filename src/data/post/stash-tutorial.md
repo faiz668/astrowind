@@ -24,7 +24,7 @@ Stash 是一款 iOS/tvOS/macOS 平台基于规则的多协议代理客户端，�
 ## Stash 下载
 > [!NOTE]{icon="🍎"} **前置准备：美区 Apple ID**
 > 该应用已在大陆区 App Store 下架，下载需要登录美区 Apple ID。
-> 若暂无海外账号，可参考教程：👉 [2026美区 Apple ID 注册与激活全流程教程 (免海外手机与信用卡)](https://app.notion.com/article/how-to-register-us-apple-id) 免费 5 分钟完成。
+> 若暂无海外账号，可参考教程：👉 [2026美区 Apple ID 注册与激活全流程教程 (免海外手机与信用卡)](/article/how-to-register-us-apple-id/) 免费 5 分钟完成。
 ### 官网下载
 **Stash官网**下载地址：[https://apps.apple.com/us/app/stash-rule-based-proxy/id1596063349](https://apps.apple.com/us/app/stash-rule-based-proxy/id1596063349)，Stash 只能使用非大陆区苹果 Apple Store 下载，推荐使用美区 Apple ID 登录后在美区 Apple Store 下载。
 ![Stash App Store 下载](/images/tutorials/stash-tutorial/app-store-download.png)
@@ -40,7 +40,7 @@ Stash 是一款 iOS/tvOS/macOS 平台基于规则的多协议代理客户端，�
 ---
 ## 节点服务器
 节点即大多数科学上网客户端软件中的服务器，在使用之前，首先需要添加一个 Stash 节点即服务端才能使用代理上网功能。
-👉 **最新高速机场推荐榜单**：请参阅 [2026年第一梯队顶级专线机场测评指南](https://app.notion.com/article/tier1-airports-2026)，包含了支持 IPLC 专线与全解锁的优质机场。
+👉 **最新高速机场推荐榜单**：请参阅 [2026年第一梯队顶级专线机场测评指南](/reviews/airport/)，包含了支持 IPLC 专线与全解锁的优质机场。
 ---
 ## 配置文件导入教程
 在使用之前，确认已经获得了节点订阅地址或者托管的配置文件，有三种方式可以导入配置文件，分别是从 URL 下载、扫描 QRcode 下载、从文件导入。
@@ -85,10 +85,10 @@ Stash 是一款 iOS/tvOS/macOS 平台基于规则的多协议代理客户端，�
 支持 Direct, HTTP, Hysteria, Hysteria2, Shadowsocks (SS), ShadowsocksR (SSR), Snell, Socks5, Trojan, TUIC, V2Ray, WireGuard, Xray 等代理协议。
 > [!TIP] **节点选型与连接优化建议**
 > 客户端仅作为本地网络代理引擎，其实际测速带宽、晚高峰稳定性与流媒体/ChatGPT 解锁能力，完全取决于后端节点的线路质量：
-> - 🚀 **追求极致稳定（4K秒开/低延迟）**：推荐搭配物理 IPLC/IEPL 专线，参阅 👉 [2026年第一梯队顶级专线机场测评指南](https://app.notion.com/article/tier1-airports-2026)
-> - 💰 **追求多设备兼容与高性价比**：参阅 👉 [2026年高质量第二梯队机场推荐清单](https://app.notion.com/article/tuijian)
+> - 🚀 **追求极致稳定（4K秒开/低延迟）**：推荐搭配物理 IPLC/IEPL 专线，参阅 👉 [2026年第一梯队顶级专线机场测评指南](/reviews/airport/)
+> - 💰 **追求多设备兼容与高性价比**：参阅 👉 [2026年高质量第二梯队机场推荐清单](/reviews/airport/)
 ---
 ## 🔗 延伸阅读
-- [2026年第一梯队顶级专线机场测评指南](https://app.notion.com/article/tier1-airports-2026)
-- [Surge (iOS / macOS) 详细使用教程](https://app.notion.com/p/3ae4f4cfc8e281e18b72e6fa4f4df417)
-- [Shadowrocket (小火箭) 详细使用教程](https://app.notion.com/p/3ae4f4cfc8e28143a984e6a6fc30ffb4)
+- [2026年第一梯队顶级专线机场测评指南](/reviews/airport/)
+- [Surge (iOS / macOS) 详细使用教程](/article/surge-tutorial/)
+- [Shadowrocket (小火箭) 详细使用教程](/article/how-to-use-shadowrocket/)

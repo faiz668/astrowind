@@ -50,12 +50,12 @@ Mihomo Party是基于Clash Meta(mihomo)内核Windows系统、macOS系统苹果�
 软件的安装教程和一般安软件没什么不同，一般按照默认的选项直接安装即可。
 ---
 ## 服务器节点
-节点即软件中的服务器，在使用之前，首先需要添加一个**Mihomo Party节点**即服务端才能使用代理上网功能，更多节点可参考本站 [2026年第一梯队顶级专线机场测评指南](https://app.notion.com/article/tier1-airports-2026)。
+节点即软件中的服务器，在使用之前，首先需要添加一个**Mihomo Party节点**即服务端才能使用代理上网功能，更多节点可参考本站 [2026年第一梯队顶级专线机场测评指南](/reviews/airport/)。
 ### 免费节点
 由于软件支持Hysteria、Hysteria2、Reality、Shadowsocks、Shadowsocks-2022、Snell、SOCKS、SSH、Trojan、TUIC、VLESS、VLESS-Reality、VLESS-Visison、VLESS-XTLS、VMess、WireGuard等代理协议，如需**免费节点**可以使用搜索引擎搜索。
 ### 收费节点
 免费节点资源少或者觉得免费节点不稳定的话可以考虑购买收费节点。推荐使用全专线 IPLC 机场，技术小白建议购买机场，无需编写配置文件，直接导入节点订阅地址链接即可使用。
-👉 **最新高速机场推荐榜单**：请参阅 [2026年第一梯队顶级专线机场测评指南](https://app.notion.com/article/tier1-airports-2026)（包含支持 IPLC 专线与全解锁的优质机场）。
+👉 **最新高速机场推荐榜单**：请参阅 [2026年第一梯队顶级专线机场测评指南](/reviews/airport/)（包含支持 IPLC 专线与全解锁的优质机场）。
 ### 自己搭建节点
 如果对稳定性要求高且有一定的技术基础，推荐自己搭建节点，速度有保证且安全性也最高，具体搭建教程可参考以下协议：VMess、VLESS (Xray)、Trojan、Shadowsocks。
 ---
@@ -103,10 +103,10 @@ Mihomo Party是基于Clash Meta(mihomo)内核Windows系统、macOS系统苹果�
 支持翻墙协议有Hysteria、Hysteria2、Reality、Shadowsocks、Shadowsocks-2022、Snell、SOCKS、SSH、Trojan、TUIC、VLESS、VLESS-Reality、VLESS-Visison、VLESS-XTLS、VMess、WireGuard等科学上网协议。
 > [!TIP] **节点选型与连接优化建议**
 > 客户端仅作为本地网络代理引擎，其实际测速带宽、晚高峰稳定性与流媒体/ChatGPT 解锁能力，完全取决于后端节点的线路质量：
-> - 🚀 **追求极致稳定（4K秒开/低延迟）**：推荐搭配物理 IPLC/IEPL 专线，参阅 👉 [2026年第一梯队顶级专线机场测评指南](https://app.notion.com/article/tier1-airports-2026)
-> - 💰 **追求多设备兼容与高性价比**：参阅 👉 [2026年高质量第二梯队机场推荐清单](https://app.notion.com/article/tuijian)
+> - 🚀 **追求极致稳定（4K秒开/低延迟）**：推荐搭配物理 IPLC/IEPL 专线，参阅 👉 [2026年第一梯队顶级专线机场测评指南](/reviews/airport/)
+> - 💰 **追求多设备兼容与高性价比**：参阅 👉 [2026年高质量第二梯队机场推荐清单](/reviews/airport/)
 ---
 ## 🔗 延伸阅读
-- [2026年第一梯队顶级专线机场测评指南](https://app.notion.com/article/tier1-airports-2026)
-- [v2rayN 详细使用教程](https://app.notion.com/p/3ae4f4cfc8e281f88d05f76341d27a45)
-- [Clash Verge Rev 详细使用教程](https://app.notion.com/p/3ae4f4cfc8e281bc90bae09afbd54d9e)
+- [2026年第一梯队顶级专线机场测评指南](/reviews/airport/)
+- [v2rayN 详细使用教程](/article/v2rayn-tutorial/)
+- [Clash Verge Rev 详细使用教程](/article/clash-verge-rev-tutorial/)

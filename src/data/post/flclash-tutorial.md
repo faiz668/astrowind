@@ -35,7 +35,7 @@ FlClash 的官方下载渠道主要通过 GitHub 仓库提供，避免第三方�
 ---
 ## 配置 FlClash 软件
 为了通过 FlClash 实现科学上网，我们需要添加一个有效的代理节点。
-👉 **最新高速机场推荐榜单**：请参阅 [2026年第一梯队顶级专线机场测评指南](https://app.notion.com/article/tier1-airports-2026)，包含了支持 IPLC 专线与全解锁的优质机场。
+👉 **最新高速机场推荐榜单**：请参阅 [2026年第一梯队顶级专线机场测评指南](/reviews/airport/)，包含了支持 IPLC 专线与全解锁的优质机场。
 ### FlClash 配置步骤
 1. 登录你的机场后台，找到 **一键订阅 / 复制 Clash 订阅地址**：
 ![复制订阅地址](/images/tutorials/flclash-tutorial/copy-subscription.png)
@@ -52,10 +52,10 @@ FlClash 的官方下载渠道主要通过 GitHub 仓库提供，避免第三方�
 支持 VMess, VLESS, Trojan, Shadowsocks, Shadowsocks-2022, Socks5, HTTP, Hysteria, Hysteria2, TUIC 等协议。
 > [!TIP] **节点选型与连接优化建议**
 > 客户端仅作为本地网络代理引擎，其实际测速带宽、晚高峰稳定性与流媒体/ChatGPT 解锁能力，完全取决于后端节点的线路质量：
-> - 🚀 **追求极致稳定（4K秒开/低延迟）**：推荐搭配物理 IPLC/IEPL 专线，参阅 👉 [2026年第一梯队顶级专线机场测评指南](https://app.notion.com/article/tier1-airports-2026)
-> - 💰 **追求多设备兼容与高性价比**：参阅 👉 [2026年高质量第二梯队机场推荐清单](https://app.notion.com/article/tuijian)
+> - 🚀 **追求极致稳定（4K秒开/低延迟）**：推荐搭配物理 IPLC/IEPL 专线，参阅 👉 [2026年第一梯队顶级专线机场测评指南](/reviews/airport/)
+> - 💰 **追求多设备兼容与高性价比**：参阅 👉 [2026年高质量第二梯队机场推荐清单](/reviews/airport/)
 ---
 ## 🔗 延伸阅读
-- [2026年第一梯队顶级专线机场测评指南](https://app.notion.com/article/tier1-airports-2026)
-- [Clash Verge Rev 详细使用教程](https://app.notion.com/p/3ae4f4cfc8e281bc90bae09afbd54d9e)
-- [Mihomo Party 详细使用教程](https://app.notion.com/p/3ae4f4cfc8e2810090bedbe369d13f27)
+- [2026年第一梯队顶级专线机场测评指南](/reviews/airport/)
+- [Clash Verge Rev 详细使用教程](/article/clash-verge-rev-tutorial/)
+- [Mihomo Party 详细使用教程](/article/mihomo-party-tutorial/)
