@@ -7,6 +7,8 @@ tags:
   - openclash
   - 教程
 author: 'jichang.world'
+image: '~/assets/images/tutorials/openclash/openclash-banner.jpg'
+imageAlt: 'OpenClash 从入门到精通'
 ---
 
 OpenClash 是跑在 OpenWrt 路由器上的代理插件。把它装在路由器上，家里所有设备——手机、电脑、电视——不用逐台配置，就能自动走代理节点。本文讲安装、订阅导入、节点选择和分流规则，目标是装完就能用，ChatGPT 走美国节点，流媒体走香港节点。
@@ -40,6 +42,8 @@ OpenClash 把代理做到路由器这一层。手机连上家里 Wi-Fi 就自动
 
 如果安装时提示缺少依赖，先装依赖包再装 OpenClash。空间不够就先清掉不用的软件包。
 
+![OpenClash 主界面](/images/tutorials/openclash/openclash-interface.jpg)
+
 ## 怎么导入机场订阅链接？
 
 订阅链接从机场用户中心复制，粘贴到 OpenClash 的配置文件订阅里，点更新配置，节点列表就拉下来了。
@@ -48,10 +52,18 @@ OpenClash 把代理做到路由器这一层。手机连上家里 Wi-Fi 就自动
 
 1. 登录机场用户中心，复制 Clash 订阅链接。以尔湾云为例，在用户中心找到订阅链接并复制；扬帆云和 MESL 也是同样的位置。
 2. 在 OpenClash 里找到配置文件订阅，把链接粘贴进去，保存。
+
+![OpenClash 添加节点订阅地址链接](/images/tutorials/openclash/openclash-config-subscribe.jpg)
 3. 点更新配置，等几秒，节点列表出现就是成功了。
+
+![OpenClash 填写具体节点订阅信息](/images/tutorials/openclash/openclash-config-subscribe-add.jpg)
 4. 如果节点列表是空的，先看订阅链接有没有复制全，再看下面订阅更新失败那一节。
 
 [疾风云](/reviews/airport/jifeng/)等机场同样在用户中心提供订阅链接，导入方法一样。
+
+![OpenClash 订阅地址界面一](/images/tutorials/openclash/openclash-subscription-02.jpg)
+
+![OpenClash 订阅地址界面二](/images/tutorials/openclash/openclash-subscription-01.jpg)
 
 ## 节点怎么选？全局、规则、直连有什么区别？
 
@@ -63,7 +75,13 @@ OpenClash 把代理做到路由器这一层。手机连上家里 Wi-Fi 就自动
 | 全局代理 | 所有流量都走节点 | 规则不生效、想全部走代理时 |
 | 直连 | 所有流量都不走节点 | 排查问题、临时关闭代理 |
 
+![OpenClash 切换代理模式](/images/tutorials/openclash/openclash-proxy-mode.jpg)
+
 节点选择上，先用自动选择（按延迟测速自动挑最快的），觉得不稳再手动固定一个节点。看视频卡就换个节点再试，节点速度跟时段有关，晚高峰可能比白天慢。
+
+![OpenClash 切换代理节点](/images/tutorials/openclash/openclash-switch-node.jpg)
+
+![OpenClash 开启系统代理](/images/tutorials/openclash/openclash-start-proxy.jpg)
 
 ## 分流规则怎么设？
 
@@ -79,6 +97,8 @@ OpenClash 把代理做到路由器这一层。手机连上家里 Wi-Fi 就自动
 | 其他国外网站 | 默认节点 | 走自动选择的节点即可 |
 
 在 OpenClash 的策略组里，给上面每一类建一个规则组，分别指定节点。规则可以按域名匹配，也可以直接用现成的规则集。配完先开 ChatGPT 和流媒体各测一次，确认走了对的节点再日常用。
+
+![OpenClash 控制面板](/images/tutorials/openclash/openclash-dashboard.jpg)
 
 ## 订阅更新失败怎么办？
 

@@ -8,6 +8,8 @@ tags:
   - 小火箭
   - 教程
 author: 'jichang.world'
+image: '~/assets/images/tutorials/shadowrocket/shadowrocket-banner.jpg'
+imageAlt: 'Shadowrocket 从入门到精通'
 ---
 
 Shadowrocket，俗称小火箭，是 iOS 上最常用的代理客户端。一次配置，全系统生效，Safari、App、游戏都能走代理。本文讲下载、订阅导入、节点选择和分流设置。
@@ -39,11 +41,15 @@ Shadowrocket 是 iOS 上常用的代理客户端，付费下载，一次配置�
 
 1. 登录机场用户中心，复制订阅链接。以[尔湾云](/reviews/airport/erwan/)为例，在用户中心找到订阅链接并复制；[扬帆云](/reviews/airport/yangfan/)、[MESL](/reviews/airport/mesl/)和[TAG](/reviews/airport/tag/)也是同样的位置。
 2. 打开 Shadowrocket，点右上角加号，选添加订阅。
+
+![Shadowrocket 订阅导入界面](/images/tutorials/shadowrocket/shadowrocket-add-subscribe.jpg)
 3. 把订阅链接粘贴进去，点完成。
 4. 回到首页，下拉刷新，节点列表出现就是成功了。
 5. 如果节点列表是空的，先看订阅链接有没有复制全，再看下面订阅更新失败那一节。
 
 除了粘贴链接，还可以直接扫机场给的订阅二维码，效果一样。小火箭也支持从剪贴板导入，复制好链接后打开 App 会提示是否导入。
+
+![Shadowrocket 自动更新订阅设置](/images/tutorials/shadowrocket/shadowrocket-subscribe-setting.jpg)
 
 ## 节点怎么选、怎么连？
 
@@ -58,6 +64,8 @@ Shadowrocket 是 iOS 上常用的代理客户端，付费下载，一次配置�
 
 选节点的小技巧：先看延迟，数字越小越快；优先选离你近的地区，比如香港、日本；晚高峰节点会变慢，卡了就换一个。也可以开延迟测试，让小火箭自动测一遍所有节点再挑。
 
+![Shadowrocket 开启代理与VPN授权](/images/tutorials/shadowrocket/shadowrocket-start-server.jpg)
+
 ## 全局路由与分流怎么设？
 
 日常用规则模式，只让需要的流量走代理；ChatGPT 配美国节点、流媒体配香港节点，在配置文件里按域名分流。
@@ -71,6 +79,8 @@ Shadowrocket 是 iOS 上常用的代理客户端，付费下载，一次配置�
 | 直连 | 所有流量都不走节点 | 排查问题、临时关闭代理 |
 | 场景 | 按 Wi-Fi 或蜂窝自动切换 | 回家连 Wi-Fi 自动开，出门自动关 |
 
+![Shadowrocket 全局路由选择](/images/tutorials/shadowrocket/shadowrocket-global-routing.jpg)
+
 分流的具体做法，是在配置文件里按域名分组：
 
 | 场景 | 走哪个节点 | 说明 |
@@ -81,6 +91,8 @@ Shadowrocket 是 iOS 上常用的代理客户端，付费下载，一次配置�
 | 其他国外网站 | 默认节点 | 走选中的节点即可 |
 
 小火箭自带一套默认规则，装好就能用。想自己改，就去配置里编辑规则，照上面这张表把 ChatGPT 和流媒体分别指到美国和香港节点。改完先测一次，确认走了对的节点再日常用。
+
+![Shadowrocket 主界面与路由设置](/images/tutorials/shadowrocket/shadowrocket-main.jpg)
 
 ## 订阅更新失败怎么办？
 

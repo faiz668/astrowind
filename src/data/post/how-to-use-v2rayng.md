@@ -7,6 +7,8 @@ tags:
   - v2rayng
   - 教程
 author: 'jichang.world'
+image: '~/assets/images/tutorials/v2rayng/v2rayng-banner.jpg'
+imageAlt: 'v2rayNG从入门到精通'
 ---
 
 V2RayNG 是安卓手机上的 V2Ray 客户端，免费、开源，支持 VMess、VLESS、Trojan、Shadowsocks 等多种协议。配好机场订阅链接，手机就能连上节点上网。本文讲安装、订阅导入、节点选择和分流设置。
@@ -29,6 +31,8 @@ V2RayNG 是安卓上的免费 V2Ray 客户端，支持 VMess、VLESS 等协议�
 
 装完先别急着连，下一节导入订阅再连。
 
+![v2rayNG Google Play 界面](/images/tutorials/v2rayng/v2rayng-google-play.jpg)
+
 ## 怎么导入节点订阅？
 
 订阅链接从机场用户中心复制，在 V2RayNG 里添加订阅、点更新，节点列表就出来了。
@@ -38,10 +42,14 @@ V2RayNG 是安卓上的免费 V2Ray 客户端，支持 VMess、VLESS 等协议�
 1. 登录机场用户中心，复制 V2Ray 订阅链接。以[尔湾云](/reviews/airport/erwan/)为例，在用户中心找到订阅链接并复制；[扬帆云](/reviews/airport/yangfan/)、[MESL](/reviews/airport/mesl/)和[疾风云](/reviews/airport/jifeng/)也是同样的位置。
 2. 打开 V2RayNG，点左上角菜单，选订阅设置，再点右上角加号添加一条订阅。
 3. 把订阅链接粘贴进去，起个名字，保存。
+
+![v2rayNG 添加配置文件](/images/tutorials/v2rayng/v2rayng-add-config.jpg)
 4. 回到订阅设置页，点更新，节点列表出现就是成功了。
 5. 如果节点列表是空的，先看订阅链接有没有复制全，再看下面订阅更新失败那一节。
 
 订阅链接一般以 http 开头，后面跟着一串字符。不同机场的订阅地址不一样，但导入方法都一样。
+
+![v2rayNG 扫描二维码](/images/tutorials/v2rayng/v2rayng-add-qrcode.jpg)
 
 ## 节点怎么选、怎么连？
 
@@ -55,6 +63,8 @@ V2RayNG 是安卓上的免费 V2Ray 客户端，支持 VMess、VLESS 等协议�
 4. 打开浏览器随便开个国外网站，能打开就是通了。
 
 选节点的小技巧：先看延迟，数字越小越快；优先选离你近的地区，比如香港、日本；晚高峰节点会变慢，卡了就换一个。V2RayNG 还能按延迟给节点排序，点一下延迟那一列就行。
+
+![v2rayNG 主界面](/images/tutorials/v2rayng/v2rayng-interface.jpg)
 
 ## 分流怎么设？
 
