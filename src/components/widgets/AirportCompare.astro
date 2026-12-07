@@ -22,7 +22,7 @@ const AIRPORT_COUNT = AIRPORTS.length;
 
 <!-- 本月 Top 3 精选直推 ******************* -->
 <WidgetWrapper id="top3" containerClass="pb-0 md:pb-0">
-  <Headline title="本月 Top 3 精选直推" subtitle="三家主力先看：合眼缘直接点官网直达，想核对再进详情页。" />
+  <Headline title="本月 Top 3 精选直推" />
   <div class="grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-6">
     {
       TOP3.map(({ airport: a, pick, advantage }) => (
@@ -63,10 +63,7 @@ const AIRPORT_COUNT = AIRPORTS.length;
 
 <!-- 全部 7 家：场景 Tab + 轻量筛选对比区 ******************* -->
 <WidgetWrapper id="compare">
-  <Headline
-    title={`${AIRPORT_COUNT} 家机场对比`}
-    subtitle="按场景分组，先点 Tab 缩小范围；每张卡都能直接点官网直达（带邀请码），也可以先进详情页核对。"
-  />
+  <Headline title={`${AIRPORT_COUNT} 家机场对比`} />
 
   <!-- Tab 切换 + 视图切换 -->
   <div class="mb-6 flex flex-wrap items-center gap-2">
@@ -222,7 +219,7 @@ const AIRPORT_COUNT = AIRPORTS.length;
   </div>
 
   <p class="mt-6 text-sm text-muted">
-    免费试用与按量计费：{AIRPORT_COUNT} 家里暂无已核实试用或按量套餐的机场，本页不列未核实的卡片；有核实结果后会补上。价格以各机场官网为准，点官网直达即带本站邀请码。
+    免费试用与按量计费：{AIRPORT_COUNT} 家里暂无已核实试用或按量套餐的机场，本页不列未核实的卡片；有核实结果后会补上。
   </p>
 </WidgetWrapper>
 
