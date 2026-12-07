@@ -14,7 +14,7 @@ Shadowrocket，俗称小火箭，是 iOS 上最常用的代理客户端。一次
 
 ## Shadowrocket 是什么？
 
-Shadowrocket 是 iOS 上最常用的代理客户端，付费下载，一次配置全系统生效，下载需要美区 Apple ID。
+Shadowrocket 是 iOS 上常用的代理客户端，付费下载，一次配置全系统生效，下载需要美区 Apple ID。
 
 它是 iPhone 用户用机场的标准选择。支持 Shadowsocks、VMess、VLESS、Trojan 等多种协议，规则分流做得很好。注意两点：一是它是付费 App，二是国区 App Store 下不到，要用美区 Apple ID 去下载。没有美区号的，先注册一个再来。
 
