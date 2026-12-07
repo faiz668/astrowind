@@ -2,7 +2,6 @@
 
 > jichang.world 静态站。2026-12-07 从 one2agi/astrowind 迁移至 faiz668/astrowind（one2agi 被 GitHub 标记，改走新号恢复自动部署）。
 
-
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/assets/lighthouse-dark.svg">
   <img src=".github/assets/lighthouse-light.svg" align="right" alt="Lighthouse scores: Performance 100, Accessibility 100, Best Practices 100, SEO 100" width="100" height="358">
