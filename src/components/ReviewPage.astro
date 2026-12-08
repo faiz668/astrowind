@@ -53,6 +53,25 @@ const airportName = title.includes('·') ? title.split('·')[1].trim() : title;
 const startingPrice = facts.find((f) => f.label === '起步资费')?.value ?? '';
 const hasPlanNote = plans.some((p) => p.note);
 const metadata = { title, description };
+
+// “协议与客户端”里出现的客户端名，有站内教程的链到对应教程；没有的保持纯文本。
+// 注意：文案里写的是 V2RayN（Windows 客户端），不是 V2RayNG（安卓），链到 V2RayN 教程。
+const CLIENT_TUTORIAL_LINKS: { pattern: RegExp; href: string }[] = [
+  { pattern: /Clash Verge/g, href: '/article/clash-verge-rev-tutorial/' },
+  { pattern: /Shadowrocket/g, href: '/article/how-to-use-shadowrocket/' },
+  { pattern: /Surge/g, href: '/article/surge-tutorial/' },
+  { pattern: /Stash/g, href: '/article/stash-tutorial/' },
+  { pattern: /v2rayN(?!G)/gi, href: '/article/v2rayn-tutorial/' },
+];
+
+function linkifyClients(text: string): string {
+  const escaped = text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  return CLIENT_TUTORIAL_LINKS.reduce(
+    (out, { pattern, href }) =>
+      out.replace(pattern, (m) => `<a class="text-primary underline" href="${href}">${m}</a>`),
+    escaped
+  );
+}
 ---
 
 <Layout metadata={metadata}>
@@ -139,7 +158,7 @@ const metadata = { title, description };
             </div>
             <div class="grid grid-cols-3 gap-4 py-4">
               <dt class="font-semibold">协议与客户端</dt>
-              <dd class="text-muted col-span-2">{detail.protocols}</dd>
+              <dd class="text-muted col-span-2" set:html={linkifyClients(detail.protocols)} />
             </div>
             <div class="grid grid-cols-3 gap-4 py-4">
               <dt class="font-semibold">节点</dt>
