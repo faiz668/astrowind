@@ -1,5 +1,5 @@
 ---
-// 真实内容页：使用教程总站。上面 3 篇选路指南（先选路），下面 16 篇博客文章按客户端/平台分组，
+// 真实内容页：使用教程总站。上面 3 篇选路指南（先选路），下面 19 篇博客文章按客户端/平台分组，
 // 每篇链到它自己的 /article/<slug>/。文章全部用 fetchPosts() 现取、链接用 post.permalink 生成，
 // 不手写死链接；分组只按 slug 归类（frontmatter 的 tags 不成体系，分组是本站的展示决定）。
 import Layout from '~/layouts/PageLayout.astro';
@@ -12,11 +12,11 @@ import type { Post } from '~/types';
 
 const metadata = {
   title: '使用教程',
-  description: '科学上网选路指南与 16 篇客户端教程：先分清买机场、下客户端还是自建，再按你的设备找对应的客户端教程。',
+  description: '科学上网选路指南与 19 篇客户端教程：先分清买机场、下客户端还是自建，再按你的设备找对应的客户端教程。',
 };
 
 // 客户端/平台分组：每组一个 slug 列表，顺序即展示顺序。
-// 12 篇 category 为 tutorials 的客户端教程 + 4 篇 category 为 guides 的指南，共 16 篇。
+// 15 篇 category 为 tutorials 的客户端教程 + 4 篇 category 为 guides 的指南，共 19 篇。
 const GROUPS: { title: string; note: string; slugs: string[] }[] = [
   {
     title: '桌面（Windows / macOS）',
@@ -26,15 +26,15 @@ const GROUPS: { title: string; note: string; slugs: string[] }[] = [
   {
     title: 'iOS',
     note: 'iPhone / iPad',
-    slugs: ['how-to-use-shadowrocket', 'stash-tutorial', 'surge-tutorial'],
+    slugs: ['how-to-use-shadowrocket', 'stash-tutorial', 'surge-tutorial', 'quantumult-x-tutorial'],
   },
-  { title: '安卓', note: '安卓手机', slugs: ['how-to-use-v2rayng', 'flclash-android'] },
+  { title: '安卓', note: '安卓手机', slugs: ['how-to-use-v2rayng', 'flclash-android', 'how-to-use-nekobox'] },
   {
     title: '路由器',
     note: 'OpenWrt 软路由，全家设备共用',
     slugs: ['openclash-tutorial', 'passwall2-tutorial'],
   },
-  { title: '全平台', note: '一套客户端覆盖多个系统', slugs: ['flclash-tutorial', 'sing-box-tutorial'] },
+  { title: '全平台', note: '一套客户端覆盖多个系统', slugs: ['flclash-tutorial', 'sing-box-tutorial', 'how-to-use-hiddify'] },
   {
     title: '通用指南',
     note: '协议选型、客户端总览、测试工具与账号准备',
@@ -54,7 +54,7 @@ const totalArticles = groups.reduce((n, group) => n + group.posts.length, 0);
 <Layout metadata={metadata}>
   <Hero
     title="使用教程"
-    subtitle="先选路，再按设备找教程：3 篇选路指南 + 16 篇客户端教程与指南。"
+    subtitle="先选路，再按设备找教程：3 篇选路指南 + 19 篇客户端教程与指南。"
     actions={[{ variant: 'primary', text: '返回首页', href: '/' }]}
   />
 
