@@ -5,7 +5,7 @@ import { buildLlmsTxt } from '~/utils/llms';
 export const prerender = true;
 
 export const GET = async () => {
-  return new Response(buildLlmsTxt(import.meta.env.SITE), {
+  return new Response(await buildLlmsTxt(import.meta.env.SITE), {
     headers: { 'Content-Type': 'text/plain; charset=utf-8' },
   });
 };

@@ -50,13 +50,13 @@ apps:
         index: true
 
     category:
-      isEnabled: true
+      isEnabled: false # 分类归档页未建（无 /category/ 路由），保持关闭，文章页分类只显示文字不链出
       pathname: 'category' # Category main path /category/some-category, you can change this to "group" (/group/some-category)
       robots:
         index: true
 
     tag:
-      isEnabled: true
+      isEnabled: false # 标签归档页未建（无 /tag/ 路由），保持关闭，标签只显示文字不链出
       pathname: 'tag' # Tag main path /tag/some-tag, you can change this to "topics" (/topics/some-category)
       robots:
         index: false

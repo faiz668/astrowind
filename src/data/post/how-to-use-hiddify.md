@@ -1,7 +1,7 @@
 ---
 publishDate: 2026-12-08T00:00:00Z
 title: 'Hiddify 教程：全平台导入订阅、选节点与代理模式'
-excerpt: 'Hiddify 是免费开源的全平台代理客户端，基于 sing-box 内核。本文讲怎么下载、导入机场订阅、选节点、设系统代理与 VPN 模式，以及订阅更新失败怎么办。'
+excerpt: 'Hiddify 是免费开源的全平台代理客户端，基于 sing-box 内核，Windows、macOS、Linux、安卓、iOS 都能装。本文讲怎么下载安装、导入机场订阅、选节点、设系统代理与 VPN 模式、切路由模式，以及订阅更新失败怎么办。'
 category: 'tutorials'
 tags:
   - hiddify

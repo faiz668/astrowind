@@ -1,12 +1,15 @@
 // llms.txt / llms-full.txt 的生成器：内容全部从站内已有数据源派生——
-// 机场取 src/data/airports.ts，问答取 src/data/faq.ts，页面取 src/data/search-index.ts。
-// 不编机场、不编数据、不编评分；链接一律用构建时站址（PUBLIC_SITE_URL）拼绝对地址，
-// 邀请链接只出现在详情页里，llms 文件只链详情页，不泄露邀请码。
+// 机场取 src/data/airports.ts，问答取 src/data/faq.ts，页面取 src/data/search-index.ts，
+// 教程文章取博客内容集合（fetchPosts）。不编机场、不编数据、不编评分；
+// 链接一律用构建时站址（PUBLIC_SITE_URL）拼绝对地址，邀请链接只出现在详情页里，
+// llms 文件只链详情页，不泄露邀请码。
 import { METADATA } from 'astrowind:config';
 
 import { getAirportsSortedByMonthlyValue } from '~/data/airports';
 import { FAQ_GROUPS } from '~/data/faq';
 import { SEARCH_INDEX } from '~/data/search-index';
+import { fetchPosts } from '~/utils/blog';
+import { getPermalink } from '~/utils/permalinks';
 
 const stripHtml = (html = '') =>
   html
@@ -30,9 +33,10 @@ const KEY_PAGE_HREFS = [
   '/search/',
 ] as const;
 
-export function buildLlmsTxt(siteBase: string): string {
+export async function buildLlmsTxt(siteBase: string): Promise<string> {
   const base = cleanBase(siteBase);
   const airports = getAirportsSortedByMonthlyValue();
+  const posts = await fetchPosts();
   const lines: string[] = [];
 
   lines.push('# jichang.world', '');
@@ -49,6 +53,11 @@ export function buildLlmsTxt(siteBase: string): string {
     if (!entry) continue;
     lines.push(`- [${entry.title}](${base}${entry.href}): ${entry.description}`);
   }
+  lines.push('', `## 使用教程（${posts.length} 篇）`, '');
+  for (const post of posts) {
+    const desc = post.excerpt ? `：${post.excerpt}` : '';
+    lines.push(`- [${post.title}](${base}${getPermalink(post.permalink, 'post')})${desc}`);
+  }
   lines.push(
     '',
     '## 说明',
@@ -60,10 +69,11 @@ export function buildLlmsTxt(siteBase: string): string {
   return lines.join('\n');
 }
 
-export function buildLlmsFullTxt(siteBase: string): string {
+export async function buildLlmsFullTxt(siteBase: string): Promise<string> {
   const base = cleanBase(siteBase);
   const airports = getAirportsSortedByMonthlyValue();
-  const lines: string[] = [buildLlmsTxt(base).trimEnd(), '', '## 各机场详情', ''];
+  const posts = await fetchPosts();
+  const lines: string[] = [(await buildLlmsTxt(base)).trimEnd(), '', '## 各机场详情', ''];
 
   for (const a of airports) {
     lines.push(`### ${a.name}`, '');
@@ -83,6 +93,10 @@ export function buildLlmsFullTxt(siteBase: string): string {
   lines.push('## 全站页面', '');
   for (const entry of SEARCH_INDEX) {
     lines.push(`- [${entry.title}](${base}${entry.href}): ${entry.description}`);
+  }
+  for (const post of posts) {
+    const desc = post.excerpt ? `: ${post.excerpt}` : '';
+    lines.push(`- [${post.title}](${base}${getPermalink(post.permalink, 'post')})${desc}`);
   }
   lines.push('');
   return lines.join('\n');

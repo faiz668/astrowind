@@ -51,9 +51,9 @@ export const SEARCH_INDEX: SearchEntry[] = [
   },
   {
     title: '使用教程',
-    description: '从买机、SSH 到建站与排障的递进路线',
+    description: '按设备找客户端教程：先选路，再按 Windows、macOS、iOS、安卓、路由器找对应的客户端教程',
     href: '/tutorials/',
-    keywords: '教程 SSH 买机 建站 排障 新手',
+    keywords: '教程 客户端 Hiddify NekoBox Quantumult X Shadowrocket V2RayNG Clash 新手',
   },
   {
     title: '科学上网怎么选路线',

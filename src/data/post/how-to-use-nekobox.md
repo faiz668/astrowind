@@ -1,7 +1,7 @@
 ---
 publishDate: 2026-12-08T00:00:00Z
 title: 'NekoBox 教程：安卓导入订阅、选节点与 TUN 模式'
-excerpt: 'NekoBox 是安卓上的免费代理客户端，基于 sing-box 内核，协议全、规则细。本文讲怎么从 GitHub 下 APK、导入订阅、选节点、开 TUN 模式，以及订阅更新失败怎么办。'
+excerpt: 'NekoBox 是安卓上的免费代理客户端，基于 sing-box 内核，协议全、规则细，支持 VLESS、Trojan、Hysteria2。本文讲怎么从 GitHub 下 APK、导入订阅、选节点、开 TUN 模式、设分流规则，以及订阅更新失败怎么办。'
 category: 'tutorials'
 tags:
   - nekobox
