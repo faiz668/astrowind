@@ -1,6 +1,6 @@
 ---
 publishDate: 2026-09-28T00:00:00Z
-title: 'FIClash 使用教程'
+title: 'FlClash 安卓使用教程'
 excerpt: '为了帮助网络封锁地区的用户自由的享受互联网服务而生。FlClash - Android支持20多种协议，可以运行在全平台操作系统。FlClash - Android是一个开源、安全且无广告的项目，旨在提供一个功能强大、用户友好的翻墙客户端，让用户可以连接到自己购买的节点服务器。'
 image: '/images/tutorials/flclash-android/step-01-config.png'
 imageAlt: '进入页面后，点击“配置”'

@@ -11,11 +11,7 @@ image: '~/assets/images/tutorials/openclash/openclash-banner.jpg'
 imageAlt: 'OpenClash 从入门到精通'
 ---
 
-OpenClash 是跑在 OpenWrt 路由器上的代理插件。把它装在路由器上，家里所有设备——手机、电脑、电视——不用逐台配置，就能自动走代理节点。本文讲安装、订阅导入、节点选择和分流规则，目标是装完就能用，ChatGPT 走美国节点，流媒体走香港节点。
-
 ## OpenClash 是什么？适合哪些人？
-
-OpenClash 是跑在 OpenWrt 路由器上的代理插件，装一次，全家设备自动走代理，不用每台设备单独配。
 
 OpenClash 把代理做到路由器这一层。手机连上家里 Wi-Fi 就自动走节点，电视、游戏机这些装不了客户端的设备也能用。适合家里设备多、或者有电视和游戏机要走代理的人。如果你只有一台手机要用，直接装手机客户端更简单，不用折腾路由器。
 

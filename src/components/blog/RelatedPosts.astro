@@ -21,8 +21,8 @@ const relatedPosts = post.tags ? await getRelatedPosts(post, 4) : [];
       classes={{
         container: 'pt-0 lg:pt-0 md:pt-0 ',
       }}
-      title="Related Posts"
-      linkText="View All Posts"
+      title="相关教程"
+      linkText="查看全部文章"
       linkUrl={getBlogPermalink()}
       postIds={relatedPosts.map((post) => post.id)}
     />
