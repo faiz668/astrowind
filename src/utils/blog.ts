@@ -62,10 +62,16 @@ const getNormalizedPost = async (post: CollectionEntry<'post'>): Promise<Post> =
   const publishDate = new Date(rawPublishDate);
   const updateDate = rawUpdateDate ? new Date(rawUpdateDate) : undefined;
 
+  // 分类标题汉化：frontmatter 只写英文 slug，展示用中文。
+  const CATEGORY_TITLES: Record<string, string> = {
+    tutorials: '使用教程',
+    guides: '指南',
+  };
+
   const category = rawCategory
     ? {
         slug: cleanSlug(rawCategory),
-        title: rawCategory,
+        title: CATEGORY_TITLES[cleanSlug(rawCategory)] ?? rawCategory,
       }
     : undefined;
 
