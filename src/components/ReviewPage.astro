@@ -37,6 +37,8 @@ interface Props {
   plansNote?: string;
   /** 购买前必看逐项数据（含每家单独的适合/不适合/劝退线与数据来源） */
   detail?: AirportDetail;
+  /** 站长推荐理由（仅 MESL）：详情页 Hero 后展示推荐理由块。 */
+  editorPick?: { reasons: { label: string; text: string }[] };
 }
 
 const {
@@ -51,6 +53,7 @@ const {
   plans = [],
   plansNote,
   detail,
+  editorPick,
 } = Astro.props;
 const airportName = title.includes('·') ? title.split('·')[1].trim() : title;
 const startingPrice = facts.find((f) => f.label === '起步资费')?.value ?? '';
@@ -91,6 +94,25 @@ function linkifyClients(text: string): string {
   />
 
   <section class="mx-auto max-w-3xl px-4 py-10 sm:px-6">
+    {
+      editorPick && (
+        <div class="mb-8 rounded-xl border border-amber-300 bg-amber-50 p-5 dark:border-amber-700 dark:bg-amber-950/40">
+          <h2 class="text-lg font-bold text-amber-800 dark:text-amber-200">
+            <span class="rounded-full bg-amber-500 px-2.5 py-0.5 text-sm font-bold whitespace-nowrap text-white">
+              ⭐ 站长推荐
+            </span>
+          </h2>
+          <ul class="mt-3 list-disc space-y-2 pl-5 text-[15px] leading-relaxed">
+            {editorPick.reasons.map((r) => (
+              <li>
+                <span class="font-bold">{r.label}：</span>
+                {r.text}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )
+    }
     <dl class="divide-y divide-gray-200 dark:divide-gray-800">
       {
         facts.map((fact) => (

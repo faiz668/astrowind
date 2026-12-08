@@ -91,6 +91,8 @@ export interface Airport {
   related: RelatedAirport[];
   /** Top 3 精选标记：pick 角标 + 核心优势文案 */
   top3?: { pick: string; advantage: string };
+  /** 站长推荐（仅 MESL）：Top 3 卡片打「站长推荐」徽标，详情页展示推荐理由。 */
+  editorPick?: { reasons: { label: string; text: string }[] };
   searchDescription: string;
   searchKeywords: string;
   /** 索引页卡片描述 = line + cardSuffix（仅 MESL、SSRDOG、TAG 有月价后缀） */
@@ -139,6 +141,17 @@ export const AIRPORTS: Airport[] = [
       { slug: 'ssrdog', blurb: '高端专线：¥105/季 150G/月，深港 IEPL。' },
     ],
     top3: { pick: '年付大带宽', advantage: '10Gbps 超大带宽，170+ 原生及家宽 IP。' },
+    editorPick: {
+      reasons: [
+        { label: '超稳定', text: '站长评价：表现超稳定，适合当主力机场。' },
+        { label: '原生家庭 IP', text: '170+ 原生及家宽 IP。' },
+        {
+          label: 'IP 地区广',
+          text: '家宽 IP 覆盖 28 个地区，包括香港、台湾、日本、美国、英国等（据 2026-10-27 文档，以客户端实际显示为准）。',
+        },
+        { label: '性价比高', text: '¥155/年 50G/月，折合 ¥12.92/月，是站内 7 家中折合月价最低的。' },
+      ],
+    },
     searchDescription: '¥155/年 50G/月，10Gbps',
     searchKeywords: 'MESL 155 50G IPLC IEPL',
     cardSuffix: '年付折合约 ¥12.9/月。',
@@ -490,8 +503,8 @@ export const AIRPORTS: Airport[] = [
   },
 ];
 
-/** Top 3 精选的展示顺序（与现行 AirportCompare 的 TOP3 顺序一致）。 */
-export const TOP3_ORDER = ['erwan', 'yangfan', 'mesl'] as const;
+/** Top 3 精选的展示顺序（与现行 AirportCompare 的 TOP3 顺序一致）：MESL 站长推荐打头。 */
+export const TOP3_ORDER = ['mesl', 'erwan', 'yangfan'] as const;
 
 /**
  * 搜索索引里机场条目的现行顺序（按原 search-index.ts 的条目顺序原样保留，

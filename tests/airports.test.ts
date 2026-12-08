@@ -169,19 +169,32 @@ test('related blurbs match the current copy', () => {
   assert.equal(yangfanErwan?.blurb, '性价比均衡：¥24.99/月 100GB，IPLC + 隧道中转。');
 });
 
-test('top3 is erwan, yangfan, mesl in order with the live pick labels', () => {
+test('top3 is mesl, erwan, yangfan in order with the live pick labels', () => {
   const top3 = getTop3();
   assert.deepEqual(
     top3.map((t) => t.airport.slug),
-    ['erwan', 'yangfan', 'mesl']
+    ['mesl', 'erwan', 'yangfan']
   );
   assert.deepEqual(
     top3.map((t) => t.pick),
-    ['原生住宅 IP 首选', '均衡主力', '年付大带宽']
+    ['年付大带宽', '原生住宅 IP 首选', '均衡主力']
   );
   assert.deepEqual(
     top3.map((t) => t.advantage),
-    ['原生住宅 IP，支持月付试水。', '4K/8K 极清播放，高码率极清优化。', '10Gbps 超大带宽，170+ 原生及家宽 IP。']
+    ['10Gbps 超大带宽，170+ 原生及家宽 IP。', '原生住宅 IP，支持月付试水。', '4K/8K 极清播放，高码率极清优化。']
+  );
+});
+
+test('only mesl carries the editor pick with four grounded reasons', () => {
+  assert.deepEqual(
+    AIRPORTS.filter((a) => a.editorPick).map((a) => a.slug),
+    ['mesl']
+  );
+  const reasons = getAirportBySlug('mesl')!.editorPick!.reasons;
+  assert.equal(reasons.length, 4);
+  assert.deepEqual(
+    reasons.map((r) => r.label),
+    ['超稳定', '原生家庭 IP', 'IP 地区广', '性价比高']
   );
 });
 

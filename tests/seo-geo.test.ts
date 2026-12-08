@@ -167,6 +167,31 @@ test('every detail page meta description is the dedicated ~150-char metaDescript
   }
 });
 
+test('editor pick badge shows on the mesl top3 card and mesl detail page only', () => {
+  const home = readDist('index.html');
+  assert.ok(home.includes('站长推荐'), 'homepage Top 3 must show the editor pick badge');
+  // Top 3 顺序：MESL 打头，尔湾云、扬帆云随后（只在 top3 区块内查，Hero 副标题里另有已核实名单，顺序不同）。
+  const top3 = ['MESL', '尔湾云', '扬帆云'];
+  const top3Section = home.slice(home.indexOf('id="top3"'));
+  const positions = top3.map((name) => top3Section.indexOf(`>${name}<`));
+  assert.ok(
+    positions.every((p) => p > 0),
+    'homepage Top 3 must list MESL, erwan and yangfan'
+  );
+  assert.ok(positions[0] < positions[1] && positions[1] < positions[2], 'Top 3 order must be MESL, erwan, yangfan');
+  const mesl = readDist('reviews/airport/mesl/index.html');
+  assert.ok(mesl.includes('站长推荐'), 'mesl detail must show the recommendation block');
+  for (const reason of ['超稳定', '原生家庭 IP', 'IP 地区广', '性价比高']) {
+    assert.ok(mesl.includes(reason), `mesl detail must list the reason: ${reason}`);
+  }
+  for (const slug of ['erwan', 'yangfan', 'jifeng', 'ssrdog', 'tag', 'wgetcloud']) {
+    assert.ok(
+      !readDist(`reviews/airport/${slug}/index.html`).includes('站长推荐'),
+      `${slug} detail must not carry the editor pick badge`
+    );
+  }
+});
+
 test('homepage emits an ItemList of the 7 airports in ascending monthly price', () => {
   const html = readDist('index.html');
   const base = siteBase();
