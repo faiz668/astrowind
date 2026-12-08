@@ -28,7 +28,7 @@ export const headerData = {
       links: [
         { text: '关于本站', href: getPermalink('/about/') },
         { text: '常见问题', href: getPermalink('/faq/') },
-        { text: '最新对比', href: '/#compare' },
+        { text: '精选机场', href: '/#compare' },
       ],
     },
     { text: '站内搜索', href: getPermalink('/search/') },

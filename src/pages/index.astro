@@ -23,7 +23,7 @@ const AIRPORT_COUNT = AIRPORTS.length;
 const metadata = {
   title: 'jichang.world — 专业的机场推荐与科学上网指南',
   description:
-    'jichang.world 精选 7 家稳定机场推荐：尔湾云、扬帆云、MESL 官网登录核实，按月付、专线、性价比分组对比，价格套餐以官网为准；另附 19 篇客户端教程与选路指南，30 秒选到合适的机场订阅。',
+    'jichang.world 精选 7 家稳定机场推荐：尔湾云、扬帆云、MESL 官网登录核实，按月付、专线、性价比分组，价格套餐以官网为准；另附 19 篇客户端教程与选路指南，30 秒选到合适的机场订阅。',
   ignoreTitleTemplate: true,
 };
 
@@ -56,7 +56,7 @@ const structuredData = [
   {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
-    name: '7 家机场对比',
+    name: '7 家精选机场',
     itemListOrder: 'https://schema.org/ItemListOrderAscending',
     itemListElement: getAirportsSortedByMonthlyValue().map((a, i) => ({
       '@type': 'ListItem',
@@ -76,7 +76,7 @@ const structuredData = [
   <Hero
     compact
     actions={[
-      { variant: 'primary', text: `直接看 ${AIRPORT_COUNT} 家对比`, href: '/#compare' },
+      { variant: 'primary', text: `直接看 ${AIRPORT_COUNT} 家精选`, href: '/#compare' },
       { variant: 'secondary', text: '新手 30 秒选路', href: '/#direction' },
     ]}
   >
@@ -201,7 +201,7 @@ const structuredData = [
 
   <!-- 收尾 ******************* -->
 
-  <CallToAction actions={[{ variant: 'primary', text: `直接看 ${AIRPORT_COUNT} 家对比`, href: '/#compare' }]}>
+  <CallToAction actions={[{ variant: 'primary', text: `直接看 ${AIRPORT_COUNT} 家精选`, href: '/#compare' }]}>
     <Fragment slot="title">先选方向，<br class="block sm:hidden" />再看推荐与详情</Fragment>
   </CallToAction>
 </Layout>

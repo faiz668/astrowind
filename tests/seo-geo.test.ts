@@ -187,6 +187,12 @@ test('top3 order is mesl, erwan, yangfan and no editor pick badge remains', () =
   }
 });
 
+test('homepage never uses the word 对比; the airports are presented as 精选', () => {
+  const home = readDist('index.html');
+  assert.ok(!home.includes('对比'), 'homepage must not use 对比');
+  assert.ok(home.includes('精选'), 'homepage must present the airports as 精选');
+});
+
 test('homepage emits an ItemList of the 7 airports in ascending monthly price', () => {
   const html = readDist('index.html');
   const base = siteBase();
