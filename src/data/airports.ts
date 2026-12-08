@@ -124,7 +124,7 @@ export const AIRPORTS: Airport[] = [
     line: 'BGP + IPLC / IEPL 专线，10Gbps 超大带宽，170+ 原生及家宽 IP。',
     description: '高端专线：10Gbps 超大带宽与纯净家宽 IP 专家。BGP + IPLC / IEPL 专线，170+ 原生及家宽 IP。',
     metaDescription:
-      'MESL 高端专线测评：¥155/年起（50G/月），10Gbps 超大带宽，170+ 原生及家宽 IP，BGP + IPLC / IEPL 专线，解锁 Netflix 4K、Disney+、HBO Max、ChatGPT Plus。仅年付起，支付宝、微信支付；2026.12 官网登录核实，价格以官网为准。',
+      'MESL 高端专线测评：¥155/年起（50G/月），10Gbps 超大带宽，170+ 原生及家宽 IP，BGP + IPLC / IEPL 专线，解锁 Netflix 4K、Disney+、HBO Max、ChatGPT Plus、动画疯、TikTok。支付宝、微信支付；2026.12 官网登录核实，价格以官网为准。',
     facts: [
       { label: '起步资费', value: '¥155/年（50G/月）' },
       { label: '物理线路', value: 'BGP + IPLC / IEPL 专线' },
