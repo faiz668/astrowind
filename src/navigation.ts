@@ -1,7 +1,6 @@
 // 导航按 vpsknow 首页的 8 个入口 + 测评中心结构改写；页脚按 vpsknow 的
 // 热门资源导航 / 核心推荐 / 关于与法律三组改写。
 import { getPermalink, getAsset } from './utils/permalinks';
-import { AIRPORTS } from './data/airports';
 
 export const headerData = {
   links: [
