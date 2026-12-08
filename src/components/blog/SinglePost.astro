@@ -37,7 +37,8 @@ const { post, url } = Astro.props;
                       {' '}
                       ·{' '}
                       <span class="inline-block">
-                        Updated <time datetime={post.updateDate.toISOString()}>{getFormattedDate(post.updateDate)}</time>
+                        Updated{' '}
+                        <time datetime={post.updateDate.toISOString()}>{getFormattedDate(post.updateDate)}</time>
                       </span>
                     </>
                   )
