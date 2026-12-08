@@ -1,0 +1,89 @@
+---
+import type { MarkdownHeading } from 'astro';
+
+export interface Props {
+  headings: MarkdownHeading[];
+}
+
+const { headings } = Astro.props;
+
+const items = (headings ?? []).filter((heading) => heading.depth >= 1 && heading.depth <= 3);
+
+// Indent by depth: H1 flush, H2 one step, H3 two steps.
+const indentClass = (depth: number) => (depth === 1 ? 'pl-3' : depth === 2 ? 'pl-6' : 'pl-9');
+---
+
+{
+  items.length > 0 && (
+    <nav id="toc" aria-label="本页目录">
+      <p class="mb-3 border-b pb-2 text-sm font-semibold text-gray-900 dark:text-slate-200">本页目录</p>
+      <ul class="space-y-0.5">
+        {items.map((heading) => (
+          <li>
+            <a
+              href={`#${heading.slug}`}
+              data-slug={heading.slug}
+              data-active="false"
+              class={`toc-link block border-l-2 border-transparent py-1 text-sm text-muted transition-colors hover:text-primary ${indentClass(heading.depth)}`}
+            >
+              {heading.text}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  )
+}
+
+<script>
+  // Scroll-spy: highlight the TOC entry for the section currently near the top.
+  const initTocSpy = () => {
+    const toc = document.getElementById('toc');
+    if (!toc) return;
+    const links = Array.from(toc.querySelectorAll('a[data-slug]'));
+    if (links.length === 0) return;
+
+    const headings = links
+      .map((link) => document.getElementById(link.getAttribute('data-slug') || ''))
+      .filter((el) => el !== null);
+    if (headings.length === 0) return;
+
+    const setActive = (slug) => {
+      links.forEach((link) => {
+        link.setAttribute('data-active', link.getAttribute('data-slug') === slug ? 'true' : 'false');
+      });
+    };
+
+    // Highlight the first heading until the user scrolls.
+    setActive(headings[0].id);
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActive(entry.target.id);
+          }
+        });
+      },
+      // Active band: from 80px below the viewport top (matches the headings'
+      // scroll-mt) down to 30% of the viewport height.
+      { rootMargin: '-80px 0px -70% 0px' }
+    );
+
+    headings.forEach((heading) => observer.observe(heading));
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initTocSpy);
+  } else {
+    initTocSpy();
+  }
+</script>
+
+<style>
+  .toc-link[data-active='true'] {
+    color: var(--aw-color-primary);
+    font-weight: 600;
+    border-color: var(--aw-color-primary);
+  }
+</style>
