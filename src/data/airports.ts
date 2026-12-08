@@ -11,7 +11,7 @@
 // - 价格：尔湾云/疾风云按官网商店最低档 ¥24.99/月 100GB；扬帆云按第三方多站一致的现价
 //   ¥19.99/月（LV1 于 2026 年 4 月从 ¥15.99 涨价）；SSRDOG 按 2026 年更新的两站说法，
 //   轻量季付 ¥105 起（2026 年 4 月取消月付）；MESL、TAG、WgetCloud 价格不动。
-// - 邀请码以 Notion 平台信息库为准：尔湾云 ewanwtt.net、疾风云 jif637.net（code 不变）。
+// - 邀请码以 Notion 平台信息库为准：尔湾云 ewanwtt.net、疾风云 j134.net（code 不变）。
 //   2026-12-07 Ti 把尔湾云改回 ewanwtt.net，推翻 12-06 的 erwan6.net。
 
 export type AirportGroup = 'top' | 'premium' | 'balanced';
@@ -285,7 +285,7 @@ export const AIRPORTS: Airport[] = [
       { label: '核心亮点', value: '全节点 1.0x 透明倍率，每日签到领流量' },
       { label: '场景分组', value: '性价比均衡' },
     ],
-    officialUrl: 'https://jif637.net?code=uL6I',
+    officialUrl: 'https://j134.net/?code=uL6I',
     related: [
       { slug: 'yangfan', blurb: '性价比均衡：¥19.99/月 100G，4K/8K 极清。' },
       { slug: 'ssrdog', blurb: '高端专线：¥105/季 150G/月，深港 IEPL。' },
