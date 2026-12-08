@@ -97,7 +97,8 @@ test('search page static count matches the real index size', () => {
   const expected = (script.match(/\{title:/g) ?? []).length;
   assert.ok(expected > 0, 'embedded index must have entries');
   assert.ok(html.includes(`共收录 ${expected} 个页面`), `search page must show the real count ${expected}`);
-  assert.ok(!html.includes('共收录 46 个页面'), 'search page must not show the stale 46');
+  // 2026-12-08 新增 Hiddify、NekoBox、Quantumult X 3 篇后总数 46（旧值 43 已过期）。
+  assert.ok(!html.includes('共收录 43 个页面'), 'search page must not show the stale 43');
 });
 
 test('no stale counts or removed groups in any built page', () => {
