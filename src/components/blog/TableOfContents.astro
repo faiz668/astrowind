@@ -48,7 +48,7 @@ const indentClass = (depth: number) => (depth === 1 ? 'pl-3' : depth === 2 ? 'pl
       .filter((el) => el !== null);
     if (headings.length === 0) return;
 
-    const setActive = (slug) => {
+    const setActive = (slug: string) => {
       links.forEach((link) => {
         link.setAttribute('data-active', link.getAttribute('data-slug') === slug ? 'true' : 'false');
       });
