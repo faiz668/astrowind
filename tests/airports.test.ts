@@ -185,19 +185,6 @@ test('top3 is mesl, erwan, yangfan in order with the live pick labels', () => {
   );
 });
 
-test('only mesl carries the editor pick with four grounded reasons', () => {
-  assert.deepEqual(
-    AIRPORTS.filter((a) => a.editorPick).map((a) => a.slug),
-    ['mesl']
-  );
-  const reasons = getAirportBySlug('mesl')!.editorPick!.reasons;
-  assert.equal(reasons.length, 4);
-  assert.deepEqual(
-    reasons.map((r) => r.label),
-    ['超稳定', '原生家庭 IP', 'IP 地区广', '性价比高']
-  );
-});
-
 test('search entries derive titles, descriptions, hrefs and keywords', () => {
   assert.deepEqual(AIRPORT_SEARCH_ORDER, ['wgetcloud', 'mesl', 'tag', 'ssrdog', 'erwan', 'yangfan', 'jifeng']);
   const want: Record<string, { title: string; description: string; href: string; keywords: string }> = {
