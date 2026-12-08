@@ -67,7 +67,10 @@ test('compare zone puts monthly-payable first, then non-monthly, each by monthly
     sorted.slice(0, 4).every((a) => !a.billing),
     'first 4 must all support monthly'
   );
-  assert.ok(sorted.slice(4).every((a) => !!a.billing), 'last 3 must all be non-monthly only');
+  assert.ok(
+    sorted.slice(4).every((a) => !!a.billing),
+    'last 3 must all be non-monthly only'
+  );
 });
 
 test('every airport has an https invite link', () => {

@@ -12,8 +12,7 @@ import type { Post } from '~/types';
 
 const metadata = {
   title: '使用教程',
-  description:
-    '科学上网选路指南与 16 篇客户端教程：先分清买机场、下客户端还是自建，再按你的设备找对应的客户端教程。',
+  description: '科学上网选路指南与 16 篇客户端教程：先分清买机场、下客户端还是自建，再按你的设备找对应的客户端教程。',
 };
 
 // 客户端/平台分组：每组一个 slug 列表，顺序即展示顺序。
@@ -87,7 +86,11 @@ const totalArticles = groups.reduce((n, group) => n + group.posts.length, 0);
   />
 
   <section class="mx-auto max-w-6xl px-6 py-12 sm:py-16">
-    <Headline tagline="客户端教程" title="客户端教程" subtitle={`共 ${totalArticles} 篇，按你的设备找：点标题进教程。`} />
+    <Headline
+      tagline="客户端教程"
+      title="客户端教程"
+      subtitle={`共 ${totalArticles} 篇，按你的设备找：点标题进教程。`}
+    />
     <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
       {
         groups.map((group) => (
@@ -100,9 +103,7 @@ const totalArticles = groups.reduce((n, group) => n + group.posts.length, 0);
                   <a href={getPermalink(post.permalink, 'post')} class="font-semibold hover:text-primary">
                     {post.title}
                   </a>
-                  {post.excerpt && (
-                    <p class="mt-1 line-clamp-2 text-sm leading-relaxed text-muted">{post.excerpt}</p>
-                  )}
+                  {post.excerpt && <p class="mt-1 line-clamp-2 text-sm leading-relaxed text-muted">{post.excerpt}</p>}
                 </li>
               ))}
             </ul>
