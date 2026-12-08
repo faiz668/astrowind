@@ -165,7 +165,7 @@ test('homepage emits an ItemList of the 7 airports in ascending monthly price', 
   assert.deepEqual(
     items.map((i) => i.name),
     sorted.map((a) => a.name),
-    'ItemList order must match the compare zone (monthly price ascending)'
+    'ItemList order must match the monthly-value ascending order (JSON-LD keeps the canonical ascending order; the compare zone now leads with monthly-payable)'
   );
   items.forEach((item, i) => {
     assert.equal(item.position, i + 1, `ItemList position ${i + 1} must be sequential`);

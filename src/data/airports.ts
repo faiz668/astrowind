@@ -68,7 +68,7 @@ export interface Airport {
   name: string;
   group: AirportGroup;
   groupLabel: string;
-  /** 折合月价（数值，单位元/月）：月付原价、季付÷3、年付÷12；对比区默认按它升序 */
+  /** 折合月价（数值，单位元/月）：月付原价、季付÷3、年付÷12；对比区组内按它升序（见 getAirportsForCompare） */
   monthlyValue: number;
   price: string;
   traffic: string;
@@ -104,7 +104,7 @@ export const GROUP_LABELS: Record<AirportGroup, string> = {
   balanced: '性价比均衡',
 };
 
-/** 按折合月价升序排列（与对比区现行顺序一致）。 */
+/** 按折合月价升序排列。首页 ItemList 与 llms.txt 用这个顺序；对比区另按月付优先排，见 getAirportsForCompare。 */
 export const AIRPORTS: Airport[] = [
   {
     slug: 'mesl',
@@ -484,6 +484,21 @@ export function getAirportBySlug(slug: string): Airport | undefined {
 
 export function getAirportsSortedByMonthlyValue(): Airport[] {
   return [...AIRPORTS].sort((a, b) => a.monthlyValue - b.monthlyValue);
+}
+
+/**
+ * 对比区顺序：支持月付的排在前面（组内按折合月价升序），仅年付/季付起步的排在后面（组内同样按折合月价升序）。
+ * “支持月付”与对比区 data-monthly 属性一致：没有 billing 字段即支持月付。
+ * 首页 ItemList JSON-LD 与 llms.txt 仍用 getAirportsSortedByMonthlyValue()（纯折合月价升序），
+ * 那两处声称“升序”，与对比区的月付优先顺序是两回事，别混用。
+ */
+export function getAirportsForCompare(): Airport[] {
+  return [...AIRPORTS].sort((a, b) => {
+    const aNonMonthly = a.billing ? 1 : 0;
+    const bNonMonthly = b.billing ? 1 : 0;
+    if (aNonMonthly !== bNonMonthly) return aNonMonthly - bNonMonthly;
+    return a.monthlyValue - b.monthlyValue;
+  });
 }
 
 export function getGroupCounts(): Record<AirportGroup, number> {

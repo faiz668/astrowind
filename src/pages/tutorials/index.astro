@@ -1,27 +1,67 @@
----
-// 真实内容页：使用教程。正文为通用选型/方法/教程内容，口径按 vpsknow 现场原文；
-// 未实测的类目明确标注“待实测”，不编造商家数据与测试结果。
+// 真实内容页：使用教程总站。上面 3 篇选路指南（先选路），下面 16 篇博客文章按客户端/平台分组，
+// 每篇链到它自己的 /article/<slug>/。文章全部用 fetchPosts() 现取、链接用 post.permalink 生成，
+// 不手写死链接；分组只按 slug 归类（frontmatter 的 tags 不成体系，分组是本站的展示决定）。
 import Layout from '~/layouts/PageLayout.astro';
 import Hero from '~/components/widgets/Hero.astro';
 import Features2 from '~/components/widgets/Features2.astro';
+import Headline from '~/components/ui/Headline.astro';
+import { fetchPosts } from '~/utils/blog';
+import { getPermalink } from '~/utils/permalinks';
+import type { Post } from '~/types';
 
 const metadata = {
   title: '使用教程',
-  description: '科学上网选路、AI 网络环境与账号网络 FAQ：先分清买机场、下客户端还是自建，再按需求选。',
+  description:
+    '科学上网选路指南与 16 篇客户端教程：先分清买机场、下客户端还是自建，再按你的设备找对应的客户端教程。',
 };
+
+// 客户端/平台分组：每组一个 slug 列表，顺序即展示顺序。
+// 12 篇 category 为 tutorials 的客户端教程 + 4 篇 category 为 guides 的指南，共 16 篇。
+const GROUPS: { title: string; note: string; slugs: string[] }[] = [
+  {
+    title: '桌面（Windows / macOS）',
+    note: '电脑端主力客户端',
+    slugs: ['clash-verge-rev-tutorial', 'mihomo-party-tutorial', 'v2rayn-tutorial'],
+  },
+  {
+    title: 'iOS',
+    note: 'iPhone / iPad',
+    slugs: ['how-to-use-shadowrocket', 'stash-tutorial', 'surge-tutorial'],
+  },
+  { title: '安卓', note: '安卓手机', slugs: ['how-to-use-v2rayng', 'flclash-android'] },
+  {
+    title: '路由器',
+    note: 'OpenWrt 软路由，全家设备共用',
+    slugs: ['openclash-tutorial', 'passwall2-tutorial'],
+  },
+  { title: '全平台', note: '一套客户端覆盖多个系统', slugs: ['flclash-tutorial', 'sing-box-tutorial'] },
+  {
+    title: '通用指南',
+    note: '协议选型、客户端总览、测试工具与账号准备',
+    slugs: ['protocols', 'clients', 'tools', 'how-to-register-us-apple-id'],
+  },
+];
+
+const posts = await fetchPosts();
+const bySlug = new Map(posts.map((post) => [post.slug, post]));
+const groups = GROUPS.map((group) => ({
+  ...group,
+  posts: group.slugs.map((slug) => bySlug.get(slug)).filter((post): post is Post => !!post),
+}));
+const totalArticles = groups.reduce((n, group) => n + group.posts.length, 0);
 ---
 
 <Layout metadata={metadata}>
   <Hero
     title="使用教程"
-    subtitle="科学上网选路、AI 网络环境与账号网络 FAQ。先选路，再按需深入。"
+    subtitle="先选路，再按设备找教程：3 篇选路指南 + 16 篇客户端教程与指南。"
     actions={[{ variant: 'primary', text: '返回首页', href: '/' }]}
   />
 
   <Features2
-    tagline="教程目录"
-    title="教程目录"
-    subtitle="3 篇教程，按顺序读效果最好。"
+    tagline="先选路"
+    title="先选路"
+    subtitle="3 篇选路指南，按顺序读效果最好。"
     columns={3}
     items={[
       {
@@ -44,6 +84,32 @@ const metadata = {
       },
     ]}
   />
+
+  <section class="mx-auto max-w-6xl px-6 py-12 sm:py-16">
+    <Headline tagline="客户端教程" title="客户端教程" subtitle={`共 ${totalArticles} 篇，按你的设备找：点标题进教程。`} />
+    <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+      {
+        groups.map((group) => (
+          <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-700 dark:bg-slate-900 sm:p-6">
+            <h3 class="text-lg font-bold">{group.title}</h3>
+            <p class="mt-1 text-sm text-muted">{group.note}</p>
+            <ul class="mt-4 space-y-4">
+              {group.posts.map((post) => (
+                <li>
+                  <a href={getPermalink(post.permalink, 'post')} class="font-semibold hover:text-primary">
+                    {post.title}
+                  </a>
+                  {post.excerpt && (
+                    <p class="mt-1 line-clamp-2 text-sm leading-relaxed text-muted">{post.excerpt}</p>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </section>
 
   <Features2
     title="相关入口"

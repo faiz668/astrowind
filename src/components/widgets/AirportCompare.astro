@@ -4,18 +4,17 @@
 // 全部取自唯一数据源 src/data/airports.ts，不再手写；计数从数据长度算。
 import Headline from '~/components/ui/Headline.astro';
 import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
-import { AIRPORTS, getAirportsSortedByMonthlyValue, getGroupCounts, getTop3, type Airport } from '~/data/airports';
+import { AIRPORTS, getAirportsForCompare, getGroupCounts, getTop3, type Airport } from '~/data/airports';
 
 // 本月 Top 3 精选：每组取一家的主力；核心优势取自各详情页“核心亮点”。
 const TOP3 = getTop3();
 
 const detailHref = (a: Airport) => `/reviews/airport/${a.slug}/`;
 
-// 对比区默认按折合月价从低到高排列（月付原价、季付÷3、年付÷12），Tab 筛选只隐藏条目、不改顺序：
-// MESL 155÷12≈12.92 / 扬帆云 19.99 / 尔湾云 24.99 / 疾风 24.99 /
-// SSRDOG 105÷3=35.00 /
-// TAG 185÷3≈61.67 / WgetCloud 99.00
-const AIRPORTS_SORTED = getAirportsSortedByMonthlyValue();
+// 对比区默认先排支持月付的（组内按折合月价从低到高），再排仅年付/季付起步的（组内同样按折合月价），Tab 筛选只隐藏条目、不改顺序：
+// 月付组：扬帆云 19.99 / 尔湾云 24.99 / 疾风 24.99 / WgetCloud 99.00
+// 仅年付/季付组：MESL 155÷12≈12.92 / SSRDOG 105÷3=35.00 / TAG 185÷3≈61.67
+const AIRPORTS_SORTED = getAirportsForCompare();
 const GROUP_COUNTS = getGroupCounts();
 const AIRPORT_COUNT = AIRPORTS.length;
 ---
@@ -98,7 +97,8 @@ const AIRPORT_COUNT = AIRPORTS.length;
 
   <p class="mb-6 text-sm text-muted">
     流量参考：50G 约等于每天看 1 小时 1080P 视频 + 正常网页和 AI
-    用一个月，具体够用多久看画质和实际用量。对比区默认按折合月价从低到高排列（月付原价、季付÷3、年付÷12）。
+    用一个月，具体够用多久看画质和实际用量。默认支持月付的排在前面（组内按折合月价从低到高），仅年付/季付起步的排在后面；折合月价按月付原价、季付÷3、年付÷12
+    计算。
   </p>
 
   <!-- 卡片网格：桌面竖卡；手机横向紧凑列表卡 -->

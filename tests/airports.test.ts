@@ -11,6 +11,7 @@ import {
   getAirportBySlug,
   getAirportCardDescription,
   getAirportSearchEntry,
+  getAirportsForCompare,
   getAirportsSortedByMonthlyValue,
   getGroupCounts,
   getRelatedAirports,
@@ -47,6 +48,26 @@ test('sorted by monthlyValue ascending, slugs and values match the live order', 
     sorted.map((a) => a.monthlyValue),
     [12.92, 19.99, 24.99, 24.99, 35, 61.67, 99]
   );
+});
+
+test('compare zone puts monthly-payable first, then non-monthly, each by monthlyValue ascending', () => {
+  const sorted = getAirportsForCompare();
+  assert.deepEqual(
+    sorted.map((a) => a.slug),
+    ['yangfan', 'erwan', 'jifeng', 'wgetcloud', 'mesl', 'ssrdog', 'tag']
+  );
+  assert.deepEqual(
+    sorted.map((a) => a.monthlyValue),
+    [19.99, 24.99, 24.99, 99, 12.92, 35, 61.67]
+  );
+  // 第一张必须是能月付的最便宜那家（扬帆云 ¥19.99/月），而不是折合最便宜的 MESL（仅年付）。
+  assert.equal(sorted[0].slug, 'yangfan');
+  assert.equal(sorted[0].billing, undefined);
+  assert.ok(
+    sorted.slice(0, 4).every((a) => !a.billing),
+    'first 4 must all support monthly'
+  );
+  assert.ok(sorted.slice(4).every((a) => !!a.billing), 'last 3 must all be non-monthly only');
 });
 
 test('every airport has an https invite link', () => {
