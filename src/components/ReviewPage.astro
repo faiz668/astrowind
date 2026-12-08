@@ -23,6 +23,8 @@ interface Fact {
 interface Props {
   title: string;
   description: string;
+  /** 详情页 meta 描述专用（约 150 字）：只进 metadata，不进 Hero 副标题。 */
+  metaDescription?: string;
   facts: Fact[];
   officialUrl: string;
   officialLabel?: string;
@@ -40,6 +42,7 @@ interface Props {
 const {
   title,
   description,
+  metaDescription,
   facts,
   officialUrl,
   officialLabel = '官网直达',
@@ -52,7 +55,8 @@ const {
 const airportName = title.includes('·') ? title.split('·')[1].trim() : title;
 const startingPrice = facts.find((f) => f.label === '起步资费')?.value ?? '';
 const hasPlanNote = plans.some((p) => p.note);
-const metadata = { title, description };
+// meta 描述用 metaDescription（约 150 字）；Hero 副标题继续用短版 description。
+const metadata = { title, description: metaDescription ?? description };
 
 // “协议与客户端”里出现的客户端名，有站内教程的链到对应教程；没有的保持纯文本。
 // 注意：文案里写的是 V2RayN（Windows 客户端），不是 V2RayNG（安卓），链到 V2RayN 教程。

@@ -74,6 +74,13 @@ export interface Airport {
   traffic: string;
   line: string;
   description: string;
+  /**
+   * 详情页 meta 描述专用（约 150–160 字）：只进 <meta name="description"> / og:description，
+   * 不进卡片、不进 Hero 副标题、不进 Review reviewBody——那三处继续用短版 description，
+   * 否则卡片会撑坏、Hero 副标题变长段、reviewBody 与可见副标题对不上。
+   * 口径与详情页数据一致（3 家官网核实、4 家第三方整理），不编数据。
+   */
+  metaDescription: string;
   facts: AirportFact[];
   officialUrl: string;
   /** 仅年付/季付起步的机场才填：起付周期标签 */
@@ -116,6 +123,8 @@ export const AIRPORTS: Airport[] = [
     traffic: '50G/月',
     line: 'BGP + IPLC / IEPL 专线，10Gbps 超大带宽，170+ 原生及家宽 IP。',
     description: '高端专线：10Gbps 超大带宽与纯净家宽 IP 专家。BGP + IPLC / IEPL 专线，170+ 原生及家宽 IP。',
+    metaDescription:
+      'MESL 高端专线测评：¥155/年起（50G/月），10Gbps 超大带宽，170+ 原生及家宽 IP，BGP + IPLC / IEPL 专线，解锁 Netflix 4K、Disney+、HBO Max、ChatGPT Plus。仅年付起，支付宝、微信支付；2026.12 官网登录核实，价格以官网为准。',
     facts: [
       { label: '起步资费', value: '¥155/年（50G/月）' },
       { label: '物理线路', value: 'BGP + IPLC / IEPL 专线' },
@@ -177,6 +186,8 @@ export const AIRPORTS: Airport[] = [
     traffic: '100GB',
     line: '公网中转 + IPLC 专线，4K/8K 极清播放。',
     description: '性价比均衡：4K/8K 高清流媒体播放首选。公网中转 + IPLC 专线，高码率极清优化。',
+    metaDescription:
+      '扬帆云机场测评：¥19.99/月起（100GB），公网中转 + IPLC 专线，4K/8K 高清流媒体首选，高码率极清优化，50+ 节点覆盖 8 个地区。支持月付，支付宝、微信支付；解锁 Netflix、Disney+、ChatGPT；套餐 LV1–LV4，旗舰版 1200GB。第三方资料整理，价格以官网为准。',
     facts: [
       { label: '起步资费', value: '¥19.99/月（100GB）' },
       { label: '物理线路', value: '公网中转 + IPLC 专线' },
@@ -224,6 +235,8 @@ export const AIRPORTS: Airport[] = [
     traffic: '100GB',
     line: 'IPLC 专线 + 隧道中转，原生住宅 IP，支持月付。',
     description: '性价比均衡：月付试水与原生住宅 IP。IPLC 专线 + 隧道中转，原生住宅 IP。',
+    metaDescription:
+      '尔湾云机场测评：¥24.99/月起（100GB），IPLC 专线 + 隧道中转，原生住宅 IP，支持月付试水，约 95 个节点覆盖 8 个地区。支付宝、微信、余额支付；2026.12 官网登录核实，退款条款官网查不到；套餐基础–旗舰 Max，最高 1200GB，另有独享定制美国住宅 IP ¥200/月。价格以官网为准。',
     facts: [
       { label: '起步资费', value: '¥24.99/月（100GB）' },
       { label: '物理线路', value: 'IPLC 专线 + 隧道中转' },
@@ -279,6 +292,8 @@ export const AIRPORTS: Airport[] = [
     traffic: '100GB',
     line: 'BGP 中转 + IPLC 专线，全节点 1.0x 透明倍率，每日签到领流量。',
     description: '性价比均衡：全节点 1.0x 透明倍率与每日签到领量。BGP 中转 + IPLC 专线，全节点 1.0x 透明扣费。',
+    metaDescription:
+      '疾风云机场测评：¥24.99/月起（100GB），BGP 中转 + IPLC 专线，全节点 1.0x 透明倍率，每日签到领流量，约 110 个节点覆盖 8 个地区。支持月付，7 天无理由退款；2026.12 官网登录核实；套餐基础–旗舰版大流量，最高 1200GB，流量 30 天重置、不结转，可叠加。价格以官网为准。',
     facts: [
       { label: '起步资费', value: '¥24.99/月（100GB）' },
       { label: '物理线路', value: 'BGP 中转 + IPLC 专线' },
@@ -326,6 +341,8 @@ export const AIRPORTS: Airport[] = [
     traffic: '150GB/月',
     line: '深港 IEPL 专线，500Mbps，AnyTLS，阅后即焚订阅保护。',
     description: '高端专线：AnyTLS 新协议与 500Mbps 极速专线。深港 IEPL 专线，阅后即焚订阅保护。',
+    metaDescription:
+      'SSRDOG 高端专线测评：轻量 ¥105/季起（150GB/月），深港 IEPL 专线，最高 500Mbps，AnyTLS 协议，订阅阅后即焚保护。2026 年 4 月起取消月付，季付起步；解锁 Netflix、Disney+、ChatGPT；标准档 ¥135/季 300GB/月。第三方资料整理，价格以官网为准。',
     facts: [
       { label: '起步资费', value: '¥105/季（150GB/月）' },
       { label: '物理线路', value: '深港 IEPL 专线' },
@@ -372,6 +389,8 @@ export const AIRPORTS: Airport[] = [
     traffic: '250G/月',
     line: '海南-香港 IEPL 专线，全球 100+ 国家冷门节点，原生住宅 IP。',
     description: '顶级：全球 100+ 国家冷门节点漫游王。海南-香港 IEPL 专线，稀缺本地家宽原生 IP。',
+    metaDescription:
+      'TAG Internet 顶级机场测评：¥185/季起（250G/月），海南-香港 IEPL 专线，全球 100+ 国家冷门节点，原生住宅 IP，250+ 条线路。支持支付宝、微信、USDT；TikTok 不保证可用，仅限中国大陆使用；另有 Silver ¥114/月 500GB/月。第三方资料整理，价格以官网为准。',
     facts: [
       { label: '起步资费', value: '¥185/季（250G/月）' },
       { label: '物理线路', value: '海南-香港 IEPL 专线' },
@@ -430,6 +449,8 @@ export const AIRPORTS: Airport[] = [
     traffic: '230G',
     line: '华为云 BGP + IEPL 专线，企业级 SLA。解锁 Netflix / Disney+ / HBO Max / ChatGPT / Claude。',
     description: '顶级：商务办公与企业级 SLA 标杆。华为云 BGP + IEPL 专线，企业级 SLA 保障，单节点严格限额 400 人。',
+    metaDescription:
+      'WgetCloud 顶级机场测评：¥99/月起（230G/月），华为云 BGP + IEPL 专线，企业级 SLA 保障，单节点限额 400 人，实测 62 个节点。解锁 Netflix、Disney+、HBO Max、ChatGPT；退款说法两来源矛盾；精品 ¥357/季 270GB/月。价格以官网为准。',
     facts: [
       { label: '起步资费', value: '¥99/月（230G）' },
       { label: '物理线路', value: '华为云 BGP + IEPL 专线，自建骨干 BGP / IEPL 跨境' },

@@ -148,6 +148,25 @@ test('every detail page emits a Review JSON-LD with the visible description and 
   }
 });
 
+test('every detail page meta description is the dedicated ~150-char metaDescription, not the short Hero subtitle', () => {
+  for (const slug of SLUGS) {
+    const html = readDist(`reviews/airport/${slug}/index.html`);
+    const airport = AIRPORTS.find((a) => a.slug === slug)!;
+    const meta = html.match(/<meta[^>]+name="description"[^>]*>/);
+    assert.ok(meta, `${slug} must have a meta description`);
+    const content = meta[0].match(/content="([^"]*)"/)?.[1];
+    assert.ok(content, `${slug} meta description must have a content attribute`);
+    assert.equal(content, airport.metaDescription, `${slug} meta description must be its metaDescription`);
+    assert.ok(
+      content.length >= 150 && content.length <= 160,
+      `${slug} meta description must be 150-160 chars, got ${content.length}`
+    );
+    assert.notEqual(content, airport.description, `${slug} meta must not fall back to the short description`);
+    // Hero 副标题与 Review reviewBody 继续用短版 description，不许被长版顶掉。
+    assert.ok(html.includes(airport.description), `${slug} short description must stay visible as Hero subtitle`);
+  }
+});
+
 test('homepage emits an ItemList of the 7 airports in ascending monthly price', () => {
   const html = readDist('index.html');
   const base = siteBase();
