@@ -78,8 +78,9 @@ test('every airport has an https invite link', () => {
     assert.ok(a.officialUrl.startsWith('https://'), `${a.slug} officialUrl must be https`);
   }
   // 邀请码以 Notion 平台信息库为准：2026-12-07 Ti 把尔湾云改回 ewanwtt.net（只换域名，code 不变）。
+  // 2026-12-08 Ti 把疾风云改成 j134.net（jif637.net 已不通，只换域名，code 不变）。
   assert.equal(getAirportBySlug('erwan')?.officialUrl, 'https://ewanwtt.net/auth/register?code=fq9y1j');
-  assert.equal(getAirportBySlug('jifeng')?.officialUrl, 'https://jif637.net?code=uL6I');
+  assert.equal(getAirportBySlug('jifeng')?.officialUrl, 'https://j134.net/?code=uL6I');
   assert.equal(getAirportBySlug('wgetcloud')?.officialUrl, 'https://invite.wgetcloud.ltd/auth/register?code=3JoxCs');
 });
 

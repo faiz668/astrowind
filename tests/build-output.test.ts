@@ -195,6 +195,7 @@ test('no stale price or low-price copy survives in any built page', () => {
     assert.ok(!html.includes('¥67.5'), `${file} must not contain the old ¥67.5 price`);
     // ¥15.99 例外：扬帆云套餐备注里作为涨价前旧价引用（“从 ¥15.99 涨至 ¥19.99”），不是现价。
     assert.ok(!html.includes('erwan6.net'), `${file} must not contain the old erwan6.net invite domain`);
-    assert.ok(!html.includes('j134.net'), `${file} must not contain the old j134.net invite domain`);
+    // j134.net 曾是疾风云旧域名（2026-12-08 前），但 2026-12-08 Ti 把疾风云改回 j134.net，jif637.net 已不通。
+    assert.ok(!html.includes('jif637.net'), `${file} must not contain the old jif637.net invite domain`);
   }
 });
