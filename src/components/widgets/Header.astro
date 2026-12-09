@@ -72,6 +72,7 @@ const persistKey = `header-${Array.from(
     {...isSticky ? { 'data-aw-sticky-header': true } : {}}
     {...id ? { id } : {}}
   >
+    <div data-aw-menu-backdrop class="fixed inset-0 z-40 hidden bg-black/50 lg:hidden" aria-hidden="true"></div>
     <div class="absolute inset-0"></div>
     <div
       class:list={[
@@ -87,7 +88,9 @@ const persistKey = `header-${Array.from(
         },
       ]}
     >
-      <div class:list={[{ 'mr-auto rtl:mr-0 rtl:ml-auto': position === 'right' }, 'flex justify-between']}>
+      <div
+        class:list={[{ 'mr-auto rtl:mr-0 rtl:ml-auto': position === 'right' }, 'relative z-[60] flex justify-between']}
+      >
         <a class="flex items-center" href={getHomePermalink()}>
           <Logo />
         </a>
@@ -96,7 +99,7 @@ const persistKey = `header-${Array.from(
         </div>
       </div>
       <nav
-        class="items-center w-full lg:w-auto hidden lg:flex lg:mx-5 text-default overflow-y-auto overflow-x-hidden lg:overflow-visible lg:justify-self-center"
+        class="items-center lg:w-auto lg:flex lg:mx-5 text-default overflow-y-auto overflow-x-hidden lg:overflow-visible lg:justify-self-center max-lg:fixed max-lg:inset-y-0 max-lg:right-0 max-lg:z-50 max-lg:w-[320px] max-lg:max-w-[85vw] max-lg:bg-page max-lg:shadow-2xl max-lg:transition-all max-lg:duration-300 max-lg:translate-x-full max-lg:invisible max-lg:pt-20 max-lg:pb-20"
         aria-label="Main navigation"
       >
         <ul
@@ -152,7 +155,7 @@ const persistKey = `header-${Array.from(
       <div
         class:list={[
           { 'ml-auto rtl:ml-0 rtl:mr-auto': position === 'left' },
-          'hidden lg:self-center lg:flex items-center lg:mb-0 fixed w-full lg:w-auto lg:static justify-end left-0 rtl:left-auto rtl:right-0 bottom-0 p-3 lg:p-0 lg:justify-self-end',
+          'hidden lg:self-center lg:flex items-center lg:mb-0 lg:static lg:w-auto lg:p-0 lg:justify-self-end justify-end max-lg:fixed max-lg:bottom-0 max-lg:right-0 max-lg:w-[320px] max-lg:max-w-[85vw] max-lg:bg-page max-lg:border-t max-lg:border-gray-200 max-lg:dark:border-slate-700 max-lg:z-[60] max-lg:p-3',
         ]}
       >
         <div class="items-center flex justify-between w-full lg:w-auto">
@@ -198,6 +201,7 @@ const persistKey = `header-${Array.from(
     private onScroll?: () => void;
     private mql?: MediaQueryList;
     private onMqlChange?: () => void;
+    private onEscape?: (e: KeyboardEvent) => void;
     private onPageLoad = () => {
       this.updateActiveLinks();
       this.closeOpenDropdown();
@@ -208,6 +212,7 @@ const persistKey = `header-${Array.from(
       const toggle = this.querySelector<HTMLElement>('[data-aw-toggle-menu]');
       const nav = this.querySelector<HTMLElement>('#header nav');
       const lastChild = this.querySelector<HTMLElement>('#header > div > div:last-child');
+      const backdrop = this.querySelector<HTMLElement>('[data-aw-menu-backdrop]');
 
       // The header persists across view transitions (transition:persist), so
       // the server-rendered `aw-link-active` class would go stale. Re-compute it
@@ -219,25 +224,34 @@ const persistKey = `header-${Array.from(
         toggle?.classList.remove('expanded');
         toggle?.setAttribute('aria-expanded', 'false');
         document.body.classList.remove('overflow-hidden');
-        header?.classList.remove('h-screen', 'expanded', 'bg-page');
-        nav?.classList.add('hidden');
+        // Drawer closed: slide it off-canvas to the right and hide it.
+        nav?.classList.add('max-lg:translate-x-full', 'max-lg:invisible');
+        backdrop?.classList.add('hidden');
         lastChild?.classList.add('hidden');
       };
 
-      // Mobile menu toggle.
+      // Mobile menu toggle (right-side drawer).
       toggle?.addEventListener('click', () => {
         const expanded = toggle.classList.toggle('expanded');
         toggle.setAttribute('aria-expanded', String(expanded));
         document.body.classList.toggle('overflow-hidden');
-        header?.classList.toggle('h-screen');
-        header?.classList.toggle('expanded');
-        header?.classList.toggle('bg-page');
-        nav?.classList.toggle('hidden');
+        nav?.classList.toggle('max-lg:translate-x-full');
+        nav?.classList.toggle('max-lg:invisible');
+        backdrop?.classList.toggle('hidden');
         lastChild?.classList.toggle('hidden');
       });
 
       // Close the mobile menu when a nav link is clicked.
       nav?.addEventListener('click', closeMenu);
+
+      // Close the drawer when the backdrop is clicked.
+      backdrop?.addEventListener('click', closeMenu);
+
+      // Close the drawer on Escape.
+      this.onEscape = (e: KeyboardEvent) => {
+        if (e.key === 'Escape') closeMenu();
+      };
+      document.addEventListener('keydown', this.onEscape);
 
       // Desktop dropdowns open on hover/`:focus-within`. When a dropdown link is
       // clicked it keeps focus, and because the header uses `transition:persist`
@@ -278,6 +292,7 @@ const persistKey = `header-${Array.from(
     disconnectedCallback() {
       if (this.onScroll) document.removeEventListener('scroll', this.onScroll);
       if (this.mql && this.onMqlChange) this.mql.removeEventListener('change', this.onMqlChange);
+      if (this.onEscape) document.removeEventListener('keydown', this.onEscape);
       document.removeEventListener('astro:page-load', this.onPageLoad);
     }
 
