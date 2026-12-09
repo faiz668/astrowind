@@ -178,11 +178,15 @@ test('ip-check page shows no IP: no placeholder module, no live IP checks', () =
   assert.ok(!html.includes('我现在出口是谁'), 'ip-check must not keep the 出口是谁 card');
 });
 
-test('homepage has the monthly-only filter, the MESL annual-only warning and honest copy', () => {
+test('homepage has the monthly-only filter, no annual/quarterly-only warning tags, and honest copy', () => {
   const html = readDist('index.html');
   assert.ok(html.includes('仅看支持月付'), 'homepage must offer the 仅看支持月付 filter');
   assert.ok(html.includes('data-monthly="false"'), 'compare items must carry data-monthly for the filter');
-  assert.ok(html.includes('⚠️ 仅年付起'), 'MESL must carry the orange 仅年付 warning tag');
+  // 2026-12-09 Ti 定：不要"仅年付起"这几个字——警告标签已从渲染层去掉，防回潮。
+  assert.ok(!html.includes('仅年付起'), 'homepage must not show the 仅年付起 warning tag');
+  assert.ok(!html.includes('仅季付起'), 'homepage must not show the 仅季付起 warning tag');
+  assert.ok(html.includes('¥155/年起'), 'MESL price must still show ¥155/年起');
+  assert.ok(html.includes('折合约 ¥12.9/月'), 'MESL monthly equivalent must still show');
   assert.ok(html.includes('第三方资料整理'), 'homepage subtitle must distinguish third-party data');
   assert.ok(html.includes('官网登录核实'), 'homepage subtitle must state the officially verified count');
 });

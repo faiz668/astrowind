@@ -35,11 +35,7 @@ const AIRPORT_COUNT = AIRPORTS.length;
           <p class="mt-2 text-2xl font-bold text-heading">
             {a.price} <span class="text-base font-semibold text-muted">/ {a.traffic}</span>
           </p>
-          {(a.monthly || a.billing) && (
-            <p class="mt-1 text-sm font-semibold text-amber-600 dark:text-amber-400">
-              {[a.monthly, a.billing ? `⚠️ ${a.billing}` : null].filter(Boolean).join(' · ')}
-            </p>
-          )}
+          {a.monthly && <p class="mt-1 text-sm font-semibold text-amber-600 dark:text-amber-400">{a.monthly}</p>}
           <p class="mt-2 flex-1 text-[15px] leading-relaxed text-muted">{advantage}</p>
           <div class="mt-4 flex flex-col gap-2 sm:flex-row">
             <a
@@ -121,11 +117,6 @@ const AIRPORT_COUNT = AIRPORTS.length;
               <span class="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-700 dark:bg-slate-800 dark:text-slate-200">
                 {a.traffic}
               </span>
-              {a.billing && (
-                <span class="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-800 dark:bg-amber-900/40 dark:text-amber-200">
-                  ⚠️ {a.billing}
-                </span>
-              )}
               {a.monthly && (
                 <span class="rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-semibold text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-200">
                   {a.monthly}
@@ -190,11 +181,6 @@ const AIRPORT_COUNT = AIRPORTS.length;
               <td class="py-3 pr-4 font-semibold whitespace-nowrap">
                 {a.price}
                 {a.monthly ? `（${a.monthly}）` : ''}
-                {a.billing && (
-                  <span class="ml-1 rounded-full bg-amber-100 px-2 py-0.5 text-xs font-semibold whitespace-nowrap text-amber-800 dark:bg-amber-900/40 dark:text-amber-200">
-                    ⚠️ {a.billing}
-                  </span>
-                )}
               </td>
               <td class="py-3 pr-4 whitespace-nowrap">{a.traffic}</td>
               <td class="py-3 pr-4 text-muted">{a.line}</td>

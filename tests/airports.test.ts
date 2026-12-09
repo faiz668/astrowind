@@ -115,23 +115,25 @@ test('price and traffic copy matches the live site', () => {
   }
 });
 
-test('billing and monthly labels match the live site', () => {
-  assert.deepEqual(
-    [getAirportBySlug('mesl')?.billing, getAirportBySlug('mesl')?.monthly],
-    ['仅年付起', '折合约 ¥12.9/月']
-  );
-  assert.deepEqual(
-    [getAirportBySlug('ssrdog')?.billing, getAirportBySlug('ssrdog')?.monthly],
-    ['仅季付起', '折合约 ¥35/月']
-  );
-  assert.deepEqual(
-    [getAirportBySlug('tag')?.billing, getAirportBySlug('tag')?.monthly],
-    ['仅季付起', '折合约 ¥61.7/月']
-  );
+test('monthly labels match the live site; billing field still drives compare sorting', () => {
+  // 仅年付/仅季付警告标签已从渲染层去掉（2026-12-09 Ti 定：不要"仅年付起"这几个字），
+  // billing 字段只留在数据层，驱动对比区排序和 data-monthly 筛选，不再渲染成文案。
+  assert.equal(getAirportBySlug('mesl')?.monthly, '折合约 ¥12.9/月');
+  assert.equal(getAirportBySlug('ssrdog')?.monthly, '折合约 ¥35/月');
+  assert.equal(getAirportBySlug('tag')?.monthly, '折合约 ¥61.7/月');
   for (const slug of ['erwan', 'jifeng', 'yangfan', 'wgetcloud']) {
-    assert.equal(getAirportBySlug(slug)?.billing, undefined);
     assert.equal(getAirportBySlug(slug)?.monthly, undefined);
   }
+  // billing 字段仍在数据层：MESL/SSRDOG/TAG 在对比区排在月付机场后面。
+  assert.ok(
+    ['mesl', 'ssrdog', 'tag'].every((s) => !!getAirportBySlug(s)?.billing),
+    'billing field must stay in data'
+  );
+  const compareOrder = getAirportsForCompare().map((a) => a.slug);
+  assert.ok(
+    compareOrder.indexOf('mesl') > compareOrder.indexOf('wgetcloud'),
+    'MESL must still sort after monthly-payable airports'
+  );
 });
 
 test('related sets match the current site, resolve to real airports, exclude self', () => {
