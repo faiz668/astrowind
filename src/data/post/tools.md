@@ -259,3 +259,17 @@ tags:
 [2026年最新高质量第二梯队机场推荐(8 大维度横向对比)](https://www.jichang.world/article/tuijian)
 
 [2026年第一梯队机场推荐与测评指南 (6 大殿堂级专线横向对比)](https://www.jichang.world/article/tier1-airports-2026)
+
+## 常见问题
+
+**买了节点先测什么？**
+
+按 5 步体检走：Ping0.cc 查 IP 属性、Scamalytics 看欺诈分、AbuseIPDB 查举报案底、BGP.Tools 核线路、ITDOG 测三网延迟。
+
+**欺诈分多少算高？**
+
+Scamalytics 大于 50 就容易触发人机验证或拒登；分高或解不了 ChatGPT、Netflix，就换 IEPL 专线加原生住宅 IP 的机场。
+
+**怎么确认代理没泄露真实位置？**
+
+用 IPLeak 一次测 WebRTC、DNS、IPv6 和 Torrent 泄露，配好代理后必测。

@@ -123,6 +123,14 @@ Stash 是一款 iOS/tvOS/macOS 平台基于规则的多协议代理客户端，�
 
 支持 Direct, HTTP, Hysteria, Hysteria2, Shadowsocks (SS), ShadowsocksR (SSR), Snell, Socks5, Trojan, TUIC, V2Ray, WireGuard, Xray 等代理协议。
 
+### 配置文件怎么导入？
+
+三种：从 URL 下载（推荐）、扫描 QRcode 下载、从文件导入。URL 方式是在设置→配置文件里点“从URL下载”，输入订阅链接就行。
+
+### 出站模式选哪个？
+
+默认规则模式，按配置文件分流（推荐）；想全部走代理选全局，排查问题选直连。
+
 > [!TIP] **节点选型与连接优化建议**
 > 客户端仅作为本地网络代理引擎，其实际测速带宽、晚高峰稳定性与流媒体/ChatGPT 解锁能力，完全取决于后端节点的线路质量：
 >

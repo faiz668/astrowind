@@ -70,6 +70,14 @@ FlClash 的官方下载渠道主要通过 GitHub 仓库提供，避免第三方�
 
 支持 VMess, VLESS, Trojan, Shadowsocks, Shadowsocks-2022, Socks5, HTTP, Hysteria, Hysteria2, TUIC 等协议。
 
+### FlClash 免费吗？
+
+完全免费开源，不收集用户数据，强调隐私保护。
+
+### 导入订阅后怎么开始上网？
+
+回主界面，在代理列表里选节点，点底部的运行开关启动代理。
+
 > [!TIP] **节点选型与连接优化建议**
 > 客户端仅作为本地网络代理引擎，其实际测速带宽、晚高峰稳定性与流媒体/ChatGPT 解锁能力，完全取决于后端节点的线路质量：
 >

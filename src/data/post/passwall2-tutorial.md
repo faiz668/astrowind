@@ -80,6 +80,14 @@ PassWall2 是 OpenWrt 软路由系统下的科学上网代理软件客户端，O
 
 支持HTTP、Hysteria、Hysteria2、Shadowsocks (SS)、ShadowsocksR (SSR)、sing-box、Socks5、Trojan、TUIC、V2Ray、WireGuard、Xray等代理协议。
 
+### 订阅怎么添加？
+
+三步：复制机场订阅地址，到菜单栏“节点订阅”点“添加”，填订阅备注和订阅网址、勾上自动更新订阅保存；再去“节点列表”选一个节点点使用。
+
+### 怎么确认代理开成功了？
+
+看主菜单基本设置里 Core 显示运行中、节点是选好的那个；再开无痕窗口访问 Google，能打开就是配对了。
+
 > [!TIP] **节点选型与连接优化建议**
 > 客户端仅作为本地网络代理引擎，其实际测速带宽、晚高峰稳定性与流媒体/ChatGPT 解锁能力，完全取决于后端节点的线路质量：
 >

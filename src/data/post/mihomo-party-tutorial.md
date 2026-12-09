@@ -147,6 +147,14 @@ tags:
 
 支持翻墙协议有Hysteria、Hysteria2、Reality、Shadowsocks、Shadowsocks-2022、Snell、SOCKS、SSH、Trojan、TUIC、VLESS、VLESS-Reality、VLESS-Visison、VLESS-XTLS、VMess、WireGuard等科学上网协议。
 
+### TUN 模式什么时候开？
+
+系统代理管不了的软件或终端要用 TUN 模式。在左侧齿轮“网络设置”里开启，建虚拟网卡拦截全局流量，全家应用无感代理。
+
+### 订阅怎么更新？
+
+左侧菜单点“配置文件”，点更新图标就能更新；也可以重新导入订阅链接。
+
 > [!TIP] **节点选型与连接优化建议**
 > 客户端仅作为本地网络代理引擎，其实际测速带宽、晚高峰稳定性与流媒体/ChatGPT 解锁能力，完全取决于后端节点的线路质量：
 >
