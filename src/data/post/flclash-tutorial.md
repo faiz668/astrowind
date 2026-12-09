@@ -1,7 +1,7 @@
 ---
 publishDate: 2026-07-31T00:00:00Z
-title: '2026最新 FlClash 全平台使用教程快速入门篇'
-excerpt: '2026最新 FlClash 使用教程快速入门篇。基于 Flutter 开发的极简高颜值多平台客户端，支持 Android/Windows/macOS/Linux，包含正版下载、机场订阅链接添加、节点自动测速与基础设置说明。'
+title: 'FlClash 教程：2026 最新全平台使用指南，快速入门'
+excerpt: 'FlClash 教程：2026 最新全平台使用指南。基于 Flutter 的极简多平台客户端，支持 Android/Windows/macOS/Linux，含正版下载、机场订阅添加、节点测速与基础设置，快速入门。'
 image: '/images/tutorials/flclash-tutorial/banner.webp'
 imageAlt: 'FlClash 使用教程'
 category: 'tutorials'

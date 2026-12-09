@@ -1,7 +1,7 @@
 ---
 publishDate: 2026-09-23T00:00:00Z
-title: '2026美区 Apple ID 注册与激活全流程教程 (无需海外手机与信用卡)'
-excerpt: '2026美区 Apple ID 注册与激活全流程保姆级教程。无需海外手机号与外币信用卡，手把手教你通过苹果官网注册美区账号、填写免税州地址与无付款方式绑定，轻松下载 Shadowrocket 等应用。'
+title: '2026 美区 Apple ID 注册教程：官网注册、无需海外手机与信用卡'
+excerpt: '2026 美区 Apple ID 注册教程：直接在苹果官网注册美国账号，无需海外手机号与外币信用卡。手把手教你填免税州地址、绑定无付款方式，注册完就能下 Shadowrocket。'
 image: '/images/tutorials/how-to-register-us-apple-id/create-account.png'
 imageAlt: '苹果官网创建账号与地区核验示意图'
 category: 'guides'

@@ -1,7 +1,7 @@
 ---
 publishDate: 2026-12-07T00:00:00Z
 title: 'OpenClash 教程：OpenWrt 路由器配置、订阅导入与分流规则'
-excerpt: 'OpenClash 是 OpenWrt 路由器的代理插件，装好后全家设备都能走代理。本文分步讲安装、订阅导入、节点选择与分流规则，含 ChatGPT 走美国节点、流媒体走香港节点与订阅更新失败的解决办法。'
+excerpt: 'OpenClash 教程：OpenWrt 路由器配置全流程。装好插件全家设备走代理，分步讲安装、订阅导入、节点选择与分流规则配置，含 ChatGPT 走美国节点、流媒体走香港节点与订阅更新失败的解决办法。'
 category: 'tutorials'
 tags:
   - openclash
