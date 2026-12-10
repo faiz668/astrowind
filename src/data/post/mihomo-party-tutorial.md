@@ -11,7 +11,7 @@ tags:
   - macOS
 ---
 
-# 2026最新 Mihomo Party 使用教程快速入门篇
+## 2026最新 Mihomo Party 使用教程快速入门篇
 
 ## ❓ Mihomo Party 如何配置 macOS 原生芯片与 TUN 虚拟网卡模式？
 

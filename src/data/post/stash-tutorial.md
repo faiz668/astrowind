@@ -11,7 +11,7 @@ tags:
   - iOS
 ---
 
-# 2026最新 Stash 使用教程快速入门篇
+## 2026最新 Stash 使用教程快速入门篇
 
 Stash 是 iOS 系统即苹果手机系统及 macOS 即苹果电脑系统下的代理软件客户端，可完美兼容Clash节点订阅地址，功能强大且支持多种代理协议，如 Direct、HTTP、Hysteria、Hysteria2、Shadowsocks (SS)、ShadowsocksR (SSR)、Snell、Socks5、Trojan、TUIC、V2Ray、WireGuard、Xray 等代理协议。通过本文 2026 最新 Stash 使用教程快速入门篇所掌握的技巧，能快速方便配置代理协议进行代理访问。
 ![Stash 从入门到精通](/images/tutorials/stash-tutorial/banner.jpg)

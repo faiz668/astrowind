@@ -11,7 +11,7 @@ tags:
   - 路由器
 ---
 
-# 2026最新 PassWall2 使用教程快速入门篇
+## 2026最新 PassWall2 使用教程快速入门篇
 
 PassWall2 是 OpenWrt 软路由系统下的科学上网代理软件客户端，OpenWrt安装包名为 passwall2 ，相比较 PassWall 功能更强大且支持多种代理协议，如 Brook、GOST、Hysteria、Hysteria2、Naive、Reality、Shadow-TLS、Shadowsocks、Shadowsocks-2022、ShadowsocksR、Trojan、TUIC、VLESS、VLESS-Reality、VLESS-Visison、VLESS-XTLS、VMess、WireGuard、XHTTP 等代理协议。通过本文2026最新 PassWall2 使用教程快速入门篇所掌握的技巧，能快速方便配置代理协议进行代理访问。
 ![PassWall2 从入门到精通](/images/tutorials/passwall2-tutorial/banner.jpg)

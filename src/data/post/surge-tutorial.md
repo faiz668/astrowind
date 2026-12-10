@@ -11,7 +11,7 @@ tags:
   - macOS
 ---
 
-# 2026最新 Surge 使用教程快速入门篇
+## 2026最新 Surge 使用教程快速入门篇
 
 Surge是iOS及macOS平台下一款网络代理软件客户端，同时支持苹果电视操作系统Apple TV OS，支持翻墙协议有AnyTLS、HTTP、Hysteria2、Shadow-TLS、Shadowsocks、Shadowsocks-2022、Snell、SOCKS、Trojan、TrustTunnel、TUIC、VMess、WireGuard等科学上网协议。通过本文2026最新Surge使用教程快速入门篇所掌握的技巧，能快速方便配置代理协议进行代理访问。
 ![Surge 从入门到精通](/images/tutorials/surge-tutorial/banner.jpg)

@@ -11,7 +11,7 @@ tags:
   - Clash
 ---
 
-# 2026最新 FlClash 使用教程从入门到精通
+## 2026最新 FlClash 使用教程从入门到精通
 
 科学上网工具已成为许多用户日常上网的必需品，尤其是面对网络限制时。FlClash 作为一款免费开源的代理客户端，以其简易操作和全平台支持脱颖而出。本文将详细介绍 FlClash 官网下载方式、安装配置步骤，以及使用技巧，帮助新手快速上手。作为一款优秀的科学上网工具，FlClash 支持多种协议如 VMess、VLESS、Trojan 和 Shadowsocks，适合 Windows、Mac、Android 和 Linux 用户。
 ![FlClash 使用教程](/images/tutorials/flclash-tutorial/banner.webp)
