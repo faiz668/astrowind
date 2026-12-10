@@ -62,7 +62,7 @@ export async function buildLlmsTxt(siteBase: string): Promise<string> {
     '',
     '## 说明',
     '',
-    '- 价格与流量：尔湾云、疾风云、MESL 为官网登录核实；TAG、WgetCloud、扬帆云、SSRDOG 为第三方资料整理，未经官网逐家核实。退款与试用政策各家不同，下单前请在官网确认。',
+    '- 价格与流量：尔湾云、疾风云、MESL 为官网登录核实；TAG、WgetCloud、SSRDOG 为第三方资料整理，未经官网逐家核实。退款与试用政策各家不同，下单前请在官网确认。',
     `- 完整版见 [llms-full.txt](${base}/llms-full.txt)。`,
     ''
   );

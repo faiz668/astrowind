@@ -31,14 +31,13 @@ function walkHtml(dir: string, out: string[] = []): string[] {
 const DETAIL_TITLES: Record<string, string> = {
   erwan: '性价比均衡 · 尔湾云',
   jifeng: '性价比均衡 · 疾风云',
-  yangfan: '性价比均衡 · 扬帆云',
   mesl: '高端专线 · MESL',
   ssrdog: '高端专线 · SSRDOG',
   tag: '顶级 · TAG Internet',
   wgetcloud: '顶级 · WgetCloud',
 };
 
-test('all 7 detail pages exist with the correct group titles', () => {
+test('all 6 detail pages exist with the correct group titles', () => {
   for (const [slug, title] of Object.entries(DETAIL_TITLES)) {
     const html = readDist(`reviews/airport/${slug}/index.html`);
     assert.ok(html.includes(`<title>${title}`), `${slug} title must be ${title}`);
@@ -48,12 +47,12 @@ test('all 7 detail pages exist with the correct group titles', () => {
 
 test('homepage tabs show the derived counts', () => {
   const html = readDist('index.html');
-  for (const label of ['全部 (7)', '顶级 (2)', '高端专线 (2)', '性价比均衡 (3)']) {
+  for (const label of ['全部 (6)', '顶级 (2)', '高端专线 (2)', '性价比均衡 (2)']) {
     assert.ok(html.includes(label), `homepage must show tab ${label}`);
   }
 });
 
-test('homepage links all 7 detail pages', () => {
+test('homepage links all 6 detail pages', () => {
   const html = readDist('index.html');
   for (const slug of Object.keys(DETAIL_TITLES)) {
     assert.ok(html.includes(`/reviews/airport/${slug}/`), `homepage must link ${slug}`);
@@ -66,12 +65,12 @@ test('WgetCloud related section links both airports', () => {
   assert.ok(html.includes('/reviews/airport/tag/'));
 });
 
-test('RSS has exactly 7 items', () => {
+test('RSS has exactly 6 items', () => {
   const rss = readDist('rss.xml');
-  assert.equal((rss.match(/<item>/g) ?? []).length, 7);
+  assert.equal((rss.match(/<item>/g) ?? []).length, 6);
 });
 
-test('built search page indexes 7 airports and 0 sample articles', () => {
+test('built search page indexes 6 airports and 0 sample articles', () => {
   const html = readDist('search/index.html');
   for (const slug of Object.keys(DETAIL_TITLES)) {
     assert.ok(html.includes(`/reviews/airport/${slug}/`), `search index must include ${slug}`);
@@ -129,12 +128,12 @@ test('no sample post pages are emitted', () => {
 });
 
 test('removed airport detail pages stay absent', () => {
-  for (const slug of ['longmao', 'flyingbird', 'boostnet', 'nexitally']) {
+  for (const slug of ['longmao', 'flyingbird', 'boostnet', 'nexitally', 'yangfan']) {
     assert.ok(!existsSync(join(DIST, 'reviews/airport', slug)), `dist must not contain ${slug}`);
   }
 });
 
-test('sitemap lists the 7 detail pages', () => {
+test('sitemap lists the 6 detail pages', () => {
   const sitemap = readDist('sitemap-0.xml');
   for (const slug of Object.keys(DETAIL_TITLES)) {
     assert.ok(sitemap.includes(`/reviews/airport/${slug}/`), `sitemap must list ${slug}`);
@@ -142,7 +141,7 @@ test('sitemap lists the 7 detail pages', () => {
 });
 
 test('every detail page shows the full plan ladder and a source note', () => {
-  const thirdParty = ['tag', 'wgetcloud', 'yangfan', 'ssrdog'];
+  const thirdParty = ['tag', 'wgetcloud', 'ssrdog'];
   const official = ['erwan', 'jifeng', 'mesl'];
   for (const slug of Object.keys(DETAIL_TITLES)) {
     const html = readDist(`reviews/airport/${slug}/index.html`);
@@ -198,7 +197,6 @@ test('no stale price or low-price copy survives in any built page', () => {
     assert.ok(!html.includes('低价入门首选'), `${file} must not contain 低价入门首选`);
     assert.ok(!html.includes('¥11.90'), `${file} must not contain the old ¥11.90 price`);
     assert.ok(!html.includes('¥67.5'), `${file} must not contain the old ¥67.5 price`);
-    // ¥15.99 例外：扬帆云套餐备注里作为涨价前旧价引用（“从 ¥15.99 涨至 ¥19.99”），不是现价。
     assert.ok(!html.includes('erwan6.net'), `${file} must not contain the old erwan6.net invite domain`);
     // j134.net 曾是疾风云旧域名（2026-12-08 前），但 2026-12-08 Ti 把疾风云改回 j134.net，jif637.net 已不通。
     assert.ok(!html.includes('jif637.net'), `${file} must not contain the old jif637.net invite domain`);

@@ -1,15 +1,14 @@
-// 机场数据唯一来源：本站 7 家机场的全部展示数据。
+// 机场数据唯一来源：本站 6 家机场的全部展示数据。
 // 对比区、详情页、索引页、搜索索引、RSS 都从这里派生；增删改一家机场只改这里。
 // 数据值从现有文件原样搬运（详情页、AirportCompare、搜索索引），不编新数据、不改文案。
-// 唯一例外：WgetCloud 详情页的返回索引卡文案原先没有“（全部 7 个机场）”，
-// 其余 6 页都有；[slug].astro 统一按“全部 N 个机场”生成（见相关测试注释）。
+// 唯一例外：WgetCloud 详情页的返回索引卡文案原先没有“（全部 6 个机场）”，
+// 其余 5 页都有；[slug].astro 统一按“全部 N 个机场”生成（见相关测试注释）。
 //
 // 数据来源（2026.12 核对）：
 // - 尔湾云、疾风云、MESL：官网登录核实（套餐/支付/退款/解锁/协议/节点）。
-// - TAG、WgetCloud、扬帆云、SSRDOG：第三方资料整理（Tavily 多站交叉），未经官网逐家核实；
+// - TAG、WgetCloud、SSRDOG：第三方资料整理（Tavily 多站交叉），未经官网逐家核实；
 //   详情页用 detail.source 标注，绝不写成官网核实。
-// - 价格：尔湾云/疾风云按官网商店最低档 ¥24.99/月 100GB；扬帆云按第三方多站一致的现价
-//   ¥19.99/月（LV1 于 2026 年 4 月从 ¥15.99 涨价）；SSRDOG 按 2026 年更新的两站说法，
+// - 价格：尔湾云/疾风云按官网商店最低档 ¥24.99/月 100GB；SSRDOG 按 2026 年更新的两站说法，
 //   轻量季付 ¥105 起（2026 年 4 月取消月付）；MESL、TAG、WgetCloud 价格不动。
 // - 邀请码以 Notion 平台信息库为准：尔湾云 ewanwtt.net、疾风云 j134.net（code 不变）。
 //   2026-12-07 Ti 把尔湾云改回 ewanwtt.net，推翻 12-06 的 erwan6.net。
@@ -78,7 +77,7 @@ export interface Airport {
    * 详情页 meta 描述专用（约 150–160 字）：只进 <meta name="description"> / og:description，
    * 不进卡片、不进 Hero 副标题、不进 Review reviewBody——那三处继续用短版 description，
    * 否则卡片会撑坏、Hero 副标题变长段、reviewBody 与可见副标题对不上。
-   * 口径与详情页数据一致（3 家官网核实、4 家第三方整理），不编数据。
+   * 口径与详情页数据一致（3 家官网核实、3 家第三方整理），不编数据。
    */
   metaDescription: string;
   facts: AirportFact[];
@@ -177,55 +176,6 @@ export const AIRPORTS: Airport[] = [
     offer: { price: 155, period: '年' },
   },
   {
-    slug: 'yangfan',
-    name: '扬帆云',
-    group: 'balanced',
-    groupLabel: '性价比均衡',
-    monthlyValue: 19.99,
-    price: '¥19.99/月起',
-    traffic: '100GB',
-    line: '公网中转 + IPLC 专线，4K/8K 极清播放。',
-    description: '性价比均衡：4K/8K 高清流媒体播放首选。公网中转 + IPLC 专线，高码率极清优化。',
-    metaDescription:
-      '扬帆云机场测评：¥19.99/月起（100GB），公网中转 + IPLC 专线，4K/8K 高清流媒体首选，高码率极清优化，50+ 节点覆盖 8 个地区。支持月付，支付宝、微信支付；解锁 Netflix、Disney+、ChatGPT；套餐 LV1–LV4，旗舰版 1200GB。第三方资料整理，价格以官网为准。',
-    facts: [
-      { label: '起步资费', value: '¥19.99/月（100GB）' },
-      { label: '物理线路', value: '公网中转 + IPLC 专线' },
-      { label: '核心亮点', value: '4K/8K 极清播放，高码率极清优化' },
-      { label: '场景分组', value: '性价比均衡' },
-    ],
-    officialUrl: 'https://yftg1.com/register?code=7yRKVWba',
-    related: [
-      { slug: 'erwan', blurb: '性价比均衡：¥24.99/月 100GB，IPLC + 隧道中转。' },
-      { slug: 'jifeng', blurb: '性价比均衡：¥24.99/月 100GB，全节点 1.0x 透明倍率。' },
-    ],
-    top3: { pick: '均衡主力', advantage: '4K/8K 极清播放，高码率极清优化。' },
-    searchDescription: '¥19.99/月 100GB，4K/8K 极清',
-    searchKeywords: '扬帆 19.99 100GB IPLC',
-    plans: [
-      { name: 'LV1', price: '¥19.99/月', traffic: '100GB', devices: '2 台', speed: '200Mbps' },
-      { name: 'LV2', price: '¥29.99/月', traffic: '200GB', devices: '3 台', speed: '300Mbps' },
-      { name: 'LV3', price: '¥39.99/月', traffic: '400GB', devices: '3–4 台', speed: '500Mbps' },
-      { name: 'LV4', price: '¥49.99/月', traffic: '700GB', devices: '6 台', speed: '2Gbps' },
-      { name: '旗舰版·大流量', price: '¥88.99/月', traffic: '1200GB', devices: '6–8 台', speed: '不限速' },
-    ],
-    plansNote: 'LV1 于 2026 年 4 月从 ¥15.99 涨至 ¥19.99；另有不限时流量包（LV1 ¥119 一次性 100GB，用完为止）。',
-    detail: {
-      payment: '支付宝、微信（多站一致）。',
-      refund: '免费试用不支持（多站一致）；退款条款具体内容未找到。',
-      unlock:
-        'Netflix、Disney+、ChatGPT、Claude（多站一致）；TVB、HBO、Gemini、Midjourney 各仅一站；TikTok 仅一站提到。',
-      protocols:
-        'V2Ray / VMess（多站一致）；线路说法不一（IEPL 专线 / 公网直连 / 隧道中转优化）；客户端说法冲突（官方 UniClash，站点代码 yangfan；或通用客户端均支持），以官网当前要求为准。',
-      nodes: '50+ 个节点，8 个地区（美、日、韩、港、台、新、法、马来西亚）；2025 年开业。',
-      fit: '看重 4K/8K 极清播放、想月付试水的用户。',
-      notFit: '需要官方明确保障的解锁、或依赖第三方客户端的人——客户端要求各站说法冲突。',
-      warn: '第三方资料：LV1 2026 年 4 月从 ¥15.99 涨到 ¥19.99；免费试用不支持，退款条款未找到。',
-      source: 'third-party',
-    },
-    offer: { price: 19.99, period: '月' },
-  },
-  {
     slug: 'erwan',
     name: '尔湾云',
     group: 'balanced',
@@ -246,7 +196,6 @@ export const AIRPORTS: Airport[] = [
     officialUrl: 'https://ewanwtt.net/auth/register?code=fq9y1j',
     related: [
       { slug: 'mesl', blurb: '高端专线：¥155/年 50G/月，10Gbps 超大带宽。' },
-      { slug: 'yangfan', blurb: '性价比均衡：¥19.99/月 100G，4K/8K 极清。' },
     ],
     top3: { pick: '原生住宅 IP 首选', advantage: '原生住宅 IP，支持月付试水。' },
     searchDescription: '¥24.99/月 100GB，IPLC + 隧道中转',
@@ -302,9 +251,9 @@ export const AIRPORTS: Airport[] = [
     ],
     officialUrl: 'https://j134.net/?code=uL6I',
     related: [
-      { slug: 'yangfan', blurb: '性价比均衡：¥19.99/月 100G，4K/8K 极清。' },
       { slug: 'ssrdog', blurb: '高端专线：¥105/季 150G/月，深港 IEPL。' },
     ],
+    top3: { pick: '透明倍率首选', advantage: '全节点 1.0x 透明倍率，每日签到领流量。' },
     searchDescription: '¥24.99/月 100GB，全节点 1.0x 透明倍率',
     searchKeywords: '疾风 24.99 100GB IPLC',
     plans: [
@@ -491,13 +440,13 @@ export const AIRPORTS: Airport[] = [
 ];
 
 /** Top 3 精选的展示顺序（与现行 AirportCompare 的 TOP3 顺序一致）。 */
-export const TOP3_ORDER = ['mesl', 'erwan', 'yangfan'] as const;
+export const TOP3_ORDER = ['mesl', 'erwan', 'jifeng'] as const;
 
 /**
  * 搜索索引里机场条目的现行顺序（按原 search-index.ts 的条目顺序原样保留，
  * 不按折合月价重排，避免搜索结果顺序无故变化）。
  */
-export const AIRPORT_SEARCH_ORDER = ['wgetcloud', 'mesl', 'tag', 'ssrdog', 'erwan', 'yangfan', 'jifeng'] as const;
+export const AIRPORT_SEARCH_ORDER = ['wgetcloud', 'mesl', 'tag', 'ssrdog', 'erwan', 'jifeng'] as const;
 
 export function getAirportBySlug(slug: string): Airport | undefined {
   return AIRPORTS.find((a) => a.slug === slug);

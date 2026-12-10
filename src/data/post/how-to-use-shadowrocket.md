@@ -39,7 +39,7 @@ Shadowrocket 是 iOS 上常用的代理客户端，付费下载，一次配置�
 
 步骤：
 
-1. 登录机场用户中心，复制订阅链接。以[尔湾云](/reviews/airport/erwan/)为例，在用户中心找到订阅链接并复制；[扬帆云](/reviews/airport/yangfan/)、[MESL](/reviews/airport/mesl/)和[TAG](/reviews/airport/tag/)也是同样的位置。
+1. 登录机场用户中心，复制订阅链接。以[尔湾云](/reviews/airport/erwan/)为例，在用户中心找到订阅链接并复制；[疾风云](/reviews/airport/jifeng/)、[MESL](/reviews/airport/mesl/)和[TAG](/reviews/airport/tag/)也是同样的位置。
 2. 打开 Shadowrocket，点右上角加号，选添加订阅。
 
 ![Shadowrocket 订阅导入界面](/images/tutorials/shadowrocket/shadowrocket-add-subscribe.jpg) 3. 把订阅链接粘贴进去，点完成。4. 回到首页，下拉刷新，节点列表出现就是成功了。5. 如果节点列表是空的，先看订阅链接有没有复制全，再看下面订阅更新失败那一节。

@@ -23,7 +23,7 @@ const AIRPORT_COUNT = AIRPORTS.length;
 const metadata = {
   title: '2026 优质机场推荐与科学上网指南',
   description:
-    '2026 优质机场推荐：jichang.world 精选 7 家稳定机场，3 家官网登录核实，月付 19.99 元起，2026.12 核对价格与套餐；按月付、专线、性价比分组，价格套餐以官网为准，另附 19 篇客户端教程与选路指南，30 秒选到合适的机场订阅。',
+    '2026 优质机场推荐：jichang.world 精选 6 家稳定机场，3 家官网登录核实，月付 24.99 元起，2026.12 核对价格与套餐；按月付、专线、性价比分组，价格套餐以官网为准，另附 19 篇客户端教程与选路指南，30 秒选到合适的机场订阅。',
   ignoreTitleTemplate: true,
 };
 
@@ -52,11 +52,11 @@ const structuredData = [
     logo: new URL(favIconSvg.src, SITE?.site).toString(),
     ...(METADATA?.twitter?.handle ? { sameAs: [`https://x.com/${METADATA.twitter.handle.replace(/^@/, '')}`] } : {}),
   },
-  // 对比区 7 家：顺序与页面上的折合月价升序一致，名字与 URL 都是页面可见内容。
+  // 对比区 6 家：顺序与页面上的折合月价升序一致，名字与 URL 都是页面可见内容。
   {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
-    name: '7 家精选机场',
+    name: '6 家精选机场',
     itemListOrder: 'https://schema.org/ItemListOrderAscending',
     itemListElement: getAirportsSortedByMonthlyValue().map((a, i) => ({
       '@type': 'ListItem',

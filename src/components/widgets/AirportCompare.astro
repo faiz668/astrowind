@@ -12,7 +12,7 @@ const TOP3 = getTop3();
 const detailHref = (a: Airport) => `/reviews/airport/${a.slug}/`;
 
 // 对比区默认先排支持月付的（组内按折合月价从低到高），再排仅年付/季付起步的（组内同样按折合月价），Tab 筛选只隐藏条目、不改顺序：
-// 月付组：扬帆云 19.99 / 尔湾云 24.99 / 疾风 24.99 / WgetCloud 99.00
+// 月付组：尔湾云 24.99 / 疾风 24.99 / WgetCloud 99.00
 // 仅年付/季付组：MESL 155÷12≈12.92 / SSRDOG 105÷3=35.00 / TAG 185÷3≈61.67
 const AIRPORTS_SORTED = getAirportsForCompare();
 const GROUP_COUNTS = getGroupCounts();
@@ -56,7 +56,7 @@ const AIRPORT_COUNT = AIRPORTS.length;
   </div>
 </WidgetWrapper>
 
-<!-- 全部 7 家：场景 Tab + 轻量筛选对比区 ******************* -->
+<!-- 全部 6 家：场景 Tab + 轻量筛选对比区 ******************* -->
 <WidgetWrapper id="compare">
   <Headline title={`${AIRPORT_COUNT} 家精选机场`} />
 

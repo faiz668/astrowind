@@ -52,9 +52,9 @@ function ldJson(html: string): Record<string, unknown>[] {
   return out;
 }
 
-const SLUGS = ['erwan', 'jifeng', 'yangfan', 'mesl', 'ssrdog', 'tag', 'wgetcloud'];
+const SLUGS = ['erwan', 'jifeng', 'mesl', 'ssrdog', 'tag', 'wgetcloud'];
 
-test('llms.txt exists and lists all 7 airports with price, traffic and group', () => {
+test('llms.txt exists and lists all 6 airports with price, traffic and group', () => {
   assert.ok(existsSync(join(DIST, 'llms.txt')), 'dist/llms.txt must exist');
   const txt = readDist('llms.txt');
   assert.ok(txt.includes('jichang.world'), 'llms.txt must name the site');
@@ -167,18 +167,18 @@ test('every detail page meta description is the dedicated ~150-char metaDescript
   }
 });
 
-test('top3 order is mesl, erwan, yangfan and no editor pick badge remains', () => {
+test('top3 order is mesl, erwan, jifeng and no editor pick badge remains', () => {
   const home = readDist('index.html');
   assert.ok(!home.includes('站长推荐'), 'homepage must not carry the editor pick badge');
-  // Top 3 顺序：MESL 打头，尔湾云、扬帆云随后（只在 top3 区块内查，Hero 副标题里另有已核实名单，顺序不同）。
-  const top3 = ['MESL', '尔湾云', '扬帆云'];
+  // Top 3 顺序：MESL 打头，尔湾云、疾风云随后（只在 top3 区块内查，Hero 副标题里另有已核实名单，顺序不同）。
+  const top3 = ['MESL', '尔湾云', '疾风云'];
   const top3Section = home.slice(home.indexOf('id="top3"'));
   const positions = top3.map((name) => top3Section.indexOf(`>${name}<`));
   assert.ok(
     positions.every((p) => p > 0),
-    'homepage Top 3 must list MESL, erwan and yangfan'
+    'homepage Top 3 must list MESL, erwan and jifeng'
   );
-  assert.ok(positions[0] < positions[1] && positions[1] < positions[2], 'Top 3 order must be MESL, erwan, yangfan');
+  assert.ok(positions[0] < positions[1] && positions[1] < positions[2], 'Top 3 order must be MESL, erwan, jifeng');
   for (const slug of SLUGS) {
     assert.ok(
       !readDist(`reviews/airport/${slug}/index.html`).includes('站长推荐'),
@@ -193,7 +193,7 @@ test('homepage never uses the word 对比; the airports are presented as 精选'
   assert.ok(home.includes('精选'), 'homepage must present the airports as 精选');
 });
 
-test('homepage emits an ItemList of the 7 airports in ascending monthly price', () => {
+test('homepage emits an ItemList of the 6 airports in ascending monthly price', () => {
   const html = readDist('index.html');
   const base = siteBase();
   const schemas = ldJson(html);
@@ -206,7 +206,7 @@ test('homepage emits an ItemList of the 7 airports in ascending monthly price', 
   );
   const items = list.itemListElement as { position: number; name: string; url: string }[];
   const sorted = getAirportsSortedByMonthlyValue();
-  assert.equal(items.length, 7, 'ItemList must have 7 airports');
+  assert.equal(items.length, 6, 'ItemList must have 6 airports');
   assert.deepEqual(
     items.map((i) => i.name),
     sorted.map((a) => a.name),

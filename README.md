@@ -1,23 +1,22 @@
 # jichang.world — 2026 优质机场推荐与科学上网指南
 
-2026 优质机场推荐：精选 7 家稳定机场，月付 19.99 元起，2026.12 核对价格与套餐。另附 19 篇客户端教程与选路指南，30 秒选到合适的机场订阅。
+2026 优质机场推荐：精选 6 家稳定机场，月付 24.99 元起，2026.12 核对价格与套餐。另附 19 篇客户端教程与选路指南，30 秒选到合适的机场订阅。
 
 - 在线站：https://www.jichang.world
 - 价格以官网结算页为准，下单前请再确认一次。
 
-## 7 家精选机场速览
+## 6 家精选机场速览
 
 | 机场                                                                | 分组       | 起步价      | 流量     | 线路 / 特点                                                | 测评                                                         |
 | ------------------------------------------------------------------- | ---------- | ----------- | -------- | ---------------------------------------------------------- | ------------------------------------------------------------ |
 | [MESL](https://dash.makemesl.com/#/register?code=qNIhSDbI)          | 高端专线   | ¥155/年起   | 50G/月   | BGP + IPLC / IEPL 专线，10Gbps，170+ 原生及家宽 IP         | [详情](https://www.jichang.world/reviews/airport/mesl/)      |
-| [扬帆云](https://yftg1.com/register?code=7yRKVWba)                  | 性价比均衡 | ¥19.99/月起 | 100GB    | 公网中转 + IPLC 专线，4K/8K 极清播放                       | [详情](https://www.jichang.world/reviews/airport/yangfan/)   |
 | [尔湾云](https://ewanwtt.net/auth/register?code=fq9y1j)             | 性价比均衡 | ¥24.99/月起 | 100GB    | IPLC 专线 + 隧道中转，原生住宅 IP                          | [详情](https://www.jichang.world/reviews/airport/erwan/)     |
 | [疾风云](https://j134.net/?code=uL6I)                               | 性价比均衡 | ¥24.99/月起 | 100GB    | BGP 中转 + IPLC 专线，全节点 1.0x 透明倍率，每日签到领流量 | [详情](https://www.jichang.world/reviews/airport/jifeng/)    |
 | [SSRDOG](https://st2.hosbb.com/#/register?code=gbLC6Z1R)            | 高端专线   | ¥105/季起   | 150GB/月 | 深港 IEPL 专线，最高 500Mbps，AnyTLS                       | [详情](https://www.jichang.world/reviews/airport/ssrdog/)    |
 | [TAG Internet](https://tagss.pro/#/auth/IU7uKdqf)                   | 顶级       | ¥185/季起   | 250G/月  | 海南-香港 IEPL 专线，全球 100+ 国家冷门节点，原生住宅 IP   | [详情](https://www.jichang.world/reviews/airport/tag/)       |
 | [WgetCloud](https://invite.wgetcloud.ltd/auth/register?code=3JoxCs) | 顶级       | ¥99/月起    | 230G     | 华为云 BGP + IEPL 专线，企业级 SLA，单节点限额 400 人      | [详情](https://www.jichang.world/reviews/airport/wgetcloud/) |
 
-> 核实口径：尔湾云、疾风云、MESL 为 2026.12 官网登录核实；扬帆云、SSRDOG、TAG、WgetCloud 为第三方资料整理，未经官网逐家核实。价格与条款以官网结算页为准。
+> 核实口径：尔湾云、疾风云、MESL 为 2026.12 官网登录核实；SSRDOG、TAG、WgetCloud 为第三方资料整理，未经官网逐家核实。价格与条款以官网结算页为准。
 
 ## 使用教程（19 篇）
 
@@ -60,7 +59,7 @@
 
 ## 30 秒选到合适的机场
 
-- 最便宜月付：扬帆云 ¥19.99/月，100GB，支持月付。
+- 最便宜月付：尔湾云 / 疾风云 ¥24.99/月，100GB，支持月付。
 - 原生住宅 IP、想月付试水：尔湾云 ¥24.99/月，100GB。
 - 透明倍率、每日签到领流量：疾风云 ¥24.99/月，100GB。
 - 大带宽、年付性价比：MESL ¥155/年，50G/月，折合 ¥12.9/月，10Gbps。
@@ -72,7 +71,7 @@
 
 ## 关于本站
 
-jichang.world 是一个写给科学上网用户的中文知识库：精选 7 家稳定机场，附 19 篇客户端教程与选路指南。内容免费，全部页面均可直接阅读。
+jichang.world 是一个写给科学上网用户的中文知识库：精选 6 家稳定机场，附 19 篇客户端教程与选路指南。内容免费，全部页面均可直接阅读。
 
 - 在线站：https://www.jichang.world
 - 技术：Astro + Tailwind CSS（AstroWind 模板），纯静态站，部署在 Vercel。

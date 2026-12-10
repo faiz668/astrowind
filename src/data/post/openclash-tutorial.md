@@ -22,7 +22,7 @@ OpenClash 把代理做到路由器这一层。手机连上家里 Wi-Fi 就自动
 准备清单：
 
 - 一台已刷 OpenWrt 的路由器，剩余空间建议 20MB 以上。
-- 机场订阅链接。去机场用户中心复制 Clash 订阅链接，比如[尔湾云](/reviews/airport/erwan/)、[扬帆云](/reviews/airport/yangfan/)、[MESL](/reviews/airport/mesl/)都在用户中心提供订阅链接。
+- 机场订阅链接。去机场用户中心复制 Clash 订阅链接，比如[尔湾云](/reviews/airport/erwan/)、[疾风云](/reviews/airport/jifeng/)、[MESL](/reviews/airport/mesl/)都在用户中心提供订阅链接。
 - 路由器的管理地址和密码，能进后台。
 
 ## 怎么安装 OpenClash？

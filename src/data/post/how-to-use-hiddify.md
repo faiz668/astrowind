@@ -40,7 +40,7 @@ Windows 装完如果提示缺 MSVCP140.dll，先装微软 Visual C++ x64 运行�
 
 步骤：
 
-1. 登录机场用户中心，复制订阅链接。以[尔湾云](/reviews/airport/erwan/)为例，在用户中心找到订阅链接并复制；[扬帆云](/reviews/airport/yangfan/)、[MESL](/reviews/airport/mesl/)和[疾风云](/reviews/airport/jifeng/)也是同样的位置。
+1. 登录机场用户中心，复制订阅链接。以[尔湾云](/reviews/airport/erwan/)为例，在用户中心找到订阅链接并复制；[MESL](/reviews/airport/mesl/)和[疾风云](/reviews/airport/jifeng/)也是同样的位置。
 2. 打开 Hiddify，在主页点右上角 +，选剪贴板，复制好的链接会自动识别导入。
 
 ![Hiddify 添加订阅：剪贴板导入](/images/tutorials/hiddify/hiddify-add-menu.png)

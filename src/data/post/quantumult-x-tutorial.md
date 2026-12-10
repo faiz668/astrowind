@@ -43,7 +43,7 @@ Quantumult X 是 iOS 上的付费代理客户端，规则和脚本是它的强�
 
 步骤：
 
-1. 登录机场用户中心，复制订阅链接。以[尔湾云](/reviews/airport/erwan/)为例，在用户中心找到订阅链接并复制；[扬帆云](/reviews/airport/yangfan/)、[MESL](/reviews/airport/mesl/)和[TAG](/reviews/airport/tag/)也是同样的位置。注意要拿标着 Quantumult X 的链接，Clash 的 .yaml 链接圈 X 读不了，导进来节点列表是空的。
+1. 登录机场用户中心，复制订阅链接。以[尔湾云](/reviews/airport/erwan/)为例，在用户中心找到订阅链接并复制；[疾风云](/reviews/airport/jifeng/)、[MESL](/reviews/airport/mesl/)和[TAG](/reviews/airport/tag/)也是同样的位置。注意要拿标着 Quantumult X 的链接，Clash 的 .yaml 链接圈 X 读不了，导进来节点列表是空的。
 2. 打开 Quantumult X，点右下角风车图标进设置。
 
 ![Quantumult X 主界面](/images/tutorials/quantumult-x/quantumultx-home.png)

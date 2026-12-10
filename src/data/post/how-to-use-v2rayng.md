@@ -39,7 +39,7 @@ V2RayNG 是安卓上的免费 V2Ray 客户端，支持 VMess、VLESS 等协议�
 
 步骤：
 
-1. 登录机场用户中心，复制 V2Ray 订阅链接。以[尔湾云](/reviews/airport/erwan/)为例，在用户中心找到订阅链接并复制；[扬帆云](/reviews/airport/yangfan/)、[MESL](/reviews/airport/mesl/)和[疾风云](/reviews/airport/jifeng/)也是同样的位置。
+1. 登录机场用户中心，复制 V2Ray 订阅链接。以[尔湾云](/reviews/airport/erwan/)为例，在用户中心找到订阅链接并复制；[MESL](/reviews/airport/mesl/)和[疾风云](/reviews/airport/jifeng/)也是同样的位置。
 2. 打开 V2RayNG，点左上角菜单，选订阅设置，再点右上角加号添加一条订阅。
 3. 把订阅链接粘贴进去，起个名字，保存。
 

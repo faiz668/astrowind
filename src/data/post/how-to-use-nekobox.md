@@ -39,7 +39,7 @@ NekoBox 是安卓专用的免费代理客户端，基于 sing-box 内核，协�
 
 步骤：
 
-1. 登录机场用户中心，复制订阅链接。以[尔湾云](/reviews/airport/erwan/)为例，在用户中心找到订阅链接并复制；[扬帆云](/reviews/airport/yangfan/)、[MESL](/reviews/airport/mesl/)和[疾风云](/reviews/airport/jifeng/)也是同样的位置。
+1. 登录机场用户中心，复制订阅链接。以[尔湾云](/reviews/airport/erwan/)为例，在用户中心找到订阅链接并复制；[MESL](/reviews/airport/mesl/)和[疾风云](/reviews/airport/jifeng/)也是同样的位置。
 2. 打开 NekoBox，点左上角菜单，进分组，点新建分组。
 
 ![NekoBox 分组菜单](/images/tutorials/nekobox/nekobox-group-menu.png)

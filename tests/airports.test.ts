@@ -18,17 +18,17 @@ import {
   getTop3,
 } from '../src/data/airports.ts';
 
-test('contains exactly 7 airports', () => {
-  assert.equal(AIRPORTS.length, 7);
+test('contains exactly 6 airports', () => {
+  assert.equal(AIRPORTS.length, 6);
 });
 
 test('slugs are unique and match the expected set', () => {
   const slugs = AIRPORTS.map((a) => a.slug).sort();
-  assert.deepEqual(slugs, ['erwan', 'jifeng', 'mesl', 'ssrdog', 'tag', 'wgetcloud', 'yangfan']);
+  assert.deepEqual(slugs, ['erwan', 'jifeng', 'mesl', 'ssrdog', 'tag', 'wgetcloud']);
 });
 
-test('group counts are top 2, premium 2, balanced 3', () => {
-  assert.deepEqual(getGroupCounts(), { top: 2, premium: 2, balanced: 3 });
+test('group counts are top 2, premium 2, balanced 2', () => {
+  assert.deepEqual(getGroupCounts(), { top: 2, premium: 2, balanced: 2 });
 });
 
 test('every airport groupLabel matches its group', () => {
@@ -42,11 +42,11 @@ test('sorted by monthlyValue ascending, slugs and values match the live order', 
   const sorted = getAirportsSortedByMonthlyValue();
   assert.deepEqual(
     sorted.map((a) => a.slug),
-    ['mesl', 'yangfan', 'erwan', 'jifeng', 'ssrdog', 'tag', 'wgetcloud']
+    ['mesl', 'erwan', 'jifeng', 'ssrdog', 'tag', 'wgetcloud']
   );
   assert.deepEqual(
     sorted.map((a) => a.monthlyValue),
-    [12.92, 19.99, 24.99, 24.99, 35, 61.67, 99]
+    [12.92, 24.99, 24.99, 35, 61.67, 99]
   );
 });
 
@@ -54,21 +54,21 @@ test('compare zone puts monthly-payable first, then non-monthly, each by monthly
   const sorted = getAirportsForCompare();
   assert.deepEqual(
     sorted.map((a) => a.slug),
-    ['yangfan', 'erwan', 'jifeng', 'wgetcloud', 'mesl', 'ssrdog', 'tag']
+    ['erwan', 'jifeng', 'wgetcloud', 'mesl', 'ssrdog', 'tag']
   );
   assert.deepEqual(
     sorted.map((a) => a.monthlyValue),
-    [19.99, 24.99, 24.99, 99, 12.92, 35, 61.67]
+    [24.99, 24.99, 99, 12.92, 35, 61.67]
   );
-  // 第一张必须是能月付的最便宜那家（扬帆云 ¥19.99/月），而不是折合最便宜的 MESL（仅年付）。
-  assert.equal(sorted[0].slug, 'yangfan');
+  // 第一张必须是能月付的最便宜那家（尔湾云 ¥24.99/月），而不是折合最便宜的 MESL（仅年付）。
+  assert.equal(sorted[0].slug, 'erwan');
   assert.equal(sorted[0].billing, undefined);
   assert.ok(
-    sorted.slice(0, 4).every((a) => !a.billing),
-    'first 4 must all support monthly'
+    sorted.slice(0, 3).every((a) => !a.billing),
+    'first 3 must all support monthly'
   );
   assert.ok(
-    sorted.slice(4).every((a) => !!a.billing),
+    sorted.slice(3).every((a) => !!a.billing),
     'last 3 must all be non-monthly only'
   );
 });
@@ -105,7 +105,6 @@ test('price and traffic copy matches the live site', () => {
     erwan: ['¥24.99/月起', '100GB'],
     mesl: ['¥155/年起', '50G/月'],
     jifeng: ['¥24.99/月起', '100GB'],
-    yangfan: ['¥19.99/月起', '100GB'],
     ssrdog: ['¥105/季起', '150GB/月'],
     tag: ['¥185/季起', '250G/月'],
     wgetcloud: ['¥99/月起', '230G'],
@@ -121,7 +120,7 @@ test('monthly labels match the live site; billing field still drives compare sor
   assert.equal(getAirportBySlug('mesl')?.monthly, '折合约 ¥12.9/月');
   assert.equal(getAirportBySlug('ssrdog')?.monthly, '折合约 ¥35/月');
   assert.equal(getAirportBySlug('tag')?.monthly, '折合约 ¥61.7/月');
-  for (const slug of ['erwan', 'jifeng', 'yangfan', 'wgetcloud']) {
+  for (const slug of ['erwan', 'jifeng', 'wgetcloud']) {
     assert.equal(getAirportBySlug(slug)?.monthly, undefined);
   }
   // billing 字段仍在数据层：MESL/SSRDOG/TAG 在对比区排在月付机场后面。
@@ -138,17 +137,16 @@ test('monthly labels match the live site; billing field still drives compare sor
 
 test('related sets match the current site, resolve to real airports, exclude self', () => {
   const want: Record<string, string[]> = {
-    erwan: ['mesl', 'yangfan'],
-    jifeng: ['yangfan', 'ssrdog'],
+    erwan: ['mesl'],
+    jifeng: ['ssrdog'],
     mesl: ['tag', 'ssrdog'],
     ssrdog: ['tag', 'jifeng'],
     tag: ['mesl', 'ssrdog'],
     wgetcloud: ['jifeng', 'tag'],
-    yangfan: ['erwan', 'jifeng'],
   };
   for (const a of AIRPORTS) {
     const related = getRelatedAirports(a);
-    assert.equal(related.length, 2, `${a.slug} must have exactly 2 related airports`);
+    assert.equal(related.length, want[a.slug].length, `${a.slug} must have ${want[a.slug].length} related airports`);
     assert.deepEqual(
       related.map((r) => r.airport.slug),
       want[a.slug]
@@ -167,28 +165,26 @@ test('related blurbs match the current copy', () => {
   assert.equal(wgetcloudTag?.blurb, '顶级：¥185/季 250G/月，海南-香港 IEPL。');
   const tagMesl = getRelatedAirports(getAirportBySlug('tag')!).find((r) => r.airport.slug === 'mesl');
   assert.equal(tagMesl?.blurb, '高端专线：¥155/年 50G/月，10Gbps。');
-  const yangfanErwan = getRelatedAirports(getAirportBySlug('yangfan')!).find((r) => r.airport.slug === 'erwan');
-  assert.equal(yangfanErwan?.blurb, '性价比均衡：¥24.99/月 100GB，IPLC + 隧道中转。');
 });
 
-test('top3 is mesl, erwan, yangfan in order with the live pick labels', () => {
+test('top3 is mesl, erwan, jifeng in order with the live pick labels', () => {
   const top3 = getTop3();
   assert.deepEqual(
     top3.map((t) => t.airport.slug),
-    ['mesl', 'erwan', 'yangfan']
+    ['mesl', 'erwan', 'jifeng']
   );
   assert.deepEqual(
     top3.map((t) => t.pick),
-    ['年付大带宽', '原生住宅 IP 首选', '均衡主力']
+    ['年付大带宽', '原生住宅 IP 首选', '透明倍率首选']
   );
   assert.deepEqual(
     top3.map((t) => t.advantage),
-    ['10Gbps 超大带宽，170+ 原生及家宽 IP。', '原生住宅 IP，支持月付试水。', '4K/8K 极清播放，高码率极清优化。']
+    ['10Gbps 超大带宽，170+ 原生及家宽 IP。', '原生住宅 IP，支持月付试水。', '全节点 1.0x 透明倍率，每日签到领流量。']
   );
 });
 
 test('search entries derive titles, descriptions, hrefs and keywords', () => {
-  assert.deepEqual(AIRPORT_SEARCH_ORDER, ['wgetcloud', 'mesl', 'tag', 'ssrdog', 'erwan', 'yangfan', 'jifeng']);
+  assert.deepEqual(AIRPORT_SEARCH_ORDER, ['wgetcloud', 'mesl', 'tag', 'ssrdog', 'erwan', 'jifeng']);
   const want: Record<string, { title: string; description: string; href: string; keywords: string }> = {
     wgetcloud: {
       title: 'WgetCloud 机场测评',
@@ -220,12 +216,6 @@ test('search entries derive titles, descriptions, hrefs and keywords', () => {
       href: '/reviews/airport/erwan/',
       keywords: '尔湾 24.99 100GB IPLC',
     },
-    yangfan: {
-      title: '扬帆云机场测评',
-      description: '¥19.99/月 100GB，4K/8K 极清',
-      href: '/reviews/airport/yangfan/',
-      keywords: '扬帆 19.99 100GB IPLC',
-    },
     jifeng: {
       title: '疾风云机场测评',
       description: '¥24.99/月 100GB，全节点 1.0x 透明倍率',
@@ -244,7 +234,6 @@ test('index card descriptions derive from line plus suffix', () => {
     erwan: 'IPLC 专线 + 隧道中转，原生住宅 IP，支持月付。',
     mesl: 'BGP + IPLC / IEPL 专线，10Gbps 超大带宽，170+ 原生及家宽 IP。年付折合约 ¥12.9/月。',
     jifeng: 'BGP 中转 + IPLC 专线，全节点 1.0x 透明倍率，每日签到领流量。',
-    yangfan: '公网中转 + IPLC 专线，4K/8K 极清播放。',
     ssrdog: '深港 IEPL 专线，500Mbps，AnyTLS，阅后即焚订阅保护。季付折合约 ¥35/月。',
     tag: '海南-香港 IEPL 专线，全球 100+ 国家冷门节点，原生住宅 IP。季付折合约 ¥61.7/月。',
     wgetcloud: '华为云 BGP + IEPL 专线，企业级 SLA。解锁 Netflix / Disney+ / HBO Max / ChatGPT / Claude。',
@@ -264,7 +253,6 @@ test('every airport has a full plan ladder with name, price and traffic', () => 
     erwan: 6,
     mesl: 10,
     jifeng: 5,
-    yangfan: 5,
     ssrdog: 2,
     tag: 6,
     wgetcloud: 3,
@@ -303,14 +291,14 @@ test('every airport has per-airport detail with a unique dissuasion line', () =>
       assert.notEqual(d.fit, o.detail.fit, `${a.slug} fit must differ from ${o.slug}`);
     }
   }
-  // 数据来源：3 家官网登录核实，4 家第三方资料整理。
+  // 数据来源：3 家官网登录核实，3 家第三方资料整理。
   assert.deepEqual(
     AIRPORTS.filter((a) => a.detail.source === 'official').map((a) => a.slug),
     ['mesl', 'erwan', 'jifeng']
   );
   assert.deepEqual(
     AIRPORTS.filter((a) => a.detail.source === 'third-party').map((a) => a.slug),
-    ['yangfan', 'ssrdog', 'tag', 'wgetcloud']
+    ['ssrdog', 'tag', 'wgetcloud']
   );
 });
 
@@ -319,7 +307,6 @@ test('offer price and period match the real starting price', () => {
     erwan: { price: 24.99, period: '月' },
     mesl: { price: 155, period: '年' },
     jifeng: { price: 24.99, period: '月' },
-    yangfan: { price: 19.99, period: '月' },
     ssrdog: { price: 105, period: '季' },
     tag: { price: 185, period: '季' },
     wgetcloud: { price: 99, period: '月' },
