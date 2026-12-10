@@ -67,7 +67,12 @@ export default defineConfig({
   ],
 
   integrations: [
-    sitemap(),
+    sitemap({
+      // 不把 noindex 的博客分页（/blog/2、/blog/3…）写进 sitemap：
+      // 这些页 meta 是 noindex, follow，列进 sitemap 会让 GSC 报
+      // “被 noindex 标记排除了”。分页本身保留 noindex（避免重复收录）。
+      filter: (page) => !/\/blog\/\d+\/?$/.test(page),
+    }),
     mdx(),
     icon({
       // Local SVG icons (used as <Icon name="file-name" />) live next to the other assets.
