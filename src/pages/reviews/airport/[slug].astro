@@ -39,6 +39,14 @@ const related = [
 // 页面上没有评分，所以不标 reviewRating / aggregateRating，不编外部评价。
 // offers 是页面真实起步价（数字 + 周期写进 description）；datePublished 是本次修订版
 // 详情页的发布日期（2026-12-06），不是编造的测评日期。
+// 2026-12-10 GSC 结构化数据邮件（产品摘要 3 项、商家信息 6 项）后补的真实字段：
+// description 取页面可见的机场描述；brand 就是机场名本身；offers.availability
+// 是 InStock（6 家套餐均在售，价格与起步价已核对）。以下几项故意不补，补了就是编造：
+// image——站上没有各机场的产品图，首页截图 default.png 不是机场产品图；
+// review / aggregateRating——页面无评分；shippingDetails——数字订阅无物流；
+// hasMerchantReturnPolicy——各家退款条款多未核实或来源矛盾（仅疾风云 7 天无理由
+// 退款已核实，MESL/尔湾云查不到，TAG/SSRDOG/WgetCloud 说法矛盾或仅单来源）；
+// GTIN——这类订阅服务没有该标识。
 const REVIEW_DATE_PUBLISHED = '2026-12-06';
 const reviewSchema = {
   '@context': 'https://schema.org',
@@ -55,10 +63,13 @@ const reviewSchema = {
     '@type': 'Product',
     name: airport.name,
     url: airport.officialUrl,
+    description: airport.description,
+    brand: { '@type': 'Brand', name: airport.name },
     offers: {
       '@type': 'Offer',
       priceCurrency: 'CNY',
       price: airport.offer.price,
+      availability: 'https://schema.org/InStock',
       description: `${airport.price}（${airport.traffic}）`,
     },
   },
