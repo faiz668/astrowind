@@ -68,6 +68,7 @@ analytics:
   vendors:
     googleAnalytics:
       id: 'G-6LQQ4P3N59' # or "G-XXXXXXXXXX"
+      partytown: false
 
 ui:
   theme: 'system' # Values: "system" | "light" | "dark" | "light:only" | "dark:only"
