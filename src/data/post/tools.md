@@ -256,7 +256,7 @@ tags:
 
 > **核心原则**：如果检测发现节点 IP 欺诈得分过高（>50）或无法解锁 ChatGPT / Netflix，说明当前节点的机房 IP 已经风控过高。<br>**解决方案**：建议选择采用 IEPL / IPLC 专线 及 原生 ISP 住宅 IP 解锁的高质量机场，保障网络连接低延迟与账号安全。
 
-[2026年最新高质量第二梯队机场推荐(8 大维度横向对比)](https://www.jichang.world/article/tuijian)
+[2026年最新高质量第二梯队机场推荐(8 大维度横向对比)](https://www.jichang.world/airport/)
 
 [2026年第一梯队机场推荐与测评指南 (6 大殿堂级专线横向对比)](https://www.jichang.world/article/tier1-airports-2026)
 

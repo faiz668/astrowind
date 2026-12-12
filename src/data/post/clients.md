@@ -32,7 +32,7 @@ Clash Verge Rev 是基于现代 Tauri 架构开发的新一代桌面客户端，
 - **核心优势**：原生简体中文、界面现代化美观、内核集成度高，完美支持 Hysteria 2 最新协议。
 - **适合人群**：绝大多数 Windows 用户、追求开箱即用与界面美观者。
 - **官方正版下载**：[GitHub Releases 官方直达](https://github.com/clash-verge-rev/clash-verge-rev/releases)
-- **新手图文教程**：[查看 Clash Verge Rev 详细配置教程](https://www.jichang.world/article/clash-verge-tutorial)
+- **新手图文教程**：[查看 Clash Verge Rev 详细配置教程](https://www.jichang.world/article/clash-verge-rev-tutorial/)
 
 ### 🛠️ 备选方案：v2rayN（经典全能 / 多内核极客）
 
@@ -78,7 +78,7 @@ iOS 平台上普及度最高、性价比极高（外区 App Store 售价约 $2.9
 - **核心优势**：支持二维码扫码一键导入、点按即连、全协议支持（SS/Vmess/Trojan/Hysteria2）。
 - **适合人群**：95% 的 iPhone 与 iPad 用户首选。
 - **官方正版下载**：[App Store 正版直达](https://apps.apple.com/app/shadowrocket/id932747118)
-- **新手图文教程**：[查看 Shadowrocket 小火箭配置教程](https://www.jichang.world/article/shadowrocket-tutorial)
+- **新手图文教程**：[查看 Shadowrocket 小火箭配置教程](https://www.jichang.world/article/how-to-use-shadowrocket/)
 
 ### 🛠️ 备选方案：Stash for iOS（iOS 上的 Clash）
 
@@ -100,7 +100,7 @@ Clash 规则在 iOS 平台的官方移植代表，提供近乎桌面级的规则
 - **核心优势**：系统资源占用极低、后台保活能力优秀、全协议兼容。
 - **适合人群**：绝大多数安卓手机用户。
 - **官方正版下载**：[GitHub Releases 官方 APK 直达](https://github.com/2dust/v2rayNG/releases)
-- **新手图文教程**：[查看 v2rayNG 安卓版配置教程](https://www.jichang.world/article/v2rayng-tutorial)
+- **新手图文教程**：[查看 v2rayNG 安卓版配置教程](https://www.jichang.world/article/how-to-use-v2rayng/)
 
 ### 🛠️ 备选方案：FlClash（跨平台高颜值新秀）
 
@@ -140,7 +140,7 @@ Clash 规则在 iOS 平台的官方移植代表，提供近乎桌面级的规则
 
 [2026年第一梯队机场推荐与测评指南 (6 大殿堂级专线横向对比)](https://www.jichang.world/article/tier1-airports-2026)
 
-[2026年最新高质量第二梯队机场推荐(8 大维度横向对比)](https://www.jichang.world/article/tuijian)
+[2026年最新高质量第二梯队机场推荐(8 大维度横向对比)](https://www.jichang.world/airport/)
 
 ## 常见问题
 
