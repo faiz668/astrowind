@@ -194,9 +194,7 @@ export const AIRPORTS: Airport[] = [
       { label: '场景分组', value: '性价比均衡' },
     ],
     officialUrl: 'https://ewanwtt.net/auth/register?code=fq9y1j',
-    related: [
-      { slug: 'mesl', blurb: '高端专线：¥155/年 50G/月，10Gbps 超大带宽。' },
-    ],
+    related: [{ slug: 'mesl', blurb: '高端专线：¥155/年 50G/月，10Gbps 超大带宽。' }],
     top3: { pick: '原生住宅 IP 首选', advantage: '原生住宅 IP，支持月付试水。' },
     searchDescription: '¥24.99/月 100GB，IPLC + 隧道中转',
     searchKeywords: '尔湾 24.99 100GB IPLC',
@@ -250,9 +248,7 @@ export const AIRPORTS: Airport[] = [
       { label: '场景分组', value: '性价比均衡' },
     ],
     officialUrl: 'https://j134.net/?code=uL6I',
-    related: [
-      { slug: 'ssrdog', blurb: '高端专线：¥105/季 150G/月，深港 IEPL。' },
-    ],
+    related: [{ slug: 'ssrdog', blurb: '高端专线：¥105/季 150G/月，深港 IEPL。' }],
     top3: { pick: '透明倍率首选', advantage: '全节点 1.0x 透明倍率，每日签到领流量。' },
     searchDescription: '¥24.99/月 100GB，全节点 1.0x 透明倍率',
     searchKeywords: '疾风 24.99 100GB IPLC',
