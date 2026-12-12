@@ -138,7 +138,7 @@ Clash 规则在 iOS 平台的官方移植代表，提供近乎桌面级的规则
 
 👉 **获取 2026 高质量稳定节点与优惠码**：
 
-[2026年第一梯队机场推荐与测评指南 (6 大殿堂级专线横向对比)](https://www.jichang.world/article/tier1-airports-2026)
+[2026年第一梯队机场推荐与测评指南 (6 大殿堂级专线横向对比)](https://www.jichang.world/article/tier1-airports-2026/)
 
 [2026年最新高质量第二梯队机场推荐(8 大维度横向对比)](https://www.jichang.world/airport/)
 

@@ -258,7 +258,7 @@ tags:
 
 [2026年最新高质量第二梯队机场推荐(8 大维度横向对比)](https://www.jichang.world/airport/)
 
-[2026年第一梯队机场推荐与测评指南 (6 大殿堂级专线横向对比)](https://www.jichang.world/article/tier1-airports-2026)
+[2026年第一梯队机场推荐与测评指南 (6 大殿堂级专线横向对比)](https://www.jichang.world/article/tier1-airports-2026/)
 
 ## 常见问题
 
