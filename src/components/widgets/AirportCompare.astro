@@ -1,28 +1,28 @@
 ---
-// 首页机场展示区（Gemini 融合版 D+F+C）：本月 Top 3 精选直推 + 全部机场
+// 首页机场展示区（Gemini 融合版 D+F+C）：本月 Top 4 精选直推 + 全部机场
 // 场景 Tab + 轻量筛选对比区。机场数据（价格/流量/线路/带邀请码官网链接）
 // 全部取自唯一数据源 src/data/airports.ts，不再手写；计数从数据长度算。
 import Headline from '~/components/ui/Headline.astro';
 import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
 import { AIRPORTS, getAirportsForCompare, getGroupCounts, getTop3, type Airport } from '~/data/airports';
 
-// 本月 Top 3 精选：每组取一家的主力；核心优势取自各详情页“核心亮点”。
+// 本月 Top 4 精选：MESL、尔湾云、疾风云、扬帆云；核心优势取自各详情页“核心亮点”。
 const TOP3 = getTop3();
 
 const detailHref = (a: Airport) => `/reviews/airport/${a.slug}/`;
 
 // 对比区默认先排支持月付的（组内按折合月价从低到高），再排仅年付/季付起步的（组内同样按折合月价），Tab 筛选只隐藏条目、不改顺序：
-// 月付组：尔湾云 24.99 / 疾风 24.99 / WgetCloud 99.00
+// 月付组：扬帆云 19.99 / 尔湾云 24.99 / 疾风 24.99 / WgetCloud 99.00
 // 仅年付/季付组：MESL 155÷12≈12.92 / SSRDOG 105÷3=35.00 / TAG 185÷3≈61.67
 const AIRPORTS_SORTED = getAirportsForCompare();
 const GROUP_COUNTS = getGroupCounts();
 const AIRPORT_COUNT = AIRPORTS.length;
 ---
 
-<!-- 本月 Top 3 精选直推 ******************* -->
+<!-- 本月 Top 4 精选直推（锚点 id 沿用 top3，防外链失效） ******************* -->
 <WidgetWrapper id="top3" containerClass="pb-0 md:pb-0">
-  <Headline title="本月 Top 3 精选直推" />
-  <div class="grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-6">
+  <Headline title="本月 Top 4 精选直推" />
+  <div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4 md:gap-6">
     {
       TOP3.map(({ airport: a, pick, advantage }) => (
         <article class="flex flex-col rounded-xl border-2 border-primary/40 bg-white p-5 shadow-[0_4px_30px_rgba(0,0,0,0.08)] dark:border-primary/50 dark:bg-slate-900">
@@ -32,12 +32,12 @@ const AIRPORT_COUNT = AIRPORTS.length;
               {a.name}
             </a>
           </h3>
-          <p class="mt-2 text-2xl font-bold text-heading">
+          <p class="mt-2 text-2xl font-bold whitespace-nowrap text-heading lg:text-xl xl:text-2xl">
             {a.price} <span class="text-base font-semibold text-muted">/ {a.traffic}</span>
           </p>
           {a.monthly && <p class="mt-1 text-sm font-semibold text-amber-600 dark:text-amber-400">{a.monthly}</p>}
           <p class="mt-2 flex-1 text-[15px] leading-relaxed text-muted">{advantage}</p>
-          <div class="mt-4 flex flex-col gap-2 sm:flex-row">
+          <div class="mt-4 flex flex-col gap-2">
             <a
               href={a.officialUrl}
               target="_blank"
@@ -56,7 +56,7 @@ const AIRPORT_COUNT = AIRPORTS.length;
   </div>
 </WidgetWrapper>
 
-<!-- 全部 6 家：场景 Tab + 轻量筛选对比区 ******************* -->
+<!-- 全部 7 家：场景 Tab + 轻量筛选精选区 ******************* -->
 <WidgetWrapper id="compare">
   <Headline title={`${AIRPORT_COUNT} 家精选机场`} />
 
@@ -98,7 +98,7 @@ const AIRPORT_COUNT = AIRPORTS.length;
   </p>
 
   <!-- 卡片网格：桌面竖卡；手机横向紧凑列表卡 -->
-  <div id="compare-grid" class="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3 lg:gap-6">
+  <div id="compare-grid" class="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4 lg:gap-6">
     {
       AIRPORTS_SORTED.map((a) => (
         <article
@@ -130,7 +130,7 @@ const AIRPORT_COUNT = AIRPORTS.length;
             </h3>
             <p class="mt-1 hidden text-[15px] leading-relaxed text-muted sm:block">{a.line}</p>
           </div>
-          <div class="flex w-[104px] shrink-0 flex-col gap-2 sm:mt-4 sm:w-full sm:flex-row">
+          <div class="flex w-[104px] shrink-0 flex-col gap-2 sm:mt-4 sm:w-full sm:flex-row lg:flex-col">
             <a
               href={a.officialUrl}
               target="_blank"
@@ -152,7 +152,7 @@ const AIRPORT_COUNT = AIRPORTS.length;
   </div>
 
   <!-- 紧凑榜单表：仅桌面端（手机端统一用上面紧凑列表卡） -->
-  <div id="compare-table-wrap" class="hidden overflow-x-auto md:block">
+  <div id="compare-table-wrap" class="hidden overflow-x-auto">
     <table class="w-full border-collapse text-left text-[15px]">
       <thead>
         <tr class="border-b border-slate-200 text-sm text-muted dark:border-slate-700">

@@ -42,7 +42,7 @@ tags:
 
 **SSRDOG** ¥105/季起，150GB/月，深港 IEPL 专线，最高 500Mbps，AnyTLS 协议。季付起步，想先月付试水的别选它。[SSRDOG 详情](/reviews/airport/ssrdog/) · [去 SSRDOG 注册](https://st2.hosbb.com/#/register?code=gbLC6Z1R)
 
-再往下是均衡档尔湾云、疾风云，都是 ¥24.99/月起 100GB，日常主力够用。6 家全表在[机场列表](/airport/)。
+再往下是均衡档尔湾云、疾风云，都是 ¥24.99/月起 100GB，日常主力够用。7 家全表在[机场列表](/airport/)。
 
 买完不会配客户端的，看[全平台客户端指南](/article/clients/)；节点质量自己验，看[网络环境测试工具](/article/tools/)。
 
