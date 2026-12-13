@@ -5,8 +5,8 @@
 // 其余 6 页都有；[slug].astro 统一按“全部 N 个机场”生成（见相关测试注释）。
 //
 // 数据来源（2026.12 核对）：
-// - 尔湾云、疾风云、MESL、扬帆云：官网登录核实（扬帆云 2026-12-13 登录核实套餐/价格/节点；
-//   支付/退款/解锁/协议未核实，详情页如实标注）。
+// - 尔湾云、疾风云、MESL、扬帆云：官网登录核实（扬帆云 2026-12-13 登录核实套餐/价格/节点/
+//   支付/退款/解锁/协议，套餐页截图见 planScreenshot）。
 // - TAG、WgetCloud、SSRDOG：第三方资料整理（Tavily 多站交叉），未经官网逐家核实；
 //   详情页用 detail.source 标注，绝不写成官网核实。
 // - 价格：扬帆云 LV1 ¥19.99/月 100GB（2026-12-13 官网登录核实）；尔湾云/疾风云按官网商店
@@ -94,10 +94,12 @@ export interface Airport {
   searchKeywords: string;
   /** 索引页卡片描述 = line + cardSuffix（仅 MESL、SSRDOG、TAG 有月价后缀） */
   cardSuffix?: string;
-  /** 完整套餐阶梯（详情页表格） */
+  /** 完整套餐阶梯（详情页表格；有 planScreenshot 时详情页改用截图，plans 仍作数据出处） */
   plans: PlanTier[];
   /** 套餐表下的补充说明（流量规则、优惠码、调价备注等） */
   plansNote?: string;
+  /** 官网套餐页截图：详情页替代文字套餐表，alt 写全各档价格保 SEO */
+  planScreenshot?: { src: string; alt: string; width: number; height: number; caption: string };
   /** 购买前必看逐项数据 */
   detail: AirportDetail;
   /** Review offers 的真实起步价（数字）与计费周期：月付原价、季付/年的起步档标价 */
@@ -287,7 +289,7 @@ export const AIRPORTS: Airport[] = [
     line: '月付 ¥19.99 起 100GB，LV3 部分 IEPL 专线，LV4 全 IEPL 专线。',
     description: '性价比均衡：月付门槛全站最低。¥19.99/月 100GB，支持月付，LV3 起带 IEPL 专线。',
     metaDescription:
-      '扬帆云机场测评：¥19.99/月起 100GB，全站月付门槛最低，LV1–LV4 与旗舰版 1.2TB，LV3 部分 IEPL 专线、LV4 全 IEPL 专线，58 条节点、16 个标 NF，anytls 协议，官方客户端 UniClash，支付宝支付。2026.12 官网登录核实，价格以官网为准。',
+      '扬帆云机场测评：¥19.99/月起 100GB，全站月付门槛最低，LV1–LV4 与旗舰版 1.2TB，LV3 部分 IEPL 专线、LV4 全 IEPL 专线，58 条节点、16 个标 NF，新协议（节点标注 anytls），官方客户端 UniClash，支付宝支付。2026.12 官网登录核实，价格以官网为准。',
     facts: [
       { label: '起步资费', value: '¥19.99/月（100GB）' },
       { label: '物理线路', value: 'LV3 部分 IEPL 专线，LV4 全 IEPL 专线' },
@@ -345,11 +347,19 @@ export const AIRPORTS: Airport[] = [
       },
     ],
     plansNote: '各档均可月付、季付、半年付、年付、两年付，长周期总价 = 月价 × 周期数，无折扣价差；流量每周期自动重置。',
+    planScreenshot: {
+      src: '/images/airports/yangfan-plan.webp',
+      alt: '扬帆云套餐：LV1 100GB ¥19.99/月、LV2 200GB ¥29.99/月、LV3 400GB ¥39.99/月、LV4 700GB ¥49.99/月、旗舰版 1.2TB ¥88.99/月',
+      width: 1200,
+      height: 2815,
+      caption: '官网套餐页截图，2026-12-13',
+    },
     detail: {
       payment: '支付宝（充值新人减免最高 15 元），未见微信、USDT、银行卡。',
       refund: '官网未公布退款政策：公告、教程、套餐说明与套餐页均未找到退款/退订说明。',
       unlock: '58 个节点中 16 个标 NF（新加坡 01/02、日本 01/02，四组线路）；Disney、ChatGPT、TikTok 官网未标注。',
-      protocols: 'anytls；官方客户端 UniClash，支持 ClashMeta、V2rayNG 订阅。',
+      protocols:
+        '新协议（节点标注 anytls）；官方客户端 UniClash，支持 Clash Verge、ClashMeta、Shadowrocket、Quantumult X、V2rayNG。',
       nodes: '58 条节点记录，绝大多数标正常；Japan01-NF 的 4 条线路故障处理中。本次未测速、未验连通性。',
       fit: '预算卡得紧、想用最低月付先试水的人。',
       source: 'official',
