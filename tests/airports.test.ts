@@ -293,15 +293,12 @@ test('every airport has a full plan ladder with name, price and traffic', () => 
   }
 });
 
-test('every airport has per-airport detail with a unique dissuasion line', () => {
-  const warns = new Set<string>();
+test('every airport has complete per-airport detail', () => {
   for (const a of AIRPORTS) {
     const d = a.detail;
-    for (const key of ['payment', 'refund', 'unlock', 'protocols', 'nodes', 'fit', 'notFit', 'warn'] as const) {
+    for (const key of ['payment', 'refund', 'unlock', 'protocols', 'nodes', 'fit'] as const) {
       assert.ok(d[key].length > 0, `${a.slug} detail.${key} must be non-empty`);
     }
-    assert.ok(!warns.has(d.warn), `${a.slug} warn must be unique`);
-    warns.add(d.warn);
     // 适合谁不许按分组复制：同组机场的 fit 必须不同。
     const sameGroup = AIRPORTS.filter((o) => o.group === a.group && o.slug !== a.slug);
     for (const o of sameGroup) {

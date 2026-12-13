@@ -148,7 +148,6 @@ test('every detail page shows the full plan ladder and a source note', () => {
     const html = readDist(`reviews/airport/${slug}/index.html`);
     assert.ok(html.includes('套餐阶梯'), `${slug} must show the 套餐阶梯 section`);
     assert.ok(html.includes('购买前必看'), `${slug} must keep the 购买前必看 section`);
-    assert.ok(html.includes('劝退线'), `${slug} must show its own 劝退线`);
     assert.ok(html.includes('解锁清单'), `${slug} must show the 解锁清单 row`);
     assert.ok(html.includes('协议与客户端'), `${slug} must show the 协议与客户端 row`);
     assert.ok(!html.includes('本站未逐家核实'), `${slug} must not keep the old 未逐家核实 disclaimer`);

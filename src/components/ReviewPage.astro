@@ -1,7 +1,7 @@
 ---
 // 真实机场测评详情页：标题、价格流量、线路、亮点、解锁能力、官网直达链接
 // 均按 jichang.world 原文填写。套餐阶梯与“购买前必看”逐项数据取自唯一数据源
-// src/data/airports.ts（plans + detail）；适合/不适合/劝退线每家单独写，不按分组复制。
+// src/data/airports.ts（plans + detail）；适合谁每家单独写，不按分组复制。
 import Layout from '~/layouts/PageLayout.astro';
 import Hero from '~/components/widgets/Hero.astro';
 import Features2 from '~/components/widgets/Features2.astro';
@@ -35,7 +35,7 @@ interface Props {
   plans?: PlanTier[];
   /** 套餐表下的补充说明 */
   plansNote?: string;
-  /** 购买前必看逐项数据（含每家单独的适合/不适合/劝退线与数据来源） */
+  /** 购买前必看逐项数据（含每家单独的适合谁与数据来源） */
   detail?: AirportDetail;
 }
 
@@ -172,14 +172,6 @@ function linkifyClients(text: string): string {
             <div class="grid grid-cols-3 gap-4 py-4">
               <dt class="font-semibold">适合谁</dt>
               <dd class="text-muted col-span-2">{detail.fit}</dd>
-            </div>
-            <div class="grid grid-cols-3 gap-4 py-4">
-              <dt class="font-semibold">不太适合谁</dt>
-              <dd class="text-muted col-span-2">{detail.notFit}</dd>
-            </div>
-            <div class="grid grid-cols-3 gap-4 py-4">
-              <dt class="font-semibold">劝退线</dt>
-              <dd class="col-span-2 font-semibold text-amber-700 dark:text-amber-400">{detail.warn}</dd>
             </div>
           </>
         )

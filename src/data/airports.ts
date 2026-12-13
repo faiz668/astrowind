@@ -59,10 +59,6 @@ export interface AirportDetail {
   nodes: string;
   /** 每家单独的“适合谁” */
   fit: string;
-  /** 每家单独的“不太适合谁” */
-  notFit: string;
-  /** 每家一句独特的劝退线 */
-  warn: string;
   source: 'official' | 'third-party';
 }
 
@@ -173,8 +169,6 @@ export const AIRPORTS: Airport[] = [
       nodes:
         '170+ 节点；家宽地区见 2026-10-27 文档（香港、澳门、台湾、日本、韩国、新加坡、马来西亚、泰国、越南、菲律宾、澳大利亚、新西兰、美国、加拿大、墨西哥、阿根廷、乌拉圭、厄瓜多尔、英国、德国、法国、奥地利、拉脱维亚、捷克、土耳其、巴林、哈萨克斯坦、埃塞俄比亚），以客户端实际显示为准。',
       fit: '预算充足、把机场当主力生产力工具、需要 10Gbps 大带宽与家宽 IP 的用户。',
-      notFit: '想先月付试水的人——起步档只支持年付，先看清再下单。',
-      warn: '起步档 ¥155/年只支持年付，不能先月付试水；退款条款官网查不到。',
       source: 'official',
     },
     offer: { price: 155, period: '年' },
@@ -230,8 +224,6 @@ export const AIRPORTS: Airport[] = [
         '节点名含 VLESS、V2Ray、anytls、hy2；订阅支持 Clash、SingBox、Surge、Shadowrocket、Stash、Quantumult X、V2RayN、Surfboard；官方 UniClash 客户端（站点代码 erwan）；Trojan、Shadowsocks 未见明确标注。',
       nodes: '约 95 个，8 个地区（香港、台湾、新加坡、日本、法国、美国、韩国、马来西亚）。',
       fit: '想要原生住宅 IP、日常看视频办公兼顾、愿意月付试水的用户。',
-      notFit: '想上年付大流量、或对退款条款有硬性要求的人——官网没写退款条款。',
-      warn: '官网最低档 ¥24.99/月起，没有更低的月付档；退款条款官网查不到，下单前想清楚。',
       source: 'official',
     },
     offer: { price: 24.99, period: '月' },
@@ -280,8 +272,6 @@ export const AIRPORTS: Airport[] = [
         '商店页写支持 Clash / SSR / V2ray；节点设置页提到 V2Ray 节点 UUID；节点名中出现 anytls、hy2；官方 uniclash（站点代码 jifeng）+ Clash Verge、Clash Meta、Shadowrocket；Trojan、VLESS、Shadowsocks 未见明确标注。',
       nodes: '约 110 个，8 个地区（香港、台湾、新加坡、日本、法国、美国、韩国、马来西亚）。',
       fit: '看重全节点 1.0x 透明倍率、喜欢每日签到领流量的日常主力用户。',
-      notFit: '需要逐项标明的流媒体 / AI 解锁、或对解锁有硬性要求的人——官网只写了笼统的“解锁流媒体”。',
-      warn: '官网没逐项标明解锁清单，Netflix、ChatGPT 能不能用要自己实测；流量 30 天重置、不结转。',
       source: 'official',
     },
     offer: { price: 24.99, period: '月' },
@@ -297,7 +287,7 @@ export const AIRPORTS: Airport[] = [
     line: '月付 ¥19.99 起 100GB，LV3 部分 IEPL 专线，LV4 全 IEPL 专线。',
     description: '性价比均衡：月付门槛全站最低。¥19.99/月 100GB，支持月付，LV3 起带 IEPL 专线。',
     metaDescription:
-      '扬帆云机场测评：¥19.99/月起（100GB），全站月付门槛最低，LV1–LV4 与旗舰版 1.2TB，LV3 部分 IEPL 专线、LV4 全 IEPL 专线，58 条节点。2026.12 官网登录核实套餐价格；2025 年开业，2026 年 12 月曾中断数日后恢复，建议月付。价格以官网为准。',
+      '扬帆云机场测评：¥19.99/月起 100GB，全站月付门槛最低，LV1–LV4 与旗舰版 1.2TB，LV3 部分 IEPL 专线、LV4 全 IEPL 专线，58 条节点、16 个标 NF，anytls 协议，官方客户端 UniClash，支付宝支付。2026.12 官网登录核实，价格以官网为准。',
     facts: [
       { label: '起步资费', value: '¥19.99/月（100GB）' },
       { label: '物理线路', value: 'LV3 部分 IEPL 专线，LV4 全 IEPL 专线' },
@@ -356,14 +346,12 @@ export const AIRPORTS: Airport[] = [
     ],
     plansNote: '各档均可月付、季付、半年付、年付、两年付，长周期总价 = 月价 × 周期数，无折扣价差；流量每周期自动重置。',
     detail: {
-      payment: '未核实：本次登录核实未进入结算页，支付方式以官网结算页为准。',
-      refund: '未核实：退款与试用政策本次未查到明确条款，下单前先在官网确认。',
-      unlock: '未标明：套餐页未逐项标明 Netflix、Disney+、ChatGPT 等解锁情况，本次未实测。',
-      protocols: '未核实：协议与客户端细节本次未逐项核实，以官网当前要求为准。',
+      payment: '支付宝（充值新人减免最高 15 元），未见微信、USDT、银行卡。',
+      refund: '官网未公布退款政策：公告、教程、套餐说明与套餐页均未找到退款/退订说明。',
+      unlock: '58 个节点中 16 个标 NF（新加坡 01/02、日本 01/02，四组线路）；Disney、ChatGPT、TikTok 官网未标注。',
+      protocols: 'anytls；官方客户端 UniClash，支持 ClashMeta、V2rayNG 订阅。',
       nodes: '58 条节点记录，绝大多数标正常；Japan01-NF 的 4 条线路故障处理中。本次未测速、未验连通性。',
       fit: '预算卡得紧、想用最低月付先试水的人。',
-      notFit: '怕中断、要长期稳定主力的人——2026 年 12 月刚中断过数日。',
-      warn: '2025 年开业，2026 年 12 月曾中断数日后恢复；建议月付，别囤年付。',
       source: 'official',
     },
     offer: { price: 19.99, period: '月' },
@@ -410,8 +398,6 @@ export const AIRPORTS: Airport[] = [
       nodes:
         '节点数说法冲突（66+ vs 15+)；地区：香港、台湾、新加坡、日本、美国、英国、韩国、加拿大；2022 年成立；线路 IPLC/IEPL 专线。',
       fit: '预算中等、想用季付、看重深港 IEPL 与阅后即焚订阅保护的用户。',
-      notFit: '想月付试水的人——2026 年 4 月起已取消月付，季付起步。',
-      warn: '第三方资料：2026 年 4 月已取消月付，季付 ¥105 起；退款说法仅一站且可信度低。',
       source: 'third-party',
     },
     offer: { price: 105, period: '季' },
@@ -470,8 +456,6 @@ export const AIRPORTS: Airport[] = [
       nodes:
         '100+ 国家和地区，250+ 条线路（多站一致；另一说法 330+)；地区：香港、日本、新加坡、美国、台湾、韩国、马来西亚、泰国、英国、德国、法国、加拿大、阿根廷、巴西。',
       fit: '需要 100+ 国家冷门节点、原生住宅 IP、预算充足的漫游型用户。',
-      notFit: '想用 TikTok、人在海外或新疆的用户——TikTok 不保证可用，且仅限中国大陆使用。',
-      warn: '第三方资料：不提供退款服务的说法仅一站；Special 档 200GB 是全年总量、不是每月重置。',
       source: 'third-party',
     },
     offer: { price: 185, period: '季' },
@@ -519,8 +503,6 @@ export const AIRPORTS: Airport[] = [
       nodes:
         '实测 62 个节点（2026-09-20）；精品档 19 个地区；线路 BGP 入口 + 亚马逊 Global Accelerator 专线；2021 年开业。',
       fit: '外贸企业跨境协作、需要企业级 SLA 与高并发连接的商务团队。',
-      notFit: '预算有限、想先低价试水的人——起步 ¥99/月，且欧洲节点多数不支持 Netflix。',
-      warn: '第三方资料：退款两来源直接矛盾（7 天退款 vs 不支持退款）；解锁按节点而异，不保证现时可用。',
       source: 'third-party',
     },
     offer: { price: 99, period: '月' },
