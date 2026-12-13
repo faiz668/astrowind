@@ -33,7 +33,7 @@ interface Props {
   schema?: Record<string, unknown>;
   /** 完整套餐阶梯（详情页表格） */
   plans?: PlanTier[];
-  /** 官网套餐页截图：有则替代文字套餐表 */
+  /** 官网套餐页截图：有则与文字套餐表双展示（截图给真人信任，表格给机器抽取） */
   planScreenshot?: { src: string; alt: string; width: number; height: number; caption: string };
   /** 套餐表下的补充说明 */
   plansNote?: string;
@@ -109,7 +109,7 @@ function linkifyClients(text: string): string {
       (planScreenshot || plans.length > 0) && (
         <>
           <h2 class="mt-10 text-xl font-bold">套餐阶梯</h2>
-          {planScreenshot ? (
+          {planScreenshot && (
             <figure class="mt-4">
               <img
                 src={planScreenshot.src}
@@ -121,17 +121,33 @@ function linkifyClients(text: string): string {
               />
               <figcaption class="text-muted mt-2 text-sm">{planScreenshot.caption}</figcaption>
             </figure>
-          ) : (
-            <div class="mt-4 overflow-x-auto">
-              <table class="w-full border-collapse text-left text-[15px]">
+          )}
+          {plans.length > 0 && (
+            <div class="mt-6 overflow-x-auto">
+              <table class="w-full min-w-[40rem] border-collapse text-left text-[15px]">
+                <caption class="text-muted pb-2 text-left text-sm">{airportName}套餐价格</caption>
                 <thead>
                   <tr class="border-b border-slate-200 text-sm text-muted dark:border-slate-700">
-                    <th class="py-3 pr-4 font-semibold">套餐</th>
-                    <th class="py-3 pr-4 font-semibold">价格</th>
-                    <th class="py-3 pr-4 font-semibold">流量</th>
-                    <th class="py-3 pr-4 font-semibold">设备</th>
-                    <th class="py-3 pr-4 font-semibold">速率</th>
-                    {hasPlanNote && <th class="py-3 font-semibold">备注</th>}
+                    <th scope="col" class="py-3 pr-4 font-semibold">
+                      套餐
+                    </th>
+                    <th scope="col" class="py-3 pr-4 font-semibold">
+                      价格
+                    </th>
+                    <th scope="col" class="py-3 pr-4 font-semibold">
+                      流量
+                    </th>
+                    <th scope="col" class="py-3 pr-4 font-semibold">
+                      设备
+                    </th>
+                    <th scope="col" class="py-3 pr-4 font-semibold">
+                      速率
+                    </th>
+                    {hasPlanNote && (
+                      <th scope="col" class="py-3 font-semibold">
+                        备注
+                      </th>
+                    )}
                   </tr>
                 </thead>
                 <tbody>

@@ -94,11 +94,11 @@ export interface Airport {
   searchKeywords: string;
   /** 索引页卡片描述 = line + cardSuffix（仅 MESL、SSRDOG、TAG 有月价后缀） */
   cardSuffix?: string;
-  /** 完整套餐阶梯（详情页表格；有 planScreenshot 时详情页改用截图，plans 仍作数据出处） */
+  /** 完整套餐阶梯（详情页语义表格，机器抽取用；与 planScreenshot 双展示） */
   plans: PlanTier[];
   /** 套餐表下的补充说明（流量规则、优惠码、调价备注等） */
   plansNote?: string;
-  /** 官网套餐页截图：详情页替代文字套餐表，alt 写全各档价格保 SEO */
+  /** 官网套餐页截图：与文字套餐表双展示（截图给真人信任，表格给机器抽取），alt 一句描述 */
   planScreenshot?: { src: string; alt: string; width: number; height: number; caption: string };
   /** 购买前必看逐项数据 */
   detail: AirportDetail;
@@ -349,7 +349,7 @@ export const AIRPORTS: Airport[] = [
     plansNote: '各档均可月付、季付、半年付、年付、两年付，长周期总价 = 月价 × 周期数，无折扣价差；流量每周期自动重置。',
     planScreenshot: {
       src: '/images/airports/yangfan-plan.webp',
-      alt: '扬帆云套餐：LV1 100GB ¥19.99/月、LV2 200GB ¥29.99/月、LV3 400GB ¥39.99/月、LV4 700GB ¥49.99/月、旗舰版 1.2TB ¥88.99/月',
+      alt: '扬帆云官网套餐页截图：LV1 至旗舰版五档套餐与价格，2026-12-13',
       width: 1200,
       height: 2815,
       caption: '官网套餐页截图，2026-12-13',
