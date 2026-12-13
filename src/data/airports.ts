@@ -224,6 +224,13 @@ export const AIRPORTS: Airport[] = [
     ],
     plansNote:
       '流量到期清零、不结转；年付 = 月价 ×12；优惠码 year69 / 2year65 / 3year60 / halfyear9（截至 12 月 31 日）。',
+    planScreenshot: {
+      src: '/images/airports/erwan-plan.webp',
+      alt: '尔湾云官网套餐页截图：基础版至旗舰版 Max 五档套餐与价格，2026-12-14',
+      width: 1200,
+      height: 2240,
+      caption: '官网套餐页截图，2026-12-14',
+    },
     detail: {
       payment: '支付宝（推荐）、微信支付（星星微信、小康两个通道，各限 ¥1~¥1000）、余额支付；未见信用卡、USDT。',
       refund: '文档中心搜不到退款条款；结算弹窗写“未先折算造成的损失不予补偿、不予退款”；官网未写免费试用。',
