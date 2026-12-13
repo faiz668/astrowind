@@ -162,6 +162,13 @@ export const AIRPORTS: Airport[] = [
       { name: '新疆优化 200G', price: '¥60/月', traffic: '200GB/月', devices: '5 台', speed: '10Gbps' },
     ],
     plansNote: '各套餐固定计费周期，无多档切换；均标 BGP+IPLC+IEPL、170+ 节点；标价即售价，未单独标明续费价。',
+    planScreenshot: {
+      src: '/images/airports/mesl-plan.webp',
+      alt: 'MESL 官网套餐页截图：Premium 50G、100G、200G 三档套餐与价格，2026-12-14',
+      width: 1200,
+      height: 3838,
+      caption: '官网套餐页截图，2026-12-14',
+    },
     detail: {
       payment: '支付宝、微信、支付宝（备用）、微信（备用），均收 5% 手续费；未见 USDT。',
       refund: '文档站内搜“退款”“试用”“支付”均无结果，未找到相关条款，未核实。',
@@ -265,6 +272,13 @@ export const AIRPORTS: Airport[] = [
     ],
     plansNote:
       '流量每 30 天重置（自购买日起），未用不结转；套餐可叠加；优惠码 halfyear9 / jf5169 / jff5165（截至 12 月 31 日），另有年付码 JF1111 7 折。',
+    planScreenshot: {
+      src: '/images/airports/jifeng-plan.webp',
+      alt: '疾风云官网套餐页截图：基础版至旗舰版大流量五档套餐与价格，2026-12-14',
+      width: 1200,
+      height: 2031,
+      caption: '官网套餐页截图，2026-12-14',
+    },
     detail: {
       payment: '支付宝、微信支付、余额支付；未见信用卡、USDT。',
       refund: '首页“购买须知”写“新老用户均可 7 天无理由退款”；免费试用官网未写。',

@@ -178,8 +178,19 @@ test('plan section is screenshot + semantic table dual display for SEO/GEO extra
   assert.ok(yangfan.includes('<caption'), 'plan table must carry a caption');
   assert.ok(yangfan.includes('扬帆云套餐价格'), 'caption must name the airport plan prices');
   assert.ok(yangfan.includes('scope="col"'), 'plan table headers must carry scope="col"');
+  // 2026-12-14 MESL、疾风云补官网截图，同样双展示；截图档位与表格数据一致。
+  for (const [slug, img, caption] of [
+    ['mesl', '/images/airports/mesl-plan.webp', 'MESL套餐价格'],
+    ['jifeng', '/images/airports/jifeng-plan.webp', '疾风云套餐价格'],
+  ]) {
+    const html = readDist(`reviews/airport/${slug}/index.html`);
+    assert.ok(html.includes(img), `${slug} must show the plan screenshot`);
+    assert.ok(html.includes('<table'), `${slug} must also render the plan table`);
+    assert.ok(html.includes(caption), `${slug} caption must name the airport plan prices`);
+    assert.ok(html.includes('官网套餐页截图，2026-12-14'), `${slug} screenshot caption must carry the date`);
+  }
   for (const slug of Object.keys(DETAIL_TITLES)) {
-    if (slug === 'yangfan') continue;
+    if (['yangfan', 'mesl', 'jifeng'].includes(slug)) continue;
     const html = readDist(`reviews/airport/${slug}/index.html`);
     assert.ok(html.includes('<table'), `${slug} must keep the plan table`);
     assert.ok(html.includes('<caption'), `${slug} plan table must carry a caption`);
