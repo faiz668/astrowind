@@ -309,7 +309,7 @@ export const AIRPORTS: Airport[] = [
   {
     slug: 'yangfan',
     name: '扬帆云',
-    listed: true,
+    listed: false,
     group: 'balanced',
     groupLabel: '性价比均衡',
     monthlyValue: 19.99,

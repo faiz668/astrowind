@@ -30,8 +30,8 @@ test('slugs are unique and match the expected set', () => {
   assert.deepEqual(slugs, ['erwan', 'jifeng', 'mesl', 'ssrdog', 'tag', 'wgetcloud', 'yangfan']);
 });
 
-test('group counts are top 2, premium 2, balanced 3', () => {
-  assert.deepEqual(getGroupCounts(), { top: 2, premium: 2, balanced: 3 });
+test('group counts are top 2, premium 2, balanced 2 (yangfan delisted)', () => {
+  assert.deepEqual(getGroupCounts(), { top: 2, premium: 2, balanced: 2 });
 });
 
 test('every airport groupLabel matches its group', () => {
@@ -45,11 +45,11 @@ test('sorted by monthlyValue ascending, slugs and values match the live order', 
   const sorted = getAirportsSortedByMonthlyValue();
   assert.deepEqual(
     sorted.map((a) => a.slug),
-    ['mesl', 'yangfan', 'erwan', 'jifeng', 'ssrdog', 'tag', 'wgetcloud']
+    ['mesl', 'erwan', 'jifeng', 'ssrdog', 'tag', 'wgetcloud']
   );
   assert.deepEqual(
     sorted.map((a) => a.monthlyValue),
-    [12.92, 19.99, 24.99, 24.99, 35, 61.67, 99]
+    [12.92, 24.99, 24.99, 35, 61.67, 99]
   );
 });
 
@@ -57,21 +57,21 @@ test('compare zone puts monthly-payable first, then non-monthly, each by monthly
   const sorted = getAirportsForCompare();
   assert.deepEqual(
     sorted.map((a) => a.slug),
-    ['yangfan', 'erwan', 'jifeng', 'wgetcloud', 'mesl', 'ssrdog', 'tag']
+    ['erwan', 'jifeng', 'wgetcloud', 'mesl', 'ssrdog', 'tag']
   );
   assert.deepEqual(
     sorted.map((a) => a.monthlyValue),
-    [19.99, 24.99, 24.99, 99, 12.92, 35, 61.67]
+    [24.99, 24.99, 99, 12.92, 35, 61.67]
   );
-  // 第一张必须是能月付的最便宜那家（扬帆云 ¥19.99/月），而不是折合最便宜的 MESL（仅年付）。
-  assert.equal(sorted[0].slug, 'yangfan');
+  // 第一张必须是能月付的最便宜那家（扬帆云下架后为尔湾云 ¥24.99/月），而不是折合最便宜的 MESL（仅年付）。
+  assert.equal(sorted[0].slug, 'erwan');
   assert.equal(sorted[0].billing, undefined);
   assert.ok(
-    sorted.slice(0, 4).every((a) => !a.billing),
-    'first 4 must all support monthly'
+    sorted.slice(0, 3).every((a) => !a.billing),
+    'first 3 must all support monthly'
   );
   assert.ok(
-    sorted.slice(4).every((a) => !!a.billing),
+    sorted.slice(3).every((a) => !!a.billing),
     'last 3 must all be non-monthly only'
   );
 });
@@ -143,8 +143,8 @@ test('monthly labels match the live site; billing field still drives compare sor
 
 test('related sets match the current site, resolve to real airports, exclude self', () => {
   const want: Record<string, string[]> = {
-    erwan: ['mesl', 'yangfan'],
-    jifeng: ['ssrdog', 'yangfan'],
+    erwan: ['mesl'],
+    jifeng: ['ssrdog'],
     yangfan: ['erwan', 'jifeng'],
     mesl: ['tag', 'ssrdog'],
     ssrdog: ['tag', 'jifeng'],
@@ -174,15 +174,15 @@ test('related blurbs match the current copy', () => {
   assert.equal(tagMesl?.blurb, '高端专线：¥155/年 50G/月，10Gbps。');
 });
 
-test('top4 is mesl, erwan, jifeng, yangfan in order with the live pick labels', () => {
+test('top is mesl, erwan, jifeng in order with the live pick labels (yangfan delisted)', () => {
   const top3 = getTop3();
   assert.deepEqual(
     top3.map((t) => t.airport.slug),
-    ['mesl', 'erwan', 'jifeng', 'yangfan']
+    ['mesl', 'erwan', 'jifeng']
   );
   assert.deepEqual(
     top3.map((t) => t.pick),
-    ['年付大带宽', '原生住宅 IP 首选', '透明倍率首选', '月付最低']
+    ['年付大带宽', '原生住宅 IP 首选', '透明倍率首选']
   );
   assert.deepEqual(
     top3.map((t) => t.advantage),
@@ -190,7 +190,6 @@ test('top4 is mesl, erwan, jifeng, yangfan in order with the live pick labels', 
       '10Gbps 超大带宽，170+ 原生及家宽 IP。',
       '原生住宅 IP，支持月付试水。',
       '全节点 1.0x 透明倍率，每日签到领流量。',
-      '¥19.99/月 100GB，全站月付门槛最低。',
     ]
   );
 });
@@ -334,12 +333,15 @@ test('offer price and period match the real starting price', () => {
   }
 });
 
-test('listed switch: all 7 currently listed, LISTED_AIRPORTS matches', () => {
-  assert.ok(AIRPORTS.every((a) => a.listed === true));
-  assert.equal(LISTED_AIRPORTS.length, 7);
+test('listed switch: yangfan delisted, other 6 listed, LISTED_AIRPORTS matches', () => {
+  assert.deepEqual(
+    AIRPORTS.filter((a) => !a.listed).map((a) => a.slug),
+    ['yangfan']
+  );
+  assert.equal(LISTED_AIRPORTS.length, 6);
   assert.deepEqual(
     LISTED_AIRPORTS.map((a) => a.slug),
-    AIRPORTS.map((a) => a.slug)
+    AIRPORTS.filter((a) => a.listed).map((a) => a.slug)
   );
 });
 
