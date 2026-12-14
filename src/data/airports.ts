@@ -1,4 +1,6 @@
-// 机场数据唯一来源：本站 7 家机场的全部展示数据。
+// 机场数据唯一来源：本站机场的全部展示数据（当前上架 7 家）。
+// 上下架开关：每家 listed 字段。改 false 即下架——首页 Top/精选/计数、详情页路由、
+// 搜索索引、RSS、llms、结构化数据全部自动排除，详情页变 404；改回 true 即恢复。
 // 对比区、详情页、索引页、搜索索引、RSS 都从这里派生；增删改一家机场只改这里。
 // 数据值从现有文件原样搬运（详情页、AirportCompare、搜索索引），不编新数据、不改文案。
 // 唯一例外：WgetCloud 详情页的返回索引卡文案原先没有“（全部 7 个机场）”，
@@ -65,6 +67,8 @@ export interface AirportDetail {
 export interface Airport {
   slug: string;
   name: string;
+  /** 上下架开关：true 上架展示；false 下架（全站派生自动排除，详情页 404，数据保留待恢复） */
+  listed: boolean;
   group: AirportGroup;
   groupLabel: string;
   /** 折合月价（数值，单位元/月）：月付原价、季付÷3、年付÷12；对比区组内按它升序（见 getAirportsForCompare） */
@@ -117,6 +121,7 @@ export const AIRPORTS: Airport[] = [
   {
     slug: 'mesl',
     name: 'MESL',
+    listed: true,
     group: 'premium',
     groupLabel: '高端专线',
     monthlyValue: 12.92,
@@ -185,6 +190,7 @@ export const AIRPORTS: Airport[] = [
   {
     slug: 'erwan',
     name: '尔湾云',
+    listed: true,
     group: 'balanced',
     groupLabel: '性价比均衡',
     monthlyValue: 24.99,
@@ -247,6 +253,7 @@ export const AIRPORTS: Airport[] = [
   {
     slug: 'jifeng',
     name: '疾风云',
+    listed: true,
     group: 'balanced',
     groupLabel: '性价比均衡',
     monthlyValue: 24.99,
@@ -302,6 +309,7 @@ export const AIRPORTS: Airport[] = [
   {
     slug: 'yangfan',
     name: '扬帆云',
+    listed: true,
     group: 'balanced',
     groupLabel: '性价比均衡',
     monthlyValue: 19.99,
@@ -390,6 +398,7 @@ export const AIRPORTS: Airport[] = [
   {
     slug: 'ssrdog',
     name: 'SSRDOG',
+    listed: true,
     group: 'premium',
     groupLabel: '高端专线',
     monthlyValue: 35,
@@ -436,6 +445,7 @@ export const AIRPORTS: Airport[] = [
   {
     slug: 'tag',
     name: 'TAG Internet',
+    listed: true,
     group: 'top',
     groupLabel: '顶级',
     monthlyValue: 61.67,
@@ -494,6 +504,7 @@ export const AIRPORTS: Airport[] = [
   {
     slug: 'wgetcloud',
     name: 'WgetCloud',
+    listed: true,
     group: 'top',
     groupLabel: '顶级',
     monthlyValue: 99,
@@ -549,22 +560,30 @@ export const TOP3_ORDER = ['mesl', 'erwan', 'jifeng', 'yangfan'] as const;
  */
 export const AIRPORT_SEARCH_ORDER = ['wgetcloud', 'mesl', 'tag', 'ssrdog', 'erwan', 'yangfan', 'jifeng'] as const;
 
-export function getAirportBySlug(slug: string): Airport | undefined {
-  return AIRPORTS.find((a) => a.slug === slug);
+export function getAirportBySlug(slug: string, source: Airport[] = AIRPORTS): Airport | undefined {
+  return source.find((a) => a.slug === slug);
 }
 
-export function getAirportsSortedByMonthlyValue(): Airport[] {
-  return [...AIRPORTS].sort((a, b) => a.monthlyValue - b.monthlyValue);
+/** 上架机场：全站展示/计数/路由/索引只认这个集合。下架 = listed 改 false。 */
+export function filterListed(source: Airport[] = AIRPORTS): Airport[] {
+  return source.filter((a) => a.listed);
+}
+
+export const LISTED_AIRPORTS: Airport[] = filterListed();
+
+export function getAirportsSortedByMonthlyValue(source: Airport[] = AIRPORTS): Airport[] {
+  return filterListed(source).sort((a, b) => a.monthlyValue - b.monthlyValue);
 }
 
 /**
- * 对比区顺序：支持月付的排在前面（组内按折合月价升序），仅年付/季付起步的排在后面（组内同样按折合月价升序）。
- * “支持月付”与对比区 data-monthly 属性一致：没有 billing 字段即支持月付。
+ * 精选区顺序：支持月付的排在前面（组内按折合月价升序），仅年付/季付起步的排在后面（组内同样按折合月价升序）。
+ * “支持月付”与精选区 data-monthly 属性一致：没有 billing 字段即支持月付。
  * 首页 ItemList JSON-LD 与 llms.txt 仍用 getAirportsSortedByMonthlyValue()（纯折合月价升序），
- * 那两处声称“升序”，与对比区的月付优先顺序是两回事，别混用。
+ * 那两处声称“升序”，与精选区的月付优先顺序是两回事，别混用。
+ * 只含上架机场（listed），下架自动排除。
  */
-export function getAirportsForCompare(): Airport[] {
-  return [...AIRPORTS].sort((a, b) => {
+export function getAirportsForCompare(source: Airport[] = AIRPORTS): Airport[] {
+  return filterListed(source).sort((a, b) => {
     const aNonMonthly = a.billing ? 1 : 0;
     const bNonMonthly = b.billing ? 1 : 0;
     if (aNonMonthly !== bNonMonthly) return aNonMonthly - bNonMonthly;
@@ -572,21 +591,40 @@ export function getAirportsForCompare(): Airport[] {
   });
 }
 
-export function getGroupCounts(): Record<AirportGroup, number> {
+export function getGroupCounts(source: Airport[] = AIRPORTS): Record<AirportGroup, number> {
   const counts: Record<AirportGroup, number> = { top: 0, premium: 0, balanced: 0 };
-  for (const a of AIRPORTS) counts[a.group] += 1;
+  for (const a of filterListed(source)) counts[a.group] += 1;
   return counts;
 }
 
-export function getTop3(): { airport: Airport; pick: string; advantage: string }[] {
-  return TOP3_ORDER.map((slug) => {
-    const airport = getAirportBySlug(slug)!;
-    return { airport, pick: airport.top3!.pick, advantage: airport.top3!.advantage };
+/** 上架机场里官网核实 / 第三方整理的家数（公告栏、首页 meta 用）。 */
+export function getSourceCounts(source: Airport[] = AIRPORTS): { official: number; thirdParty: number } {
+  const listed = filterListed(source);
+  return {
+    official: listed.filter((a) => a.detail.source === 'official').length,
+    thirdParty: listed.filter((a) => a.detail.source === 'third-party').length,
+  };
+}
+
+/** Top 精选只渲染仍上架的成员：下架一家就少一张，不顺延补位（数量可变，标题数字随之派生）。 */
+export function getTop3(source: Airport[] = AIRPORTS): { airport: Airport; pick: string; advantage: string }[] {
+  return TOP3_ORDER.flatMap((slug) => {
+    const airport = getAirportBySlug(slug, source);
+    if (!airport || !airport.listed || !airport.top3) return [];
+    return [{ airport, pick: airport.top3.pick, advantage: airport.top3.advantage }];
   });
 }
 
-export function getRelatedAirports(airport: Airport): { airport: Airport; blurb: string }[] {
-  return airport.related.map((r) => ({ airport: getAirportBySlug(r.slug)!, blurb: r.blurb }));
+/** 同类推荐只保留仍上架的，避免链到已下架的 404 详情页。 */
+export function getRelatedAirports(
+  airport: Airport,
+  source: Airport[] = AIRPORTS
+): { airport: Airport; blurb: string }[] {
+  return airport.related.flatMap((r) => {
+    const target = getAirportBySlug(r.slug, source);
+    if (!target || !target.listed) return [];
+    return [{ airport: target, blurb: r.blurb }];
+  });
 }
 
 export function getAirportSearchEntry(airport: Airport): AirportSearchEntry {

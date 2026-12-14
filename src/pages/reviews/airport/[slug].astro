@@ -7,12 +7,13 @@ import type { GetStaticPaths } from 'astro';
 
 import { SITE } from 'astrowind:config';
 import ReviewPage from '~/components/ReviewPage.astro';
-import { AIRPORTS, getAirportBySlug, getRelatedAirports } from '~/data/airports';
+import { LISTED_AIRPORTS, getAirportBySlug, getRelatedAirports } from '~/data/airports';
 
 export const prerender = true;
 
 export const getStaticPaths = (() => {
-  return AIRPORTS.map((a) => ({ params: { slug: a.slug } }));
+  // 只生成上架机场的详情页：listed 改 false 即下架，详情页 404、sitemap 自动排除。
+  return LISTED_AIRPORTS.map((a) => ({ params: { slug: a.slug } }));
 }) satisfies GetStaticPaths;
 
 const { slug } = Astro.params;
@@ -28,7 +29,7 @@ const related = [
   })),
   {
     title: '机场测评',
-    description: `返回机场测评索引（全部 ${AIRPORTS.length} 个机场）。`,
+    description: `返回机场测评索引（全部 ${LISTED_AIRPORTS.length} 个机场）。`,
     href: '/reviews/airport/',
     icon: 'tabler:rocket',
   },

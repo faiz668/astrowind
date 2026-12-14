@@ -5,7 +5,7 @@
 // llms 文件只链详情页，不泄露邀请码。
 import { METADATA } from 'astrowind:config';
 
-import { getAirportsSortedByMonthlyValue } from '~/data/airports';
+import { getAirportBySlug, getAirportsSortedByMonthlyValue } from '~/data/airports';
 import { FAQ_GROUPS } from '~/data/faq';
 import { SEARCH_INDEX } from '~/data/search-index';
 import { fetchPosts } from '~/utils/blog';
@@ -58,11 +58,20 @@ export async function buildLlmsTxt(siteBase: string): Promise<string> {
     const desc = post.excerpt ? `：${post.excerpt}` : '';
     lines.push(`- [${post.title}](${base}${getPermalink(post.permalink, 'post')})${desc}`);
   }
+  // 来源说明的名字从数据派生（顺序沿用现行文案），下架自动去掉。
+  const namesBySource = (slugs: string[], source: 'official' | 'third-party') =>
+    slugs
+      .map((slug) => getAirportBySlug(slug))
+      .filter((a) => a?.listed && a.detail.source === source)
+      .map((a) => a!.name)
+      .join('、');
+  const officialNames = namesBySource(['erwan', 'jifeng', 'mesl', 'yangfan'], 'official');
+  const thirdPartyNames = namesBySource(['tag', 'wgetcloud', 'ssrdog'], 'third-party');
   lines.push(
     '',
     '## 说明',
     '',
-    '- 价格与流量：尔湾云、疾风云、MESL、扬帆云为官网登录核实；TAG、WgetCloud、SSRDOG 为第三方资料整理，未经官网逐家核实。退款与试用政策各家不同，下单前请在官网确认。',
+    `- 价格与流量：${officialNames}为官网登录核实；${thirdPartyNames} 为第三方资料整理，未经官网逐家核实。退款与试用政策各家不同，下单前请在官网确认。`,
     `- 完整版见 [llms-full.txt](${base}/llms-full.txt)。`,
     ''
   );

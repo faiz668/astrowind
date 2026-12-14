@@ -4,6 +4,10 @@
 // 客户端名称与付款说明只写任务给定的口径，不编价格、不编功能。
 import Headline from '~/components/ui/Headline.astro';
 import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
+import { LISTED_AIRPORTS, getTop3 } from '~/data/airports';
+
+const AIRPORT_COUNT = LISTED_AIRPORTS.length;
+const TOP_COUNT = getTop3().length;
 
 interface Step {
   title: string;
@@ -20,7 +24,7 @@ const STEPS: Step[] = [
     image: '/images/beginner/step1-choose.png',
     alt: '步骤 1：对照三张套餐卡挑选机场的扁平插画',
     body: [
-      '先想清楚两件事：一个月肯花多少钱，主要拿来干嘛——刷视频、打游戏还是办公。拿这个标准对照上面 7 家的价格和流量挑，不会挑就直接看 Top 4，那是四家主力。',
+      `先想清楚两件事：一个月肯花多少钱，主要拿来干嘛——刷视频、打游戏还是办公。拿这个标准对照上面 ${AIRPORT_COUNT} 家的价格和流量挑，不会挑就直接看 Top ${TOP_COUNT}，那是 ${TOP_COUNT} 家主力。`,
       '第一次买别贪便宜上年付，先从支持月付的入门/均衡档试一个月水（比如尔湾云、疾风云），稳了再说；季付、年付只建议对线路有明确了解后再考虑。',
     ],
   },
@@ -115,8 +119,8 @@ const STEPS: Step[] = [
     }
   </div>
   <p class="mt-6 text-sm text-muted">
-    还想多看点：<a class="font-semibold text-primary hover:underline" href="/#top3">先看 Top 4 精选</a>、
-    <a class="font-semibold text-primary hover:underline" href="/#compare">看看 7 家精选机场</a>、
+    还想多看点：<a class="font-semibold text-primary hover:underline" href="/#top3">先看 Top {TOP_COUNT} 精选</a>、
+    <a class="font-semibold text-primary hover:underline" href="/#compare">看看 {AIRPORT_COUNT} 家精选机场</a>、
     <a class="font-semibold text-primary hover:underline" href="/clients/download/">按设备找客户端下载</a>。
   </p>
 </WidgetWrapper>

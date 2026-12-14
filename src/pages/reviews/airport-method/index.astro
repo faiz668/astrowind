@@ -5,10 +5,11 @@ import Layout from '~/layouts/PageLayout.astro';
 import Hero from '~/components/widgets/Hero.astro';
 import Content from '~/components/widgets/Content.astro';
 import Features2 from '~/components/widgets/Features2.astro';
+import { LISTED_AIRPORTS } from '~/data/airports';
 
 const metadata = {
   title: '机场核对方法',
-  description: '7 家机场的价格、流量、线路怎么来的：官网链接逐个核对；官网核对信息，非自建测速。',
+  description: `${LISTED_AIRPORTS.length} 家机场的价格、流量、线路怎么来的：官网链接逐个核对；官网核对信息，非自建测速。`,
 };
 ---
 

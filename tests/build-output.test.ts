@@ -7,6 +7,7 @@ import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { ensureBuilt } from './test-build.ts';
+import { LISTED_AIRPORTS } from '../src/data/airports.ts';
 
 const ROOT = new URL('..', import.meta.url).pathname;
 const DIST = join(ROOT, 'dist');
@@ -239,4 +240,15 @@ test('no stale price or low-price copy survives in any built page', () => {
     assert.ok(!html.includes('yftg1.com'), `${file} must not contain the old yftg1.com invite domain`);
     assert.ok(!html.includes('7yRKVWba'), `${file} must not contain the old yangfan invite code`);
   }
+});
+
+test('listed switch: homepage counts and detail routes follow LISTED_AIRPORTS', () => {
+  const html = readDist('index.html');
+  assert.ok(html.includes(`${LISTED_AIRPORTS.length} 家精选机场`), 'homepage headline count must equal listed count');
+  assert.ok(html.includes(`全部 (${LISTED_AIRPORTS.length})`), 'homepage tab count must equal listed count');
+  const detailDirs = readdirSync(join(DIST, 'reviews/airport'), { withFileTypes: true })
+    .filter((e) => e.isDirectory())
+    .map((e) => e.name)
+    .sort();
+  assert.deepEqual(detailDirs, LISTED_AIRPORTS.map((a) => a.slug).sort());
 });

@@ -2,9 +2,9 @@
 // 本站是静态站，改用构建时写死的索引 + 前端即时过滤，不依赖后端）。
 // 新增页面后把对应条目加进来即可；不要把后台地址写进索引。
 // 机场条目不再手写：从唯一数据源 src/data/airports.ts 派生（顺序按原文件保留）。
-import { AIRPORTS, AIRPORT_SEARCH_ORDER, getAirportBySlug, getAirportSearchEntry } from './airports';
+import { AIRPORT_SEARCH_ORDER, LISTED_AIRPORTS, getAirportBySlug, getAirportSearchEntry } from './airports';
 
-const AIRPORT_COUNT = AIRPORTS.length;
+const AIRPORT_COUNT = LISTED_AIRPORTS.length;
 export interface SearchEntry {
   title: string;
   description: string;
@@ -93,8 +93,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
   },
   {
     title: '关于本站',
-    description:
-      '关于 jichang.world：一个写给科学上网用户的中文知识库，精选 7 家稳定机场并公开核对方法，价格与套餐按 2026.12 官网信息呈现；另附 19 篇客户端教程与选路指南，30 秒选到合适的机场订阅，内容持续更新，购买前请以官网结算页为准。本站不接受商家付费调整排名。内容免费，全部页面均可直接阅读。',
+    description: `关于 jichang.world：一个写给科学上网用户的中文知识库，精选 ${AIRPORT_COUNT} 家稳定机场并公开核对方法，价格与套餐按 2026.12 官网信息呈现；另附 19 篇客户端教程与选路指南，30 秒选到合适的机场订阅，内容持续更新，购买前请以官网结算页为准。本站不接受商家付费调整排名。内容免费，全部页面均可直接阅读。`,
     href: '/about/',
     keywords: '关于 联系 使命',
   },
@@ -125,5 +124,8 @@ export const SEARCH_INDEX: SearchEntry[] = [
   },
   { title: '站内搜索', description: '搜本站全部页面：推荐、测评、教程、工具', href: '/search/', keywords: '搜索 查找' },
   // 机场条目：从数据文件派生（标题/描述/链接/关键词与旧版逐字一致，顺序不变）。
-  ...AIRPORT_SEARCH_ORDER.map((slug) => getAirportSearchEntry(getAirportBySlug(slug)!)),
+  ...AIRPORT_SEARCH_ORDER.flatMap((slug) => {
+    const airport = getAirportBySlug(slug);
+    return airport?.listed ? [getAirportSearchEntry(airport)] : [];
+  }),
 ];

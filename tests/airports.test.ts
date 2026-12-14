@@ -8,12 +8,15 @@ import {
   AIRPORTS,
   AIRPORT_SEARCH_ORDER,
   GROUP_LABELS,
+  LISTED_AIRPORTS,
+  filterListed,
   getAirportBySlug,
   getAirportCardDescription,
   getAirportSearchEntry,
   getAirportsForCompare,
   getAirportsSortedByMonthlyValue,
   getGroupCounts,
+  getSourceCounts,
   getRelatedAirports,
   getTop3,
 } from '../src/data/airports.ts';
@@ -329,4 +332,34 @@ test('offer price and period match the real starting price', () => {
   for (const a of AIRPORTS) {
     assert.deepEqual(a.offer, want[a.slug], `${a.slug} offer must be the real starting price`);
   }
+});
+
+test('listed switch: all 7 currently listed, LISTED_AIRPORTS matches', () => {
+  assert.ok(AIRPORTS.every((a) => a.listed === true));
+  assert.equal(LISTED_AIRPORTS.length, 7);
+  assert.deepEqual(
+    LISTED_AIRPORTS.map((a) => a.slug),
+    AIRPORTS.map((a) => a.slug)
+  );
+});
+
+test('listed switch: delisting one airport excludes it from every derivation', () => {
+  // 模拟下架扬帆云（Top 成员 + 官网核实 + 被尔湾云/疾风云 related 引用），不改真实数据。
+  const simulated = AIRPORTS.map((a) => (a.slug === 'yangfan' ? { ...a, listed: false } : a));
+  assert.equal(filterListed(simulated).length, 6);
+  assert.ok(!getAirportsSortedByMonthlyValue(simulated).some((a) => a.slug === 'yangfan'));
+  assert.ok(!getAirportsForCompare(simulated).some((a) => a.slug === 'yangfan'));
+  assert.deepEqual(getGroupCounts(simulated), { top: 2, premium: 2, balanced: 2 });
+  assert.deepEqual(getSourceCounts(simulated), { official: 3, thirdParty: 3 });
+  // Top 只剩 3 张，不顺延补位。
+  assert.deepEqual(
+    getTop3(simulated).map((t) => t.airport.slug),
+    ['mesl', 'erwan', 'jifeng']
+  );
+  // related 不再链到已下架详情页。
+  const erwan = simulated.find((a) => a.slug === 'erwan')!;
+  assert.deepEqual(
+    getRelatedAirports(erwan, simulated).map((r) => r.airport.slug),
+    ['mesl']
+  );
 });

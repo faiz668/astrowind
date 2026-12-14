@@ -4,7 +4,7 @@
 // 全部取自唯一数据源 src/data/airports.ts，不再手写；计数从数据长度算。
 import Headline from '~/components/ui/Headline.astro';
 import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
-import { AIRPORTS, getAirportsForCompare, getGroupCounts, getTop3, type Airport } from '~/data/airports';
+import { LISTED_AIRPORTS, getAirportsForCompare, getGroupCounts, getTop3, type Airport } from '~/data/airports';
 
 // 本月 Top 4 精选：MESL、尔湾云、疾风云、扬帆云；核心优势取自各详情页“核心亮点”。
 const TOP3 = getTop3();
@@ -16,13 +16,15 @@ const detailHref = (a: Airport) => `/reviews/airport/${a.slug}/`;
 // 仅年付/季付组：MESL 155÷12≈12.92 / SSRDOG 105÷3=35.00 / TAG 185÷3≈61.67
 const AIRPORTS_SORTED = getAirportsForCompare();
 const GROUP_COUNTS = getGroupCounts();
-const AIRPORT_COUNT = AIRPORTS.length;
+const AIRPORT_COUNT = LISTED_AIRPORTS.length;
 ---
 
 <!-- 本月 Top 4 精选直推（锚点 id 沿用 top3，防外链失效） ******************* -->
 <WidgetWrapper id="top3" containerClass="pb-0 md:pb-0">
-  <Headline title="本月 Top 4 精选直推" />
-  <div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4 md:gap-6">
+  <Headline title={`本月 Top ${TOP3.length} 精选直推`} />
+  <div
+    class={`grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6 ${TOP3.length >= 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3'}`}
+  >
     {
       TOP3.map(({ airport: a, pick, advantage }) => (
         <article class="flex flex-col rounded-xl border-2 border-primary/40 bg-white p-5 shadow-[0_4px_30px_rgba(0,0,0,0.08)] dark:border-primary/50 dark:bg-slate-900">
@@ -56,7 +58,7 @@ const AIRPORT_COUNT = AIRPORTS.length;
   </div>
 </WidgetWrapper>
 
-<!-- 全部 7 家：场景 Tab + 轻量筛选精选区 ******************* -->
+<!-- 全部上架机场：场景 Tab + 轻量筛选精选区 ******************* -->
 <WidgetWrapper id="compare">
   <Headline title={`${AIRPORT_COUNT} 家精选机场`} />
 

@@ -5,13 +5,13 @@
 import Layout from '~/layouts/PageLayout.astro';
 import Hero from '~/components/widgets/Hero.astro';
 import Features2 from '~/components/widgets/Features2.astro';
-import { AIRPORTS, getAirportCardDescription, type AirportGroup } from '~/data/airports';
+import { LISTED_AIRPORTS, getAirportCardDescription, type AirportGroup } from '~/data/airports';
 
-const COUNT = AIRPORTS.length;
+const COUNT = LISTED_AIRPORTS.length;
 
 /** 分组卡片：同组内按折合月价升序；徽章与描述与旧版逐字一致。 */
 const cardsFor = (group: AirportGroup) =>
-  AIRPORTS.filter((a) => a.group === group)
+  LISTED_AIRPORTS.filter((a) => a.group === group)
     .sort((a, b) => a.monthlyValue - b.monthlyValue)
     .map((a) => ({
       title: a.name,
