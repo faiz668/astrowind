@@ -186,11 +186,7 @@ test('top is mesl, erwan, jifeng in order with the live pick labels (yangfan del
   );
   assert.deepEqual(
     top3.map((t) => t.advantage),
-    [
-      '10Gbps 超大带宽，170+ 原生及家宽 IP。',
-      '原生住宅 IP，支持月付试水。',
-      '全节点 1.0x 透明倍率，每日签到领流量。',
-    ]
+    ['10Gbps 超大带宽，170+ 原生及家宽 IP。', '原生住宅 IP，支持月付试水。', '全节点 1.0x 透明倍率，每日签到领流量。']
   );
 });
 
