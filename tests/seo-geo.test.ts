@@ -8,7 +8,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { ensureBuilt } from './test-build.ts';
-import { AIRPORTS, LISTED_AIRPORTS, getAirportsSortedByMonthlyValue } from '../src/data/airports.ts';
+import { AIRPORTS, getAirportsSortedByMonthlyValue } from '../src/data/airports.ts';
 
 const ROOT = new URL('..', import.meta.url).pathname;
 const DIST = join(ROOT, 'dist');
@@ -52,14 +52,13 @@ function ldJson(html: string): Record<string, unknown>[] {
   return out;
 }
 
-const SLUGS = ['erwan', 'jifeng', 'mesl', 'ssrdog', 'tag', 'wgetcloud'];
+const SLUGS = ['erwan', 'jifeng', 'mesl', 'ssrdog', 'tag', 'wgetcloud', 'yangfan'];
 
-test('llms.txt exists and lists all 6 listed airports with price, traffic and group', () => {
+test('llms.txt exists and lists all 7 airports with price, traffic and group', () => {
   assert.ok(existsSync(join(DIST, 'llms.txt')), 'dist/llms.txt must exist');
   const txt = readDist('llms.txt');
   assert.ok(txt.includes('jichang.world'), 'llms.txt must name the site');
-  assert.ok(!txt.includes('扬帆云'), 'llms.txt must not list delisted yangfan');
-  for (const a of LISTED_AIRPORTS) {
+  for (const a of AIRPORTS) {
     assert.ok(txt.includes(a.name), `llms.txt must list ${a.name}`);
     assert.ok(txt.includes(a.price), `llms.txt must list ${a.name} price ${a.price}`);
     assert.ok(txt.includes(a.traffic), `llms.txt must list ${a.name} traffic ${a.traffic}`);
@@ -85,8 +84,7 @@ test('llms.txt links use the configured site base and contain no invite codes', 
 test('llms-full.txt exists and adds per-airport facts and the full FAQ', () => {
   assert.ok(existsSync(join(DIST, 'llms-full.txt')), 'dist/llms-full.txt must exist');
   const txt = readDist('llms-full.txt');
-  assert.ok(!txt.includes('/reviews/airport/yangfan/'), 'llms-full.txt must not link delisted yangfan');
-  for (const a of LISTED_AIRPORTS) {
+  for (const a of AIRPORTS) {
     for (const f of a.facts) {
       assert.ok(txt.includes(f.value), `llms-full.txt must include ${a.name} fact ${f.value}`);
     }
@@ -244,19 +242,22 @@ test('every detail page meta description is the dedicated ~150-char metaDescript
   }
 });
 
-test('top3 order is mesl, erwan, jifeng and no editor pick badge remains (yangfan delisted)', () => {
+test('top4 order is mesl, erwan, jifeng, yangfan and no editor pick badge remains', () => {
   const home = readDist('index.html');
   assert.ok(!home.includes('站长推荐'), 'homepage must not carry the editor pick badge');
-  assert.ok(home.includes('本月 Top 3 精选直推'), 'homepage must present Top 3');
-  // Top 3 顺序：MESL 打头，尔湾云、疾风云随后（扬帆云已下架，只在 top3 区块内查）。
-  const top3 = ['MESL', '尔湾云', '疾风云'];
+  assert.ok(home.includes('本月 Top 4 精选直推'), 'homepage must present Top 4');
+  // Top 4 顺序：MESL 打头，尔湾云、疾风云随后，扬帆云第四（只在 top3 区块内查，Hero 副标题里另有已核实名单，顺序不同）。
+  const top3 = ['MESL', '尔湾云', '疾风云', '扬帆云'];
   const top3Section = home.slice(home.indexOf('id="top3"'));
   const positions = top3.map((name) => top3Section.indexOf(`>${name}<`));
   assert.ok(
     positions.every((p) => p > 0),
-    'homepage Top 3 must list MESL, erwan and jifeng'
+    'homepage Top 4 must list MESL, erwan, jifeng and yangfan'
   );
-  assert.ok(positions[0] < positions[1] && positions[1] < positions[2], 'Top 3 order must be MESL, erwan, jifeng');
+  assert.ok(
+    positions[0] < positions[1] && positions[1] < positions[2] && positions[2] < positions[3],
+    'Top 4 order must be MESL, erwan, jifeng, yangfan'
+  );
   for (const slug of SLUGS) {
     assert.ok(
       !readDist(`reviews/airport/${slug}/index.html`).includes('站长推荐'),
@@ -271,7 +272,7 @@ test('homepage never uses the word 对比; the airports are presented as 精选'
   assert.ok(home.includes('精选'), 'homepage must present the airports as 精选');
 });
 
-test('homepage emits an ItemList of the 6 listed airports in ascending monthly price', () => {
+test('homepage emits an ItemList of the 7 airports in ascending monthly price', () => {
   const html = readDist('index.html');
   const base = siteBase();
   const schemas = ldJson(html);
@@ -284,7 +285,7 @@ test('homepage emits an ItemList of the 6 listed airports in ascending monthly p
   );
   const items = list.itemListElement as { position: number; name: string; url: string }[];
   const sorted = getAirportsSortedByMonthlyValue();
-  assert.equal(items.length, 6, 'ItemList must have 6 listed airports');
+  assert.equal(items.length, 7, 'ItemList must have 7 airports');
   assert.deepEqual(
     items.map((i) => i.name),
     sorted.map((a) => a.name),

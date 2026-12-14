@@ -36,9 +36,10 @@ const DETAIL_TITLES: Record<string, string> = {
   ssrdog: '高端专线 · SSRDOG',
   tag: '顶级 · TAG Internet',
   wgetcloud: '顶级 · WgetCloud',
+  yangfan: '性价比均衡 · 扬帆云',
 };
 
-test('all 6 listed detail pages exist with the correct group titles', () => {
+test('all 7 detail pages exist with the correct group titles', () => {
   for (const [slug, title] of Object.entries(DETAIL_TITLES)) {
     const html = readDist(`reviews/airport/${slug}/index.html`);
     assert.ok(html.includes(`<title>${title}`), `${slug} title must be ${title}`);
@@ -48,17 +49,16 @@ test('all 6 listed detail pages exist with the correct group titles', () => {
 
 test('homepage tabs show the derived counts', () => {
   const html = readDist('index.html');
-  for (const label of ['全部 (6)', '顶级 (2)', '高端专线 (2)', '性价比均衡 (2)']) {
+  for (const label of ['全部 (7)', '顶级 (2)', '高端专线 (2)', '性价比均衡 (3)']) {
     assert.ok(html.includes(label), `homepage must show tab ${label}`);
   }
 });
 
-test('homepage links all 6 listed detail pages', () => {
+test('homepage links all 7 detail pages', () => {
   const html = readDist('index.html');
   for (const slug of Object.keys(DETAIL_TITLES)) {
     assert.ok(html.includes(`/reviews/airport/${slug}/`), `homepage must link ${slug}`);
   }
-  assert.ok(!html.includes('/reviews/airport/yangfan/'), 'homepage must not link delisted yangfan');
 });
 
 test('WgetCloud related section links both airports', () => {
@@ -67,12 +67,12 @@ test('WgetCloud related section links both airports', () => {
   assert.ok(html.includes('/reviews/airport/tag/'));
 });
 
-test('RSS has exactly 6 items', () => {
+test('RSS has exactly 7 items', () => {
   const rss = readDist('rss.xml');
-  assert.equal((rss.match(/<item>/g) ?? []).length, 6);
+  assert.equal((rss.match(/<item>/g) ?? []).length, 7);
 });
 
-test('built search page indexes 6 listed airports and 0 sample articles', () => {
+test('built search page indexes 7 airports and 0 sample articles', () => {
   const html = readDist('search/index.html');
   for (const slug of Object.keys(DETAIL_TITLES)) {
     assert.ok(html.includes(`/reviews/airport/${slug}/`), `search index must include ${slug}`);
@@ -130,22 +130,21 @@ test('no sample post pages are emitted', () => {
 });
 
 test('removed airport detail pages stay absent', () => {
-  for (const slug of ['longmao', 'flyingbird', 'boostnet', 'nexitally', 'yangfan']) {
+  for (const slug of ['longmao', 'flyingbird', 'boostnet', 'nexitally']) {
     assert.ok(!existsSync(join(DIST, 'reviews/airport', slug)), `dist must not contain ${slug}`);
   }
 });
 
-test('sitemap lists the 6 listed detail pages', () => {
+test('sitemap lists the 7 detail pages', () => {
   const sitemap = readDist('sitemap-0.xml');
   for (const slug of Object.keys(DETAIL_TITLES)) {
     assert.ok(sitemap.includes(`/reviews/airport/${slug}/`), `sitemap must list ${slug}`);
   }
-  assert.ok(!sitemap.includes('/reviews/airport/yangfan/'), 'sitemap must not list delisted yangfan');
 });
 
 test('every detail page shows the full plan ladder and a source note', () => {
   const thirdParty = ['tag', 'wgetcloud', 'ssrdog'];
-  const official = ['erwan', 'jifeng', 'mesl'];
+  const official = ['erwan', 'jifeng', 'mesl', 'yangfan'];
   for (const slug of Object.keys(DETAIL_TITLES)) {
     const html = readDist(`reviews/airport/${slug}/index.html`);
     assert.ok(html.includes('套餐阶梯'), `${slug} must show the 套餐阶梯 section`);
@@ -170,6 +169,16 @@ test('every detail page shows the full plan ladder and a source note', () => {
 test('plan section is screenshot + semantic table dual display for SEO/GEO extraction', () => {
   // 2026-12-13 Ti 定双展示：截图给真人信任，语义表格给搜索引擎/AI 抽取，
   // 截图内价格对机器不可见，alt 只作一句描述不塞价格。
+  const yangfan = readDist('reviews/airport/yangfan/index.html');
+  assert.ok(yangfan.includes('/images/airports/yangfan-plan.webp'), 'yangfan must show the plan screenshot');
+  assert.ok(
+    yangfan.includes('alt="扬帆云官网套餐页截图：LV1 至旗舰版五档套餐与价格，2026-12-13"'),
+    'yangfan screenshot alt must be a one-sentence description, not stuffed prices'
+  );
+  assert.ok(yangfan.includes('<table'), 'yangfan must also render the plan table');
+  assert.ok(yangfan.includes('<caption'), 'plan table must carry a caption');
+  assert.ok(yangfan.includes('扬帆云套餐价格'), 'caption must name the airport plan prices');
+  assert.ok(yangfan.includes('scope="col"'), 'plan table headers must carry scope="col"');
   // 2026-12-14 MESL、疾风云、尔湾云补官网截图，同样双展示；截图档位与表格数据一致。
   for (const [slug, img, caption] of [
     ['mesl', '/images/airports/mesl-plan.webp', 'MESL套餐价格'],
@@ -183,7 +192,7 @@ test('plan section is screenshot + semantic table dual display for SEO/GEO extra
     assert.ok(html.includes('官网套餐页截图，2026-12-14'), `${slug} screenshot caption must carry the date`);
   }
   for (const slug of Object.keys(DETAIL_TITLES)) {
-    if (['mesl', 'jifeng', 'erwan'].includes(slug)) continue;
+    if (['yangfan', 'mesl', 'jifeng', 'erwan'].includes(slug)) continue;
     const html = readDist(`reviews/airport/${slug}/index.html`);
     assert.ok(html.includes('<table'), `${slug} must keep the plan table`);
     assert.ok(html.includes('<caption'), `${slug} plan table must carry a caption`);
