@@ -42,13 +42,20 @@ const related = [
 // 详情页的发布日期（2026-12-06），不是编造的测评日期。
 // 2026-12-10 GSC 结构化数据邮件（产品摘要 3 项、商家信息 6 项）后补的真实字段：
 // description 取页面可见的机场描述；brand 就是机场名本身；offers.availability
-// 是 InStock（7 家套餐均在售，价格与起步价已核对）。以下几项故意不补，补了就是编造：
-// image——仅扬帆云有官网套餐页截图（2026-12-13），其余 6 家无产品图不标，
-// 首页截图 default.png 不是机场产品图；
-// review / aggregateRating——页面无评分；shippingDetails——数字订阅无物流；
-// hasMerchantReturnPolicy——各家退款条款多未核实或来源矛盾（仅疾风云 7 天无理由
-// 退款已核实，MESL/尔湾云查不到，TAG/SSRDOG/WgetCloud 说法矛盾或仅单来源）；
-// GTIN——这类订阅服务没有该标识。
+// 是 InStock（上架各家套餐均在售，价格与起步价已核对）。
+// 2026-12-14 GSC 详情页商家信息 1 项无效后补 Offer 推荐字段（只补真实的）：
+// offers.url——airport.officialUrl，页面上可见的官网购买入口原文；
+// offers.shippingDetails——数字订阅无实物物流、付款后在线开通，如实标运费 0 CNY、
+// 配送地 CN、handling/transit 均为 0 天（不是编物流时效，是“无物流、即时开通”）；
+// offers.hasMerchantReturnPolicy——只标数据层 returnWindowDays 已核实的一家
+// （疾风云官网“购买须知”7 天无理由退款），其余各家退款未核实/矛盾（MESL/尔湾云
+// 查不到，TAG/SSRDOG/WgetCloud 说法矛盾或仅单来源），不标、不编造。
+// 以下几项故意不补，补了就是编造：
+// image——仅 MESL/尔湾云/疾风云有官网套餐页截图（2026-12-14），标 planScreenshot；
+// SSRDOG/TAG/WgetCloud 无真实产品图不标（首页截图 default.png 不是机场产品图，
+// 不拿来冒充），这 3 家商家信息仍缺 image，需补官网套餐页截图才能解决；
+// priceValidUntil——各家未公布价格有效期，不编日期；
+// review / aggregateRating——页面无评分；GTIN——这类订阅服务没有该标识。
 const REVIEW_DATE_PUBLISHED = '2026-12-06';
 const reviewSchema = {
   '@context': 'https://schema.org',
@@ -70,10 +77,35 @@ const reviewSchema = {
     ...(airport.planScreenshot ? { image: `${SITE.site}${airport.planScreenshot.src}` } : {}),
     offers: {
       '@type': 'Offer',
+      // 真实购买入口：与页面“官网直达”同一链接（带邀请码的注册页）。
+      url: airport.officialUrl,
       priceCurrency: 'CNY',
       price: airport.offer.price,
       availability: 'https://schema.org/InStock',
       description: `${airport.price}（${airport.traffic}）`,
+      // 数字订阅：无实物物流、付款后在线开通，运费 0、处理与运输均为 0 天。
+      shippingDetails: {
+        '@type': 'OfferShippingDetails',
+        shippingRate: { '@type': 'MonetaryAmount', value: 0, currency: 'CNY' },
+        shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'CN' },
+        deliveryTime: {
+          '@type': 'ShippingDeliveryTime',
+          handlingTime: { '@type': 'QuantitativeValue', minValue: 0, maxValue: 0, unitCode: 'DAY' },
+          transitTime: { '@type': 'QuantitativeValue', minValue: 0, maxValue: 0, unitCode: 'DAY' },
+        },
+      },
+      // 退款政策只标数据层已核实退款窗口的一家（目前仅疾风云 7 天，见 airports.ts
+      // returnWindowDays 注释）；未填即不输出，不在模板里按 slug 硬编码。
+      ...(airport.returnWindowDays
+        ? {
+            hasMerchantReturnPolicy: {
+              '@type': 'MerchantReturnPolicy',
+              applicableCountry: 'CN',
+              returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
+              merchantReturnDays: airport.returnWindowDays,
+            },
+          }
+        : {}),
     },
   },
   reviewBody: airport.description,

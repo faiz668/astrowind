@@ -108,6 +108,14 @@ export interface Airport {
   detail: AirportDetail;
   /** Review offers 的真实起步价（数字）与计费周期：月付原价、季付/年的起步档标价 */
   offer: { price: number; period: '月' | '季' | '年' };
+  /**
+   * 已核实的无理由退款窗口（天）：仅官网明确写明的才填，驱动详情页
+   * Offer.hasMerchantReturnPolicy（MerchantReturnFiniteReturnWindow）。
+   * 未核实或来源矛盾的一律不填——模板不标该字段，不编造退款政策。
+   * 目前仅疾风云：官网首页“购买须知”写“新老用户均可 7 天无理由退款”（2026.12 登录核实，
+   * 见该家 detail.refund）。
+   */
+  returnWindowDays?: number;
 }
 
 export const GROUP_LABELS: Record<AirportGroup, string> = {
@@ -305,6 +313,8 @@ export const AIRPORTS: Airport[] = [
       source: 'official',
     },
     offer: { price: 24.99, period: '月' },
+    // 官网“购买须知”7 天无理由退款已核实（见 detail.refund），全站唯一标退款政策的一家。
+    returnWindowDays: 7,
   },
   {
     slug: 'yangfan',

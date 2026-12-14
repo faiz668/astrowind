@@ -138,9 +138,84 @@ test('every detail page emits a Review JSON-LD with the visible description and 
       'Product',
       `${slug} itemReviewed must be a Product, not a Service`
     );
-    const offers = (review.itemReviewed as { offers: { priceCurrency: string; price: number } }).offers;
+    const itemReviewed = review.itemReviewed as {
+      image?: string;
+      offers: {
+        url: string;
+        priceCurrency: string;
+        price: number;
+        availability: string;
+        shippingDetails: {
+          '@type': string;
+          shippingRate: { '@type': string; value: number; currency: string };
+          shippingDestination: { '@type': string; addressCountry: string };
+          deliveryTime: {
+            '@type': string;
+            handlingTime: { minValue: number; maxValue: number; unitCode: string };
+            transitTime: { minValue: number; maxValue: number; unitCode: string };
+          };
+        };
+        hasMerchantReturnPolicy?: {
+          '@type': string;
+          applicableCountry: string;
+          returnPolicyCategory: string;
+          merchantReturnDays: number;
+        };
+      };
+    };
+    // image 只标真实官网套餐页截图；无截图的家不标（商家信息缺项靠补截图解决，不拿首页图冒充）。
+    if (airport.planScreenshot) {
+      assert.equal(
+        itemReviewed.image,
+        `${base}${airport.planScreenshot.src}`,
+        `${slug} image must be its real plan screenshot`
+      );
+    } else {
+      assert.ok(!('image' in itemReviewed), `${slug} must not fake a product image without a screenshot`);
+    }
+    const offers = itemReviewed.offers;
     assert.equal(offers.priceCurrency, 'CNY', `${slug} offer currency must be CNY`);
     assert.equal(offers.price, airport.offer.price, `${slug} offer price must be the real starting price`);
+    assert.equal(offers.url, airport.officialUrl, `${slug} offer url must be the real purchase entry`);
+    assert.equal(offers.availability, 'https://schema.org/InStock', `${slug} offer must be InStock`);
+    // 数字订阅无物流、在线开通：运费 0 CNY、配送地 CN、handling/transit 0 天。
+    assert.equal(offers.shippingDetails['@type'], 'OfferShippingDetails', `${slug} shippingDetails type`);
+    assert.deepEqual(
+      offers.shippingDetails.shippingRate,
+      { '@type': 'MonetaryAmount', value: 0, currency: 'CNY' },
+      `${slug} digital subscription shipping rate must be 0 CNY`
+    );
+    assert.deepEqual(
+      offers.shippingDetails.shippingDestination,
+      { '@type': 'DefinedRegion', addressCountry: 'CN' },
+      `${slug} shipping destination must be CN`
+    );
+    assert.equal(offers.shippingDetails.deliveryTime['@type'], 'ShippingDeliveryTime', `${slug} deliveryTime type`);
+    for (const leg of ['handlingTime', 'transitTime'] as const) {
+      assert.deepEqual(
+        offers.shippingDetails.deliveryTime[leg],
+        { '@type': 'QuantitativeValue', minValue: 0, maxValue: 0, unitCode: 'DAY' },
+        `${slug} ${leg} must be 0 days (online activation, no logistics)`
+      );
+    }
+    // 退款政策只标数据层已核实退款窗口的一家（疾风云 7 天）；其余不标不编造。
+    if (airport.returnWindowDays) {
+      assert.deepEqual(
+        offers.hasMerchantReturnPolicy,
+        {
+          '@type': 'MerchantReturnPolicy',
+          applicableCountry: 'CN',
+          returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
+          merchantReturnDays: airport.returnWindowDays,
+        },
+        `${slug} return policy must match its verified return window`
+      );
+    } else {
+      assert.ok(
+        !('hasMerchantReturnPolicy' in offers),
+        `${slug} must not invent a return policy (refund terms unverified)`
+      );
+    }
     assert.equal(review.datePublished, '2026-12-06', `${slug} review datePublished must be the revision date`);
     assert.equal((review.author as { name: string }).name, 'jichang.world', `${slug} review author must be the site`);
     assert.equal(review.url, `${base}/reviews/airport/${slug}/`, `${slug} review url must be the canonical detail URL`);
@@ -181,10 +256,7 @@ test('top3 order is mesl, erwan, jifeng and no editor pick badge remains (yangfa
     positions.every((p) => p > 0),
     'homepage Top 3 must list MESL, erwan and jifeng'
   );
-  assert.ok(
-    positions[0] < positions[1] && positions[1] < positions[2],
-    'Top 3 order must be MESL, erwan, jifeng'
-  );
+  assert.ok(positions[0] < positions[1] && positions[1] < positions[2], 'Top 3 order must be MESL, erwan, jifeng');
   for (const slug of SLUGS) {
     assert.ok(
       !readDist(`reviews/airport/${slug}/index.html`).includes('站长推荐'),

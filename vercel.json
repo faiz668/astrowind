@@ -51,6 +51,106 @@
       "destination": "/airport/",
       "source": "/article/tuijian/",
       "statusCode": 301
+    },
+    {
+      "destination": "/tutorials/",
+      "source": "/article/2",
+      "statusCode": 301
+    },
+    {
+      "destination": "/tutorials/",
+      "source": "/article/2/",
+      "statusCode": 301
+    },
+    {
+      "destination": "/tutorials/",
+      "source": "/article/17",
+      "statusCode": 301
+    },
+    {
+      "destination": "/tutorials/",
+      "source": "/article/17/",
+      "statusCode": 301
+    },
+    {
+      "destination": "/tutorials/",
+      "source": "/article/19",
+      "statusCode": 301
+    },
+    {
+      "destination": "/tutorials/",
+      "source": "/article/19/",
+      "statusCode": 301
+    },
+    {
+      "destination": "/tutorials/",
+      "source": "/article/20",
+      "statusCode": 301
+    },
+    {
+      "destination": "/tutorials/",
+      "source": "/article/20/",
+      "statusCode": 301
+    },
+    {
+      "destination": "/tutorials/",
+      "source": "/article/21",
+      "statusCode": 301
+    },
+    {
+      "destination": "/tutorials/",
+      "source": "/article/21/",
+      "statusCode": 301
+    },
+    {
+      "destination": "/tutorials/",
+      "source": "/article/22",
+      "statusCode": 301
+    },
+    {
+      "destination": "/tutorials/",
+      "source": "/article/22/",
+      "statusCode": 301
+    },
+    {
+      "destination": "/tutorials/",
+      "source": "/article/24",
+      "statusCode": 301
+    },
+    {
+      "destination": "/tutorials/",
+      "source": "/article/24/",
+      "statusCode": 301
+    },
+    {
+      "destination": "/tutorials/",
+      "source": "/article/27",
+      "statusCode": 301
+    },
+    {
+      "destination": "/tutorials/",
+      "source": "/article/27/",
+      "statusCode": 301
+    },
+    {
+      "destination": "/tutorials/",
+      "source": "/article/30",
+      "statusCode": 301
+    },
+    {
+      "destination": "/tutorials/",
+      "source": "/article/30/",
+      "statusCode": 301
+    },
+    {
+      "destination": "/tutorials/",
+      "source": "/article/31",
+      "statusCode": 301
+    },
+    {
+      "destination": "/tutorials/",
+      "source": "/article/31/",
+      "statusCode": 301
     }
   ],
   "trailingSlash": true
