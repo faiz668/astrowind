@@ -9,14 +9,14 @@ import { CLIENTS } from '~/data/clients';
 
 const metadata = {
   title: '代理软件',
-  description: `按平台选代理客户端：${CLIENTS.length} 款主流客户端界面图、简介、官网下载与教程，覆盖 Windows、macOS、Android、iOS 与路由器。`,
+  description: `按平台选代理客户端：${CLIENTS.length} 款主流客户端界面图、简介、安装包直链下载与教程，覆盖 Windows、macOS、Android、iOS 与路由器。`,
 };
 ---
 
 <Layout metadata={metadata}>
   <Hero
     title="代理软件"
-    subtitle="按平台选客户端：先确认设备，再看内核与维护状态。每款附界面图、官网下载和教程。"
+    subtitle="按平台选客户端：先确认设备，再看内核与维护状态。每款附界面图、安装包直链下载和教程。"
     actions={[{ variant: 'primary', text: '去下载页', href: '/clients/download/' }]}
   />
 
@@ -49,7 +49,7 @@ const metadata = {
     items={[
       {
         title: '代理客户端下载',
-        description: '各平台客户端官网下载入口。',
+        description: '各平台客户端安装包直链下载。',
         icon: 'tabler:download',
         href: '/clients/download/',
       },

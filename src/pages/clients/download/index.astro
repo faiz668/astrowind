@@ -1,5 +1,5 @@
 ---
-// 客户端下载页：图文卡片由 src/data/clients.ts 单一数据源派生，下载链接均为官方发布页并逐个实测。
+// 客户端下载页：图文卡片由 src/data/clients.ts 单一数据源派生，GitHub 款为安装包直链并逐个实测，iOS 走 App Store。
 import Layout from '~/layouts/PageLayout.astro';
 import Hero from '~/components/widgets/Hero.astro';
 import Content from '~/components/widgets/Content.astro';
@@ -9,21 +9,21 @@ import { CLIENTS } from '~/data/clients';
 
 const metadata = {
   title: '代理客户端下载',
-  description: `${CLIENTS.length} 款主流代理客户端官网下载入口：Clash Verge Rev、FlClash、v2rayN、Shadowrocket 等，按平台分组，附界面图与站内教程。下载只认官方发布页。`,
+  description: `${CLIENTS.length} 款主流代理客户端安装包直链下载：Clash Verge Rev、FlClash、v2rayN、Shadowrocket 等，按平台分组，点下直接下官方安装包，附界面图与站内教程。`,
 };
 ---
 
 <Layout metadata={metadata}>
   <Hero
     title="代理客户端下载"
-    subtitle="按平台选客户端，点「官网下载」直达项目官方发布页。先下对版本，再看教程导入订阅。"
+    subtitle="按平台点下载按钮，直接下官方安装包，不用再去发布页里翻文件。先下对版本，再看教程导入订阅。"
     actions={[{ variant: 'primary', text: '返回首页', href: '/' }]}
   />
 
   <Note
     variant="info"
     title="说明"
-    description="本站不托管安装包：所有下载入口指向各客户端官方 GitHub Releases、App Store 或官网，版本号以官方发布页为准。不要从不明转载站下安装包。"
+    description="本站不托管安装包：下载按钮直链各客户端官方 GitHub 安装包文件（标注版本号与发布日期），iOS 经 App Store 下载。版本更新后直链可能滞后，可点卡片上的「全部版本」去官方发布页下最新版。不要从不明转载站下安装包。"
   />
 
   <ClientCards />
@@ -67,8 +67,8 @@ const metadata = {
     subtitle="下错客户端比下错版本更麻烦。"
     items={[
       {
-        title: '只认官方发布页',
-        description: '只从本页的官方入口下载；网盘转载包可能被篡改。',
+        title: '只认官方直链',
+        description: '只从本页的官方安装包直链下载；网盘转载包可能被篡改。',
         icon: 'tabler:shield-check',
       },
       {

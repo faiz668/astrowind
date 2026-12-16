@@ -28,22 +28,41 @@ const { compact = false } = Astro.props;
               <p class="mt-1 text-xs font-medium tracking-wide text-primary uppercase">{c.platforms}</p>
               <p class="mt-2 flex-1 text-sm text-gray-600 dark:text-gray-300">{c.description}</p>
               <div class="mt-4 flex flex-wrap gap-2">
-                <a
-                  href={c.downloadUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="inline-flex items-center rounded-lg bg-primary px-4 py-2 text-sm font-medium text-white transition hover:opacity-90"
-                >
-                  官网下载
-                </a>
+                {c.downloads.map((d) => (
+                  <a
+                    href={d.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center rounded-lg bg-primary px-3 py-2 text-sm font-medium text-white transition hover:opacity-90"
+                  >
+                    下载 {d.label}
+                  </a>
+                ))}
                 <a
                   href={c.tutorialUrl}
-                  class="inline-flex items-center rounded-lg border border-gray-300 px-4 py-2 text-sm font-medium text-gray-700 transition hover:bg-gray-50 dark:border-gray-600 dark:text-gray-200 dark:hover:bg-slate-800"
+                  class="inline-flex items-center rounded-lg border border-gray-300 px-3 py-2 text-sm font-medium text-gray-700 transition hover:bg-gray-50 dark:border-gray-600 dark:text-gray-200 dark:hover:bg-slate-800"
                 >
                   使用教程
                 </a>
               </div>
-              <p class="mt-3 text-xs text-gray-400 dark:text-gray-500">下载入口：{c.downloadLabel}</p>
+              <p class="mt-3 text-xs text-gray-400 dark:text-gray-500">
+                {c.version
+                  ? `当前版本 ${c.version} · ${c.updated} 发布 · 安装包直链，点下直接下载`
+                  : 'iOS 需经 App Store 下载'}
+                {c.releaseUrl && (
+                  <>
+                    {' · '}
+                    <a
+                      href={c.releaseUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="underline hover:text-primary"
+                    >
+                      全部版本
+                    </a>
+                  </>
+                )}
+              </p>
             </div>
           </article>
         ))}
