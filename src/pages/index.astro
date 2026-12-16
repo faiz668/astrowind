@@ -40,6 +40,12 @@ const RANKING = [
     .map((a) => ({ airport: a, pick: undefined as string | undefined, advantage: a.line })),
 ];
 
+// 核实证据小字：从 detail.source / planScreenshot 派生，不编。
+const evidenceOf = (a: (typeof LISTED_AIRPORTS)[number]) =>
+  a.detail.source === 'official'
+    ? `✓ 2026.12 官网登录核实${a.planScreenshot ? ' · 套餐截图已核' : ''}`
+    : '第三方资料整理，未经官网逐家核实';
+
 // 客户端直链条：四款主流（桌面/全平台/安卓/iOS 各一），直链取数据源第一条。
 const FEATURED_CLIENTS = ['clash-verge-rev', 'flclash', 'v2rayng', 'shadowrocket']
   .map((id) => CLIENTS.find((c) => c.id === id))
@@ -168,13 +174,35 @@ const structuredData = [
             RANKING.map(({ airport: a, pick, advantage }, i) => (
               <tr
                 data-monthly={a.billing ? 'false' : 'true'}
-                class="border-b border-slate-100 transition hover:bg-slate-50/70 dark:border-slate-800/70 dark:hover:bg-slate-900/60"
+                class:list={[
+                  'border-b border-slate-100 transition hover:bg-slate-50/70 dark:border-slate-800/70 dark:hover:bg-slate-900/60',
+                  i === 0 &&
+                    'bg-primary/[0.05] hover:bg-primary/[0.07] dark:bg-primary/10 dark:hover:bg-primary/[0.14]',
+                ]}
               >
-                <td class="py-5 pr-3 align-top text-sm text-muted tabular-nums">{i + 1}</td>
+                <td
+                  class:list={[
+                    'border-l-[3px] py-5 pr-3 pl-3 align-top text-sm tabular-nums',
+                    i === 0 ? 'border-primary font-semibold text-primary' : 'border-transparent text-muted',
+                  ]}
+                >
+                  {i + 1}
+                </td>
                 <td class="py-5 pr-4 align-top">
-                  <a href={`/reviews/airport/${a.slug}/`} class="text-lg font-semibold text-heading hover:text-primary">
+                  <a
+                    href={`/reviews/airport/${a.slug}/`}
+                    class:list={[
+                      'font-semibold text-heading hover:text-primary',
+                      i < TOP.length ? 'text-lg' : 'text-base',
+                    ]}
+                  >
                     {a.name}
                   </a>
+                  {i === 0 && (
+                    <span class="ml-2 rounded-full bg-primary px-2 py-0.5 align-middle text-xs font-semibold text-white">
+                      首选
+                    </span>
+                  )}
                   <p class="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted">
                     <span>{a.groupLabel}</span>
                     {pick && (
@@ -183,10 +211,19 @@ const structuredData = [
                       </span>
                     )}
                   </p>
+                  {i === 0 && <p class="mt-2 text-sm leading-relaxed text-heading">{advantage}长期用选它。</p>}
+                  <p class="mt-1.5 text-xs text-muted">{evidenceOf(a)}</p>
                   <p class="mt-2 text-sm leading-relaxed text-muted md:hidden">{advantage}</p>
                 </td>
                 <td class="py-5 pr-4 align-top whitespace-nowrap">
-                  <span class="text-xl font-semibold tracking-tight text-heading tabular-nums">{a.price}</span>
+                  <span
+                    class:list={[
+                      'font-semibold tracking-tight text-heading tabular-nums',
+                      i < TOP.length ? 'text-xl' : 'text-lg',
+                    ]}
+                  >
+                    {a.price}
+                  </span>
                   <span class="mt-1 block text-xs text-muted">
                     {a.traffic}
                     {a.monthly ? ` · ${a.monthly}` : ''}
@@ -291,6 +328,74 @@ const structuredData = [
         <span class="ml-2 text-sm text-muted">Reality、Hysteria2、TUIC 区别</span>
       </li>
     </ul>
+  </section>
+
+  <!-- 新手三步 + FAQ：补回转化漏斗入口与内容深度 ******************* -->
+  <section class="mx-auto max-w-5xl px-5 pb-16 md:pb-20">
+    <div class="border-t border-slate-200 pt-10 dark:border-slate-800">
+      <h2 class="text-2xl font-semibold tracking-tight text-heading md:text-3xl">新手三步</h2>
+      <ol class="mt-6 grid gap-6 sm:grid-cols-3">
+        <li>
+          <p class="text-sm font-semibold text-primary">01 · 选机场</p>
+          <p class="mt-2 text-sm leading-relaxed text-muted">
+            先月付试水，稳定再续。<a href="#compare" class="font-semibold text-primary hover:underline">看榜单 ↑</a>
+          </p>
+        </li>
+        <li>
+          <p class="text-sm font-semibold text-primary">02 · 下客户端</p>
+          <p class="mt-2 text-sm leading-relaxed text-muted">
+            按设备下官方安装包。<a href="/clients/download/" class="font-semibold text-primary hover:underline"
+              >客户端直链 →</a
+            >
+          </p>
+        </li>
+        <li>
+          <p class="text-sm font-semibold text-primary">03 · 导入订阅</p>
+          <p class="mt-2 text-sm leading-relaxed text-muted">
+            复制订阅链接导入客户端，选节点开用。<a
+              href="/article/flclash-tutorial/"
+              class="font-semibold text-primary hover:underline">导入教程 →</a
+            >
+          </p>
+        </li>
+      </ol>
+    </div>
+
+    <div class="mt-14">
+      <h2 class="text-2xl font-semibold tracking-tight text-heading md:text-3xl">买机场前先看</h2>
+      <dl class="mt-4 divide-y divide-slate-100 dark:divide-slate-800/70">
+        <div class="py-5">
+          <dt class="font-semibold text-heading">机场怎么选？</dt>
+          <dd class="mt-2 max-w-3xl text-sm leading-relaxed text-muted">
+            先看三件事：支不支持月付、节点倍率透不透明、退款写没写明。本站 {AIRPORT_COUNT} 家里 {OFFICIAL_COUNT}{' '}
+            家官网登录核实过价格与套餐，其余如实标第三方整理；榜单前 {TOP.length} 家是本月直推，拿不准就从首选开始月付试。
+          </dd>
+        </div>
+        <div class="py-5">
+          <dt class="font-semibold text-heading">月付还是年付？</dt>
+          <dd class="mt-2 max-w-3xl text-sm leading-relaxed text-muted">
+            新手一律先月付，月付 {MIN_MONTHLY} 元起。用满一个月、晚高峰不卡再考虑年付省钱；年付折合便宜，但商家跑路时剩的月份就是纯损失。
+          </dd>
+        </div>
+        <div class="py-5">
+          <dt class="font-semibold text-heading">机场跑路怎么办？</dt>
+          <dd class="mt-2 max-w-3xl text-sm leading-relaxed text-muted">
+            前兆通常是节点大面积超时、订阅复制不了、工单没人回。止损就一条：别续费、别囤年付，换一家月付接上。本站发现商家失效会直接下架，榜单只留还在正常运营的。
+          </dd>
+        </div>
+        <div class="py-5">
+          <dt class="font-semibold text-heading">买完怎么用？</dt>
+          <dd class="mt-2 max-w-3xl text-sm leading-relaxed text-muted">
+            下对应设备的客户端，把商家给的订阅链接导入，选一个节点开启即可。iOS 先备<a
+              href="/article/how-to-register-us-apple-id/"
+              class="font-semibold text-primary hover:underline">美区 Apple ID</a
+            >，导入没网多半是订阅格式选错，照<a href="/tutorials/" class="font-semibold text-primary hover:underline"
+              >教程</a
+            >排查。
+          </dd>
+        </div>
+      </dl>
+    </div>
   </section>
 
   <!-- 底部三入口：选方向 / 工具 / 关于 ******************* -->
