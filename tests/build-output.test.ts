@@ -47,10 +47,11 @@ test('all 7 detail pages exist with the correct group titles', () => {
   }
 });
 
-test('homepage tabs show the derived counts', () => {
+test('homepage ranking shows the derived count and group labels', () => {
   const html = readDist('index.html');
-  for (const label of ['全部 (7)', '顶级 (2)', '高端专线 (2)', '性价比均衡 (3)']) {
-    assert.ok(html.includes(label), `homepage must show tab ${label}`);
+  assert.ok(html.includes(`${LISTED_AIRPORTS.length} 家精选机场`), 'homepage ranking must show derived count');
+  for (const label of ['顶级', '高端专线', '性价比均衡']) {
+    assert.ok(html.includes(label), `homepage ranking must show group ${label}`);
   }
 });
 
@@ -245,7 +246,7 @@ test('no stale price or low-price copy survives in any built page', () => {
 test('listed switch: homepage counts and detail routes follow LISTED_AIRPORTS', () => {
   const html = readDist('index.html');
   assert.ok(html.includes(`${LISTED_AIRPORTS.length} 家精选机场`), 'homepage headline count must equal listed count');
-  assert.ok(html.includes(`全部 (${LISTED_AIRPORTS.length})`), 'homepage tab count must equal listed count');
+  assert.ok(html.includes('id="compare"'), 'homepage ranking anchor must survive for old links');
   const detailDirs = readdirSync(join(DIST, 'reviews/airport'), { withFileTypes: true })
     .filter((e) => e.isDirectory())
     .map((e) => e.name)

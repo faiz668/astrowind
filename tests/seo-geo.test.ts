@@ -247,9 +247,9 @@ test('top4 order is mesl, erwan, jifeng, yangfan and no editor pick badge remain
   const home = readDist('index.html');
   assert.ok(!home.includes('站长推荐'), 'homepage must not carry the editor pick badge');
   assert.ok(home.includes('本月 Top 4 精选直推'), 'homepage must present Top 4');
-  // Top 4 顺序：MESL 打头，尔湾云、疾风云随后，扬帆云第四（只在 top3 区块内查，Hero 副标题里另有已核实名单，顺序不同）。
+  // 极简版：Top 4 与全部精选合并为一个榜单，前四行顺序 MESL、尔湾云、疾风云、扬帆云。
   const top3 = ['MESL', '尔湾云', '疾风云', '扬帆云'];
-  const top3Section = home.slice(home.indexOf('id="top3"'));
+  const top3Section = home.slice(home.indexOf('id="compare"'));
   const positions = top3.map((name) => top3Section.indexOf(`>${name}<`));
   assert.ok(
     positions.every((p) => p > 0),

@@ -1,38 +1,14 @@
-// 导航按 vpsknow 首页的 8 个入口 + 测评中心结构改写；页脚按 vpsknow 的
-// 热门资源导航 / 核心推荐 / 关于与法律三组改写。
+// 导航（极简版）：扁平五项，无下拉。页脚保留热门资源 / 核心推荐 / 关于与法律三组，
+// 内链不丢，SEO 不受伤。
 import { getPermalink, getAsset } from './utils/permalinks';
 
 export const headerData = {
   links: [
-    {
-      text: '机场与工具',
-      links: [
-        { text: '机场推荐', href: getPermalink('/airport/') },
-        { text: '测评中心', href: getPermalink('/reviews/') },
-        { text: '使用教程', href: getPermalink('/tutorials/') },
-        { text: 'IP 工具箱', href: getPermalink('/ip-check/') },
-        { text: '代理软件', href: getPermalink('/clients/') },
-      ],
-    },
-    {
-      text: '新手通道',
-      links: [
-        { text: '我是新手', href: '/#beginner' },
-        { text: '我要优化', href: '/#compare' },
-        { text: '科学上网', href: '/#direction' },
-        { text: 'AI 网络环境', href: getPermalink('/ip-check/') },
-      ],
-    },
-    {
-      text: '关于',
-      links: [
-        { text: '关于本站', href: getPermalink('/about/') },
-        { text: '常见问题', href: getPermalink('/faq/') },
-        { text: '精选机场', href: '/#compare' },
-      ],
-    },
-    { text: '站内搜索', href: getPermalink('/search/') },
-    { text: '文章', href: getPermalink('/blog/') },
+    { text: '机场推荐', href: getPermalink('/airport/') },
+    { text: '客户端下载', href: getPermalink('/clients/download/') },
+    { text: '教程', href: getPermalink('/tutorials/') },
+    { text: '搜索', href: getPermalink('/search/') },
+    { text: '关于', href: getPermalink('/about/') },
   ],
   actions: [],
 };
