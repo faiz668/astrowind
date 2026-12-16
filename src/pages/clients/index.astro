@@ -5,17 +5,23 @@ import Hero from '~/components/widgets/Hero.astro';
 import Content from '~/components/widgets/Content.astro';
 import Features2 from '~/components/widgets/Features2.astro';
 import ClientCards from '~/components/clients/ClientCards.astro';
+import StructuredData from '~/components/common/StructuredData.astro';
+import { SITE } from 'astrowind:config';
 import { CLIENTS } from '~/data/clients';
+import { buildClientsItemList } from '~/utils/clients-schema';
 
 const metadata = {
-  title: '代理软件',
-  description: `按平台选代理客户端：${CLIENTS.length} 款主流客户端界面图、简介、安装包直链下载与教程，覆盖 Windows、macOS、Android、iOS 与路由器。`,
+  title: `代理软件下载与选型：Clash Verge Rev、FlClash、Shadowrocket 等 ${CLIENTS.length} 款`,
+  description: `代理软件怎么选、去哪下：${CLIENTS.length} 款主流客户端按 Windows、macOS、Android、iOS、路由器分组，Clash Verge Rev、FlClash、v2rayN、Shadowrocket 界面图、版本与官方安装包直链齐全，附站内导入订阅教程，先选对平台再下载。`,
 };
+
+const clientsSchema = buildClientsItemList(SITE?.site ?? '', '/clients/', `${CLIENTS.length} 款代理客户端`);
 ---
 
 <Layout metadata={metadata}>
+  <StructuredData slot="head" schema={clientsSchema} />
   <Hero
-    title="代理软件"
+    title="代理软件下载与选型"
     subtitle="按平台选客户端：先确认设备，再看内核与维护状态。每款附界面图、安装包直链下载和教程。"
     actions={[{ variant: 'primary', text: '去下载页', href: '/clients/download/' }]}
   />

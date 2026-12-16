@@ -9,6 +9,7 @@ import { join } from 'node:path';
 
 import { ensureBuilt } from './test-build.ts';
 import { AIRPORTS, getAirportsSortedByMonthlyValue } from '../src/data/airports.ts';
+import { CLIENTS } from '../src/data/clients.ts';
 
 const ROOT = new URL('..', import.meta.url).pathname;
 const DIST = join(ROOT, 'dist');
@@ -339,9 +340,45 @@ test('footer links the llms files so agents can discover them', () => {
   assert.ok(html.includes('href="/llms-full.txt"'), 'footer must link /llms-full.txt');
 });
 
-test('sitemap lists the blog, FAQ and method pages', () => {
+test('sitemap lists the blog, FAQ, method and both clients pages', () => {
   const sitemap = readDist('sitemap-0.xml');
-  for (const path of ['/blog/', '/faq/', '/reviews/airport-method/']) {
+  for (const path of ['/blog/', '/faq/', '/reviews/airport-method/', '/clients/', '/clients/download/']) {
     assert.ok(sitemap.includes(path), `sitemap must list ${path}`);
+  }
+});
+
+test('clients pages emit ItemList of SoftwareApplication from clients.ts, no invented price or rating', () => {
+  for (const rel of ['clients/index.html', 'clients/download/index.html']) {
+    const schemas = ldJson(readDist(rel));
+    const lists = schemas.filter((s) => s['@type'] === 'ItemList');
+    assert.equal(lists.length, 1, `${rel} must emit exactly one ItemList`);
+    const items = lists[0].itemListElement as { position: number; item: Record<string, unknown> }[];
+    assert.equal(items.length, CLIENTS.length, `${rel} ItemList must cover all clients`);
+    items.forEach((entry, i) => {
+      const c = CLIENTS[i];
+      assert.equal(entry.position, i + 1);
+      assert.equal(entry.item['@type'], 'SoftwareApplication');
+      assert.equal(entry.item.name, c.name);
+      assert.equal(entry.item.downloadUrl, c.downloads[0].url, `${c.name} downloadUrl must be the real direct link`);
+      if (c.version) assert.equal(entry.item.softwareVersion, c.version);
+      if (c.description.includes('免费开源')) {
+        assert.equal((entry.item.offers as { price: number }).price, 0, `${c.name} is free, price must be 0`);
+      } else {
+        assert.ok(!('offers' in entry.item), `${c.name} is paid, must not invent a price`);
+      }
+      assert.ok(!('aggregateRating' in entry.item), `${c.name} must not invent a rating`);
+    });
+  }
+});
+
+test('llms files list all clients with platform and version, linking the download page', () => {
+  for (const rel of ['llms.txt', 'llms-full.txt']) {
+    const txt = readDist(rel);
+    assert.ok(txt.includes('/clients/download/'), `${rel} must link the clients download page`);
+    for (const c of CLIENTS) {
+      assert.ok(txt.includes(c.name), `${rel} must list ${c.name}`);
+      assert.ok(txt.includes(c.platforms), `${rel} must list ${c.name} platforms`);
+      if (c.version) assert.ok(txt.includes(c.version), `${rel} must list ${c.name} version ${c.version}`);
+    }
   }
 });

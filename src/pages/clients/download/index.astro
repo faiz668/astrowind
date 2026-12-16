@@ -5,15 +5,25 @@ import Hero from '~/components/widgets/Hero.astro';
 import Content from '~/components/widgets/Content.astro';
 import Note from '~/components/widgets/Note.astro';
 import ClientCards from '~/components/clients/ClientCards.astro';
+import StructuredData from '~/components/common/StructuredData.astro';
+import { SITE } from 'astrowind:config';
 import { CLIENTS } from '~/data/clients';
+import { buildClientsItemList } from '~/utils/clients-schema';
 
 const metadata = {
-  title: '代理客户端下载',
-  description: `${CLIENTS.length} 款主流代理客户端安装包直链下载：Clash Verge Rev、FlClash、v2rayN、Shadowrocket 等，按平台分组，点下直接下官方安装包，附界面图与站内教程。`,
+  title: `代理客户端下载：${CLIENTS.length} 款官方安装包直链（Windows / Android / iOS）`,
+  description: `Clash Verge Rev、FlClash、Shadowrocket、v2rayNG 等 ${CLIENTS.length} 款代理客户端官方下载：Windows exe、macOS dmg、Android apk 安装包直链点下直接下，标注版本号与发布日期，iOS 走 App Store，附界面图与导入订阅教程，不用去转载站冒险。`,
 };
+
+const clientsSchema = buildClientsItemList(
+  SITE?.site ?? '',
+  '/clients/download/',
+  `${CLIENTS.length} 款代理客户端下载`
+);
 ---
 
 <Layout metadata={metadata}>
+  <StructuredData slot="head" schema={clientsSchema} />
   <Hero
     title="代理客户端下载"
     subtitle="按平台点下载按钮，直接下官方安装包，不用再去发布页里翻文件。先下对版本，再看教程导入订阅。"

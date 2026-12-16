@@ -6,6 +6,7 @@
 import { METADATA } from 'astrowind:config';
 
 import { getAirportBySlug, getAirportsSortedByMonthlyValue } from '~/data/airports';
+import { CLIENTS } from '~/data/clients';
 import { FAQ_GROUPS } from '~/data/faq';
 import { SEARCH_INDEX } from '~/data/search-index';
 import { fetchPosts } from '~/utils/blog';
@@ -28,6 +29,7 @@ const KEY_PAGE_HREFS = [
   '/reviews/airport-method/',
   '/tutorials/',
   '/clients/',
+  '/clients/download/',
   '/ip-check/',
   '/faq/',
   '/search/',
@@ -52,6 +54,15 @@ export async function buildLlmsTxt(siteBase: string): Promise<string> {
     const entry = SEARCH_INDEX.find((e) => e.href === href);
     if (!entry) continue;
     lines.push(`- [${entry.title}](${base}${entry.href}): ${entry.description}`);
+  }
+  lines.push('', `## 代理客户端下载（${CLIENTS.length} 款）`, '');
+  lines.push(
+    `选型页 [代理软件下载与选型](${base}/clients/)；安装包直链在 [代理客户端下载](${base}/clients/download/)，GitHub 款为官方安装包文件直链，iOS 经 App Store 下载。`,
+    ''
+  );
+  for (const c of CLIENTS) {
+    const ver = c.version ? `，版本 ${c.version}（${c.updated} 发布）` : '，App Store 付费下载';
+    lines.push(`- [${c.name}](${base}/clients/download/): ${c.platforms}${ver}。${c.description}`);
   }
   lines.push('', `## 使用教程（${posts.length} 篇）`, '');
   for (const post of posts) {
@@ -90,6 +101,16 @@ export async function buildLlmsFullTxt(siteBase: string): Promise<string> {
       lines.push(`- ${f.label}：${f.value}`);
     }
     lines.push(`- 详情页：${base}/reviews/airport/${a.slug}/`, '');
+  }
+
+  lines.push('## 各客户端详情', '');
+  for (const c of CLIENTS) {
+    lines.push(`### ${c.name}`, '');
+    lines.push(`- 平台：${c.platforms}`);
+    if (c.version) lines.push(`- 当前版本：${c.version}（${c.updated} 发布）`);
+    lines.push(`- 简介：${c.description}`);
+    lines.push(`- 下载页：${base}/clients/download/`);
+    lines.push(`- 教程：${base}${c.tutorialUrl}`, '');
   }
 
   lines.push('## 常见问题（全文）', '');

@@ -74,14 +74,14 @@ export const SEARCH_INDEX: SearchEntry[] = [
     keywords: '账号 FAQ 网络 解锁 指纹',
   },
   {
-    title: '代理软件',
-    description: '按平台选 Mihomo / Sing-box 客户端',
+    title: '代理软件下载与选型',
+    description: 'Clash Verge Rev、FlClash、Shadowrocket 等 14 款客户端按平台选型与下载',
     href: '/clients/',
     keywords: '代理软件 Mihomo Sing-box Clash 客户端',
   },
   {
     title: '代理客户端下载',
-    description: '各平台客户端下载入口',
+    description: '14 款代理客户端官方安装包直链，Windows / Android / iOS 分平台下载',
     href: '/clients/download/',
     keywords: '下载 Clash Verge Shadowrocket Mihomo',
   },
