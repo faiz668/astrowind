@@ -1,69 +1,26 @@
 ---
-// 真实内容页：代理软件。正文为通用选型/方法/教程内容，口径按 vpsknow 现场原文；
-// 未实测的类目明确标注“待实测”，不编造商家数据与测试结果。
+// 代理软件页：图文卡片由 src/data/clients.ts 单一数据源派生，与下载页共用。
 import Layout from '~/layouts/PageLayout.astro';
 import Hero from '~/components/widgets/Hero.astro';
 import Content from '~/components/widgets/Content.astro';
 import Features2 from '~/components/widgets/Features2.astro';
+import ClientCards from '~/components/clients/ClientCards.astro';
+import { CLIENTS } from '~/data/clients';
 
 const metadata = {
   title: '代理软件',
-  description:
-    '按平台选 Mihomo / Sing-box 客户端：先确认设备，再看内核与维护状态；同一个订阅在不同系统上的兼容性和后台限制不同。',
+  description: `按平台选代理客户端：${CLIENTS.length} 款主流客户端界面图、简介、官网下载与教程，覆盖 Windows、macOS、Android、iOS 与路由器。`,
 };
 ---
 
 <Layout metadata={metadata}>
   <Hero
     title="代理软件"
-    subtitle="按平台选 Mihomo / Sing-box 客户端。先确认设备，再看内核与维护状态。"
-    actions={[{ variant: 'primary', text: '返回首页', href: '/' }]}
+    subtitle="按平台选客户端：先确认设备，再看内核与维护状态。每款附界面图、官网下载和教程。"
+    actions={[{ variant: 'primary', text: '去下载页', href: '/clients/download/' }]}
   />
 
-  <Features2
-    tagline="按设备选"
-    title="按设备选客户端"
-    subtitle="同一个订阅在不同系统上的兼容性和后台限制不同。"
-    columns={3}
-    items={[
-      {
-        title: 'Windows',
-        description: '优先 Mihomo 生态：Clash Verge Rev 等桌面客户端更适合长期主力使用。',
-        icon: 'tabler:brand-windows',
-        href: '/clients/download/',
-      },
-      {
-        title: 'Android',
-        description: '免费开源选择更多；注意订阅格式兼容、VPN 权限和后台保活策略。',
-        icon: 'tabler:brand-android',
-        href: '/clients/download/',
-      },
-      {
-        title: 'iOS',
-        description: '先看付费方式与地区限制：既有免费开源应用，也有 Shadowrocket 等买断选择。',
-        icon: 'tabler:brand-apple',
-        href: '/clients/download/',
-      },
-      {
-        title: 'macOS',
-        description: '兼顾内核与原生体验；先确认系统版本、菜单栏体验和订阅格式支持。',
-        icon: 'tabler:brand-apple',
-        href: '/clients/download/',
-      },
-      {
-        title: 'Linux / 路由器',
-        description: '命令行与路由器场景：先确认内核与订阅格式，再看维护状态。',
-        icon: 'tabler:terminal',
-        href: '/clients/download/',
-      },
-      {
-        title: '订阅格式不兼容',
-        description: '再看转换工具：机场通常提供多种格式，根据客户端选择对应格式导入。',
-        icon: 'tabler:refresh',
-        href: '/clients/download/',
-      },
-    ]}
-  />
+  <ClientCards compact />
 
   <Content
     tagline="⚠️ 安装前的硬规则"
@@ -92,7 +49,7 @@ const metadata = {
     items={[
       {
         title: '代理客户端下载',
-        description: '各平台客户端下载入口。',
+        description: '各平台客户端官网下载入口。',
         icon: 'tabler:download',
         href: '/clients/download/',
       },
