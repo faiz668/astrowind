@@ -31,18 +31,6 @@ const { post, url } = Astro.props;
                   >{getFormattedDate(post.publishDate)}</time
                 >
                 {
-                  post.updateDate && post.updateDate.getTime() !== post.publishDate.getTime() && (
-                    <>
-                      {' '}
-                      ·{' '}
-                      <span class="inline-block">
-                        Updated{' '}
-                        <time datetime={post.updateDate.toISOString()}>{getFormattedDate(post.updateDate)}</time>
-                      </span>
-                    </>
-                  )
-                }
-                {
                   post.author && (
                     <>
                       {' '}

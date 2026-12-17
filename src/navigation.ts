@@ -61,6 +61,6 @@ export const footerData = {
   ],
   socialLinks: [{ ariaLabel: 'RSS', icon: 'tabler:rss', href: getAsset('/rss.xml') }],
   footNote: `
-    jichang.world · 内容更新于 2026-12-05。
+    jichang.world
   `,
 };

@@ -3,7 +3,6 @@ title: '隐私政策'
 layout: '~/layouts/MarkdownLayout.astro'
 ---
 
-_最后更新_：2026 年 12 月 5 日
 
 > 本政策针对本站（jichang.world 静态站）编写。本站是纯静态网站：没有账号系统、不设登录、不收用户信息表、不在服务器端收集数据。
 
