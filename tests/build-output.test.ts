@@ -221,8 +221,10 @@ test('homepage has the monthly-only filter, no annual/quarterly-only warning tag
   // 2026-12-09 Ti 定：不要"仅年付起"这几个字——警告标签已从渲染层去掉，防回潮。
   assert.ok(!html.includes('仅年付起'), 'homepage must not show the 仅年付起 warning tag');
   assert.ok(!html.includes('仅季付起'), 'homepage must not show the 仅季付起 warning tag');
-  assert.ok(html.includes('¥155/年起'), 'MESL price must still show ¥155/年起');
-  assert.ok(html.includes('折合约 ¥12.9/月'), 'MESL monthly equivalent must still show');
+  // 2026-12-17 Ti 定：首页榜单 MESL 起步价改折合月价展示，不写年付总价。
+  assert.ok(!html.includes('¥155/年起'), 'homepage ranking must not show MESL ¥155/年起');
+  assert.ok(html.includes('¥12.9/月起'), 'MESL display price must show ¥12.9/月起');
+  assert.ok(html.includes('年付折合'), 'MESL display price must note 年付折合');
   assert.ok(html.includes('第三方资料整理'), 'homepage subtitle must distinguish third-party data');
   assert.ok(html.includes('官网登录核实'), 'homepage subtitle must state the officially verified count');
 });

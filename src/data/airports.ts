@@ -73,7 +73,10 @@ export interface Airport {
   groupLabel: string;
   /** 折合月价（数值，单位元/月）：月付原价、季付÷3、年付÷12；对比区组内按它升序（见 getAirportsForCompare） */
   monthlyValue: number;
+  /** 真实起步价文案（详情页/结构化数据口径，如年付总价） */
   price: string;
+  /** 榜单/卡片起步价展示口径（可选）：如 MESL 年付折合月价；未填则用 price */
+  displayPrice?: string;
   traffic: string;
   line: string;
   description: string;
@@ -134,6 +137,7 @@ export const AIRPORTS: Airport[] = [
     groupLabel: '高端专线',
     monthlyValue: 12.92,
     price: '¥155/年起',
+    displayPrice: '¥12.9/月起',
     traffic: '50G/月',
     line: 'BGP + IPLC / IEPL 专线，10Gbps 超大带宽，170+ 原生及家宽 IP。',
     description: '高端专线：10Gbps 超大带宽与纯净家宽 IP 专家。BGP + IPLC / IEPL 专线，170+ 原生及家宽 IP。',
@@ -646,6 +650,11 @@ export function getAirportSearchEntry(airport: Airport): AirportSearchEntry {
     href: `/reviews/airport/${airport.slug}/`,
     keywords: airport.searchKeywords,
   };
+}
+
+/** 榜单/卡片起步价展示：优先 displayPrice（如 MESL 年付折合月价），否则真实起步价。 */
+export function getAirportDisplayPrice(airport: Airport): string {
+  return airport.displayPrice ?? airport.price;
 }
 
 /** 索引页卡片描述 = 对比区线路文案 + 月价后缀（仅 MESL、SSRDOG 有后缀）。 */

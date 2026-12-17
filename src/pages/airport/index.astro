@@ -7,7 +7,7 @@
 import Layout from '~/layouts/PageLayout.astro';
 import Hero from '~/components/widgets/Hero.astro';
 import Features2 from '~/components/widgets/Features2.astro';
-import { LISTED_AIRPORTS, getAirportCardDescription, type AirportGroup } from '~/data/airports';
+import { LISTED_AIRPORTS, getAirportCardDescription, getAirportDisplayPrice, type AirportGroup } from '~/data/airports';
 
 const COUNT = LISTED_AIRPORTS.length;
 
@@ -17,7 +17,7 @@ const cardsFor = (group: AirportGroup) =>
     .sort((a, b) => a.monthlyValue - b.monthlyValue)
     .map((a) => ({
       title: a.name,
-      badges: [`${a.groupLabel}机场`, a.price, a.traffic],
+      badges: [`${a.groupLabel}机场`, getAirportDisplayPrice(a), a.traffic],
       description: getAirportCardDescription(a),
       href: `/reviews/airport/${a.slug}/`,
     }));
@@ -34,7 +34,6 @@ const metadata = {
     subtitle={`全部 ${COUNT} 个机场按使用场景分组。先月付短周期验证，再对照测评与风险状态；陌生商家先月付。`}
     actions={[{ variant: 'primary', text: '返回首页', href: '/' }]}
   />
-
 
   <Features2
     tagline="顶级机场"

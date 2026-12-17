@@ -12,6 +12,7 @@ import {
   filterListed,
   getAirportBySlug,
   getAirportCardDescription,
+  getAirportDisplayPrice,
   getAirportSearchEntry,
   getAirportsForCompare,
   getAirportsSortedByMonthlyValue,
@@ -118,6 +119,10 @@ test('price and traffic copy matches the live site', () => {
   for (const a of AIRPORTS) {
     assert.deepEqual([a.price, a.traffic], want[a.slug]);
   }
+  // 榜单/卡片展示口径：MESL 改折合月价，其余用真实起步价；真实套餐价不动。
+  assert.equal(getAirportDisplayPrice(getAirportBySlug('mesl')!), '¥12.9/月起');
+  assert.equal(getAirportBySlug('mesl')?.price, '¥155/年起');
+  assert.equal(getAirportDisplayPrice(getAirportBySlug('erwan')!), '¥24.99/月起');
 });
 
 test('monthly labels match the live site; billing field still drives compare sorting', () => {

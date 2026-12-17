@@ -4,7 +4,14 @@
 // 全部取自唯一数据源 src/data/airports.ts，不再手写；计数从数据长度算。
 import Headline from '~/components/ui/Headline.astro';
 import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
-import { LISTED_AIRPORTS, getAirportsForCompare, getGroupCounts, getTop3, type Airport } from '~/data/airports';
+import {
+  LISTED_AIRPORTS,
+  getAirportDisplayPrice,
+  getAirportsForCompare,
+  getGroupCounts,
+  getTop3,
+  type Airport,
+} from '~/data/airports';
 
 // 本月 Top 4 精选：MESL、尔湾云、疾风云、扬帆云；核心优势取自各详情页“核心亮点”。
 const TOP3 = getTop3();
@@ -35,9 +42,13 @@ const AIRPORT_COUNT = LISTED_AIRPORTS.length;
             </a>
           </h3>
           <p class="mt-2 text-2xl font-bold whitespace-nowrap text-heading lg:text-xl xl:text-2xl">
-            {a.price} <span class="text-base font-semibold text-muted">/ {a.traffic}</span>
+            {getAirportDisplayPrice(a)} <span class="text-base font-semibold text-muted">/ {a.traffic}</span>
           </p>
-          {a.monthly && <p class="mt-1 text-sm font-semibold text-amber-600 dark:text-amber-400">{a.monthly}</p>}
+          {a.displayPrice ? (
+            <p class="mt-1 text-sm font-semibold text-amber-600 dark:text-amber-400">年付折合</p>
+          ) : (
+            a.monthly && <p class="mt-1 text-sm font-semibold text-amber-600 dark:text-amber-400">{a.monthly}</p>
+          )}
           <p class="mt-2 flex-1 text-[15px] leading-relaxed text-muted">{advantage}</p>
           <div class="mt-4 flex flex-col gap-2">
             <a
@@ -114,14 +125,14 @@ const AIRPORT_COUNT = LISTED_AIRPORTS.length;
                 {a.groupLabel}
               </span>
               <span class="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-700 dark:bg-slate-800 dark:text-slate-200">
-                {a.price}
+                {getAirportDisplayPrice(a)}
               </span>
               <span class="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-700 dark:bg-slate-800 dark:text-slate-200">
                 {a.traffic}
               </span>
-              {a.monthly && (
+              {(a.displayPrice || a.monthly) && (
                 <span class="rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-semibold text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-200">
-                  {a.monthly}
+                  {a.displayPrice ? '年付折合' : a.monthly}
                 </span>
               )}
             </div>
@@ -181,8 +192,8 @@ const AIRPORT_COUNT = LISTED_AIRPORTS.length;
               </td>
               <td class="py-3 pr-4 whitespace-nowrap text-muted">{a.groupLabel}</td>
               <td class="py-3 pr-4 font-semibold whitespace-nowrap">
-                {a.price}
-                {a.monthly ? `（${a.monthly}）` : ''}
+                {getAirportDisplayPrice(a)}
+                {a.displayPrice ? '（年付折合）' : a.monthly ? `（${a.monthly}）` : ''}
               </td>
               <td class="py-3 pr-4 whitespace-nowrap">{a.traffic}</td>
               <td class="py-3 pr-4 text-muted">{a.line}</td>
@@ -206,9 +217,7 @@ const AIRPORT_COUNT = LISTED_AIRPORTS.length;
     </table>
   </div>
 
-  <p class="mt-6 text-sm text-muted">
-    本站只收录稳定高质量机场，不推荐低价低质量机场。
-  </p>
+  <p class="mt-6 text-sm text-muted">本站只收录稳定高质量机场，不推荐低价低质量机场。</p>
 </WidgetWrapper>
 
 <style>

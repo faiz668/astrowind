@@ -12,6 +12,7 @@ import favIconSvg from '~/assets/favicons/favicon.svg';
 import {
   LISTED_AIRPORTS,
   getAirportBySlug,
+  getAirportDisplayPrice,
   getAirportsSortedByMonthlyValue,
   getSourceCounts,
   getTop3,
@@ -222,11 +223,11 @@ const structuredData = [
                       i < TOP.length ? 'text-xl' : 'text-lg',
                     ]}
                   >
-                    {a.price}
+                    {getAirportDisplayPrice(a)}
                   </span>
                   <span class="mt-1 block text-xs text-muted">
                     {a.traffic}
-                    {a.monthly ? ` · ${a.monthly}` : ''}
+                    {a.displayPrice ? ' · 年付折合' : a.monthly ? ` · ${a.monthly}` : ''}
                   </span>
                 </td>
                 <td class="hidden max-w-xs py-5 pr-4 align-top text-sm leading-relaxed text-muted md:table-cell">
@@ -256,9 +257,7 @@ const structuredData = [
         </tbody>
       </table>
     </div>
-    <p class="mt-5 text-sm text-muted">
-      本站只收录稳定高质量机场，不推荐低价低质量机场。
-    </p>
+    <p class="mt-5 text-sm text-muted">本站只收录稳定高质量机场，不推荐低价低质量机场。</p>
   </section>
 
   <!-- 客户端直链条 ******************* -->
@@ -310,7 +309,9 @@ const structuredData = [
     </div>
     <ul class="mt-4 divide-y divide-slate-100 dark:divide-slate-800/70">
       <li class="py-4">
-        <a href="/tutorials/choose-route/" class="font-semibold text-heading hover:text-primary">科学上网怎么选路线 <span aria-hidden="true" class="text-primary">→</span></a>
+        <a href="/tutorials/choose-route/" class="font-semibold text-heading hover:text-primary"
+          >科学上网怎么选路线 <span aria-hidden="true" class="text-primary">→</span></a
+        >
         <span class="ml-2 text-sm text-muted">买机场、下客户端还是自建，先分清</span>
       </li>
       <li class="py-4">
@@ -320,11 +321,15 @@ const structuredData = [
         <span class="ml-2 text-sm text-muted">iOS 下小火箭前先备好</span>
       </li>
       <li class="py-4">
-        <a href="/article/flclash-tutorial/" class="font-semibold text-heading hover:text-primary">FlClash 导入订阅 <span aria-hidden="true" class="text-primary">→</span></a>
+        <a href="/article/flclash-tutorial/" class="font-semibold text-heading hover:text-primary"
+          >FlClash 导入订阅 <span aria-hidden="true" class="text-primary">→</span></a
+        >
         <span class="ml-2 text-sm text-muted">导入没网多半卡在订阅格式</span>
       </li>
       <li class="py-4">
-        <a href="/article/protocols/" class="font-semibold text-heading hover:text-primary">协议怎么选 <span aria-hidden="true" class="text-primary">→</span></a>
+        <a href="/article/protocols/" class="font-semibold text-heading hover:text-primary"
+          >协议怎么选 <span aria-hidden="true" class="text-primary">→</span></a
+        >
         <span class="ml-2 text-sm text-muted">Reality、Hysteria2、TUIC 区别</span>
       </li>
     </ul>
