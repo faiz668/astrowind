@@ -387,3 +387,29 @@ test('llms files list all clients with platform and version, linking the downloa
     }
   }
 });
+
+test('choose-route page emits Article and BreadcrumbList JSON-LD, no FAQPage or invented rating', () => {
+  const html = readDist('tutorials/choose-route/index.html');
+  const schemas = ldJson(html);
+  const article = schemas.find((s) => s['@type'] === 'Article');
+  const breadcrumb = schemas.find((s) => s['@type'] === 'BreadcrumbList');
+  assert.ok(article, 'choose-route must emit Article JSON-LD');
+  assert.ok(breadcrumb, 'choose-route must emit BreadcrumbList JSON-LD');
+  assert.ok(!schemas.some((s) => s['@type'] === 'FAQPage'), 'choose-route must not emit FAQPage JSON-LD');
+  assert.equal(article.headline, '科学上网怎么选路线：买机场、自建还是免费节点');
+  assert.ok(String(article.description).includes('买机场订阅'));
+  assert.ok(String(article.description).includes('自建 VPS'));
+  assert.ok(String(article.description).includes('免费节点'));
+  assert.ok(!('aggregateRating' in article), 'Article must not invent a rating');
+  const items = breadcrumb.itemListElement as { position: number; name: string; item: string }[];
+  assert.deepEqual(
+    items.map((item) => [item.position, item.name]),
+    [
+      [1, '首页'],
+      [2, '教程'],
+      [3, '科学上网怎么选路线'],
+    ]
+  );
+  assert.ok(items[2].item.endsWith('/tutorials/choose-route/'));
+  assert.match(html, /<meta[^>]+content="[^"]*买机场订阅[^"]*自建 VPS[^"]*免费节点[^"]*"[^>]+name="description"/);
+});
