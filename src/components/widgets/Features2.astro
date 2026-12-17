@@ -38,6 +38,7 @@ const cardClass =
           return (
             <Card
               href={href}
+              {...(href?.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
               class:list={[
                 cardClass,
                 href &&
