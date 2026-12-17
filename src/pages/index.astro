@@ -11,7 +11,6 @@ import { SITE, METADATA, I18N } from 'astrowind:config';
 import favIconSvg from '~/assets/favicons/favicon.svg';
 import {
   LISTED_AIRPORTS,
-  getAirportBySlug,
   getAirportDisplayPrice,
   getAirportsSortedByMonthlyValue,
   getSourceCounts,
@@ -24,13 +23,6 @@ const SOURCE_COUNTS = getSourceCounts();
 const OFFICIAL_COUNT = SOURCE_COUNTS.official;
 // 月付最低价（支持月付的上架机场里取最低折合月价）：扬帆云下架时自动顺延到下一家。
 const MIN_MONTHLY = Math.min(...LISTED_AIRPORTS.filter((a) => !a.billing).map((a) => a.monthlyValue));
-// 官网登录核实的机场名（顺序沿用现行文案，下架自动去掉）。
-const OFFICIAL_NAMES = ['erwan', 'jifeng', 'mesl', 'yangfan']
-  .map((slug) => getAirportBySlug(slug))
-  .filter((a) => a?.listed && a.detail.source === 'official')
-  .map((a) => a!.name)
-  .join('、');
-
 // 榜单顺序：Top 精选打头（带 pick 角标），其余按折合月价升序。
 const TOP = getTop3();
 const TOP_SLUGS = new Set(TOP.map((t) => t.airport.slug));
@@ -108,11 +100,6 @@ const structuredData = [
     <h1 class="mt-5 text-4xl leading-tight font-semibold tracking-tight text-balance text-heading md:text-6xl">
       2026 精选 <span class="text-primary">{AIRPORT_COUNT} 家稳定机场</span>推荐
     </h1>
-    <p class="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-muted md:text-lg">
-      2026.12 核对价格与套餐：{OFFICIAL_NAMES}官网登录核实，其余 {SOURCE_COUNTS.thirdParty} 家第三方资料整理。月付 {
-        MIN_MONTHLY
-      } 元起，先月付试水，别一上来年付。
-    </p>
     <form action="/search/" method="get" class="mx-auto mt-8 flex max-w-xl items-center gap-2">
       <label class="sr-only" for="home-search">站内搜索</label>
       <input
