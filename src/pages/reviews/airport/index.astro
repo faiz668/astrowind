@@ -1,7 +1,6 @@
 ---
 // 机场测评索引：/reviews/airport/ —— 全部机场，按使用场景分组，点进去是实测详情页。
-// 分组按 vpsknow.com/airport-recommendations 的场景分组；免费试用组
-// 在本站收录机场中均无已核实条目，如实留空说明，不编造。
+// 分组按 vpsknow.com/airport-recommendations 的场景分组。
 import Layout from '~/layouts/PageLayout.astro';
 import Hero from '~/components/widgets/Hero.astro';
 import Features2 from '~/components/widgets/Features2.astro';
@@ -22,29 +21,18 @@ const cardsFor = (group: AirportGroup) =>
 
 const metadata = {
   title: '机场测评',
-  description: `全部 ${COUNT} 个机场价格与线路核对，按使用场景分组：免费试用、顶级、性价比均衡、高端专线。`,
+  description: `全部 ${COUNT} 个机场价格与线路核对，按使用场景分组：顶级、性价比均衡、高端专线。`,
 };
 ---
 
 <Layout metadata={metadata}>
   <Hero
     title="机场测评"
-    subtitle={`全部 ${COUNT} 个机场价格与线路核对，按使用场景分组。先试用或月付，再对照详情与风险状态。`}
+    subtitle={`全部 ${COUNT} 个机场价格与线路核对，按使用场景分组。先月付短周期验证，再对照详情与风险状态。`}
     actions={[{ variant: 'primary', text: '返回首页', href: '/' }]}
   />
 
-  <Features2
-    title="免费试用专区"
-    subtitle="适合谁：完全不了解哪家适合自己的新用户。典型用途：先白嫖体验，验证晚高峰速度和流媒体是否能用，满意再订阅。"
-    columns={3}
-    items={[
-      {
-        title: '暂无已核实免费试用',
-        description: `本站收录的 ${COUNT} 家机场均未核实免费试用套餐，不要轻信“免费试用”宣传。建议先月付短周期验证，满意再续费。`,
-        icon: 'tabler:info-circle',
-      },
-    ]}
-  />
+  <p class="mx-auto max-w-3xl px-4 text-center text-sm text-muted">本站只收录稳定高质量机场，不推荐低价低质量机场。先月付短周期验证，满意再续费。</p>
 
   <Features2
     title="顶级机场"

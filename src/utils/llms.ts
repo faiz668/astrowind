@@ -44,6 +44,7 @@ export async function buildLlmsTxt(siteBase: string): Promise<string> {
   lines.push('# jichang.world', '');
   lines.push(`> ${METADATA?.description || ''}`, '');
   lines.push(`## 机场推荐（${airports.length} 家，按折合月价升序）`, '');
+  lines.push('本站只收录稳定高质量机场，不推荐低价低质量机场。', '');
   for (const a of airports) {
     lines.push(
       `- [${a.name}](${base}/reviews/airport/${a.slug}/): ${a.groupLabel}，${a.price}，${a.traffic}。${a.line}`

@@ -1,10 +1,9 @@
 ---
 // 真实内容页：机场推荐。正文为通用选型/方法/教程内容，口径按 vpsknow 现场原文；
 // 未实测的类目明确标注“待实测”，不编造商家数据与测试结果。
-// 分组按 vpsknow.com/airport-recommendations 的场景分组：免费试用 / 顶级 /
+// 分组按 vpsknow.com/airport-recommendations 的场景分组：顶级 /
 // 性价比均衡 / 高端专线。分组依据只用各机场详情页已有的价格、流量、
-// 线路信息；本站收录机场均未核实免费试用，该组如实留空说明，
-// 不编造。梯队信息不再作分组标题。
+// 线路信息。梯队信息不再作分组标题。
 import Layout from '~/layouts/PageLayout.astro';
 import Hero from '~/components/widgets/Hero.astro';
 import Features2 from '~/components/widgets/Features2.astro';
@@ -25,30 +24,17 @@ const cardsFor = (group: AirportGroup) =>
 
 const metadata = {
   title: '机场推荐',
-  description: `科学上网订阅推荐：全部 ${COUNT} 个机场按使用场景分组——免费试用、顶级、性价比均衡、高端专线。`,
+  description: `科学上网订阅推荐：全部 ${COUNT} 个机场按使用场景分组——顶级、性价比均衡、高端专线。`,
 };
 ---
 
 <Layout metadata={metadata}>
   <Hero
     title="机场推荐"
-    subtitle={`全部 ${COUNT} 个机场按使用场景分组。先试用或月付，再对照测评与风险状态；陌生商家先月付。`}
+    subtitle={`全部 ${COUNT} 个机场按使用场景分组。先月付短周期验证，再对照测评与风险状态；陌生商家先月付。`}
     actions={[{ variant: 'primary', text: '返回首页', href: '/' }]}
   />
 
-  <Features2
-    tagline="免费试用专区"
-    title="免费试用专区"
-    subtitle="适合谁：完全不了解哪家适合自己的新用户。典型用途：先白嫖体验，验证晚高峰速度和流媒体是否能用，满意再订阅。小提示：重点测试晚上 9–11 点的速度，白天速度好不代表晚高峰稳定。"
-    columns={3}
-    items={[
-      {
-        title: '暂无已核实免费试用',
-        description: `本站收录的 ${COUNT} 家机场均未核实免费试用套餐，不要轻信“免费试用”宣传。建议先月付短周期验证，满意再续费。`,
-        icon: 'tabler:info-circle',
-      },
-    ]}
-  />
 
   <Features2
     tagline="顶级机场"
