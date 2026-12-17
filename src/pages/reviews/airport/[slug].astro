@@ -82,7 +82,7 @@ const reviewSchema = {
       priceCurrency: 'CNY',
       price: airport.offer.price,
       availability: 'https://schema.org/InStock',
-      description: `${airport.price}（${airport.traffic}）`,
+      description: `${airport.displayPrice ?? airport.price}${airport.displayPrice ? '（年付折合）' : ''}（${airport.traffic}）`,
       // 数字订阅：无实物物流、付款后在线开通，运费 0、处理与运输均为 0 天。
       shippingDetails: {
         '@type': 'OfferShippingDetails',
