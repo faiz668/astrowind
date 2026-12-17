@@ -5,6 +5,8 @@
 import Layout from '~/layouts/PageLayout.astro';
 import Hero from '~/components/widgets/Hero.astro';
 import Features2 from '~/components/widgets/Features2.astro';
+import { LISTED_AIRPORTS } from '~/data/airports';
+import { CLIENTS } from '~/data/clients';
 
 const metadata = {
   title: '科学上网怎么选路线：买机场、自建还是免费节点',
@@ -176,10 +178,15 @@ const rows = [
     subtitle="从这里继续。"
     columns={3}
     items={[
-      { title: '机场推荐', description: '7 家精选，价格与核实状态标明。', icon: 'tabler:rocket', href: '/airport/' },
+      {
+        title: '机场推荐',
+        description: `${LISTED_AIRPORTS.length} 家精选，价格与核实状态标明。`,
+        icon: 'tabler:rocket',
+        href: '/airport/',
+      },
       {
         title: '客户端下载',
-        description: '14 款官方安装包直链。',
+        description: `${CLIENTS.length} 款官方安装包直链。`,
         icon: 'tabler:download',
         href: '/clients/download/',
       },
