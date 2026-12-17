@@ -2,8 +2,8 @@
 // 真实内容页：机场推荐。正文为通用选型/方法/教程内容，口径按 vpsknow 现场原文；
 // 未实测的类目明确标注“待实测”，不编造商家数据与测试结果。
 // 分组按 vpsknow.com/airport-recommendations 的场景分组：免费试用 / 顶级 /
-// 性价比均衡 / 高端专线 / 按量计费。分组依据只用各机场详情页已有的价格、流量、
-// 线路信息；本站收录机场均未核实免费试用与按量/一次性流量包，两组如实留空说明，
+// 性价比均衡 / 高端专线。分组依据只用各机场详情页已有的价格、流量、
+// 线路信息；本站收录机场均未核实免费试用，该组如实留空说明，
 // 不编造。梯队信息不再作分组标题。
 import Layout from '~/layouts/PageLayout.astro';
 import Hero from '~/components/widgets/Hero.astro';
@@ -25,7 +25,7 @@ const cardsFor = (group: AirportGroup) =>
 
 const metadata = {
   title: '机场推荐',
-  description: `科学上网订阅推荐：全部 ${COUNT} 个机场按使用场景分组——免费试用、顶级、性价比均衡、高端专线、按量计费。`,
+  description: `科学上网订阅推荐：全部 ${COUNT} 个机场按使用场景分组——免费试用、顶级、性价比均衡、高端专线。`,
 };
 ---
 
@@ -71,19 +71,6 @@ const metadata = {
     subtitle="适合谁：日常主力用户 / 流媒体观影党 / 对稳定性有要求但预算适中。典型用途：长期主力机场，Netflix / Disney+ / TikTok 流媒体，晚高峰不卡顿。小提示：先核对套餐流量与倍率，优先月付验证常用地区。"
     columns={3}
     items={cardsFor('balanced')}
-  />
-  <Features2
-    tagline="按量计费机场"
-    title="按量计费机场"
-    subtitle="适合谁：偶尔出差 / 需要备用机场 / 主力已有但担心断线的用户。典型用途：一次性或按量购买流量，需要时启用，适合作为主力机场的补充。小提示：先核对套餐有效期：有些流量长期有效，也有一次性套餐仅限一年，不能把一次性购买等同于永久有效。"
-    columns={3}
-    items={[
-      {
-        title: '暂无已核实按量套餐',
-        description: `本站收录的 ${COUNT} 家机场均为周期订阅，未核实按量或一次性流量包。如需备用小流量，建议先月付短周期验证。`,
-        icon: 'tabler:info-circle',
-      },
-    ]}
   />
 
   <Features2
