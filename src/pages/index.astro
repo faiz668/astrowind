@@ -238,15 +238,15 @@ const structuredData = [
                       href={a.officialUrl}
                       target="_blank"
                       rel="sponsored noopener noreferrer"
-                      class="rounded-full bg-primary px-4 py-1.5 text-sm font-semibold text-white transition hover:opacity-90"
+                      class="rounded-full bg-primary px-4 py-1.5 text-sm font-semibold text-white transition hover:opacity-90 active:scale-95"
                     >
-                      官网直达
+                      官网直达 →
                     </a>
                     <a
                       href={`/reviews/airport/${a.slug}/`}
-                      class="rounded-full border border-slate-200 px-4 py-1.5 text-sm font-medium text-muted transition hover:border-primary hover:text-primary dark:border-slate-700"
+                      class="rounded-full border border-slate-200 px-4 py-1.5 text-sm font-medium text-muted transition hover:border-primary hover:text-primary active:scale-95 dark:border-slate-700"
                     >
-                      详情
+                      详情 →
                     </a>
                   </div>
                 </td>
@@ -289,9 +289,9 @@ const structuredData = [
               href={c.downloads[0].url}
               target="_blank"
               rel="noopener noreferrer"
-              class="rounded-full border border-slate-200 px-4 py-1.5 text-sm font-medium text-muted transition hover:border-primary hover:text-primary dark:border-slate-700"
+              class="rounded-full bg-primary px-4 py-1.5 text-sm font-semibold text-white transition hover:opacity-90 active:scale-95"
             >
-              {c.downloads[0].label} 下载
+              {c.downloads[0].label} 下载 ↓
             </a>
           </li>
         ))
@@ -310,21 +310,21 @@ const structuredData = [
     </div>
     <ul class="mt-4 divide-y divide-slate-100 dark:divide-slate-800/70">
       <li class="py-4">
-        <a href="/tutorials/choose-route/" class="font-semibold text-heading hover:text-primary">科学上网怎么选路线</a>
+        <a href="/tutorials/choose-route/" class="font-semibold text-heading hover:text-primary">科学上网怎么选路线 <span aria-hidden="true" class="text-primary">→</span></a>
         <span class="ml-2 text-sm text-muted">买机场、下客户端还是自建，先分清</span>
       </li>
       <li class="py-4">
         <a href="/article/how-to-register-us-apple-id/" class="font-semibold text-heading hover:text-primary">
-          美区 Apple ID 注册
+          美区 Apple ID 注册 <span aria-hidden="true" class="text-primary">→</span>
         </a>
         <span class="ml-2 text-sm text-muted">iOS 下小火箭前先备好</span>
       </li>
       <li class="py-4">
-        <a href="/article/flclash-tutorial/" class="font-semibold text-heading hover:text-primary">FlClash 导入订阅</a>
+        <a href="/article/flclash-tutorial/" class="font-semibold text-heading hover:text-primary">FlClash 导入订阅 <span aria-hidden="true" class="text-primary">→</span></a>
         <span class="ml-2 text-sm text-muted">导入没网多半卡在订阅格式</span>
       </li>
       <li class="py-4">
-        <a href="/article/protocols/" class="font-semibold text-heading hover:text-primary">协议怎么选</a>
+        <a href="/article/protocols/" class="font-semibold text-heading hover:text-primary">协议怎么选 <span aria-hidden="true" class="text-primary">→</span></a>
         <span class="ml-2 text-sm text-muted">Reality、Hysteria2、TUIC 区别</span>
       </li>
     </ul>
