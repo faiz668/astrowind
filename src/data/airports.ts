@@ -209,9 +209,9 @@ export const AIRPORTS: Airport[] = [
     price: '¥24.99/月起',
     traffic: '100GB',
     line: 'IPLC 专线 + 隧道中转，原生住宅 IP，支持月付。',
-    description: '性价比均衡：月付试水与原生住宅 IP。IPLC 专线 + 隧道中转，原生住宅 IP。',
+    description: '性价比均衡：支持月付，原生住宅 IP。IPLC 专线 + 隧道中转，原生住宅 IP。',
     metaDescription:
-      '尔湾云机场测评：¥24.99/月起（100GB），IPLC 专线 + 隧道中转，原生住宅 IP，支持月付试水，约 95 个节点覆盖 8 个地区。支付宝、微信、余额支付；2026.12 官网登录核实，退款条款官网查不到；套餐基础–旗舰 Max，最高 1200GB，另有独享定制美国住宅 IP ¥200/月。价格以官网为准。',
+      '尔湾云机场测评：¥24.99/月起（100GB），IPLC 专线 + 隧道中转，原生住宅 IP，支持月付，约 95 个节点覆盖 8 个地区。支付宝、微信、余额支付；2026.12 官网登录核实，退款条款官网查不到；套餐基础–旗舰 Max，最高 1200GB，另有独享定制美国住宅 IP ¥200/月。价格以官网为准。',
     facts: [
       { label: '起步资费', value: '¥24.99/月（100GB）' },
       { label: '物理线路', value: 'IPLC 专线 + 隧道中转' },
@@ -223,7 +223,7 @@ export const AIRPORTS: Airport[] = [
       { slug: 'mesl', blurb: '高端专线：¥155/年 50G/月，10Gbps 超大带宽。' },
       { slug: 'yangfan', blurb: '性价比均衡：¥19.99/月 100GB，月付门槛全站最低。' },
     ],
-    top3: { pick: '原生住宅 IP 首选', advantage: '原生住宅 IP，支持月付试水。' },
+    top3: { pick: '原生住宅 IP 首选', advantage: '原生住宅 IP，支持月付。' },
     searchDescription: '¥24.99/月 100GB，IPLC + 隧道中转',
     searchKeywords: '尔湾 24.99 100GB IPLC',
     plans: [
@@ -257,7 +257,7 @@ export const AIRPORTS: Airport[] = [
       protocols:
         '节点名含 VLESS、V2Ray、anytls、hy2；订阅支持 Clash、SingBox、Surge、Shadowrocket、Stash、Quantumult X、V2RayN、Surfboard；官方 UniClash 客户端（站点代码 erwan）；Trojan、Shadowsocks 未见明确标注。',
       nodes: '约 95 个，8 个地区（香港、台湾、新加坡、日本、法国、美国、韩国、马来西亚）。',
-      fit: '想要原生住宅 IP、日常看视频办公兼顾、愿意月付试水的用户。',
+      fit: '想要原生住宅 IP、日常看视频办公兼顾、偏好月付的用户。',
       source: 'official',
     },
     offer: { price: 24.99, period: '月' },

@@ -193,7 +193,7 @@ test('top4 is mesl, erwan, jifeng, yangfan in order with the live pick labels', 
     top3.map((t) => t.advantage),
     [
       '10Gbps 超大带宽，170+ 原生及家宽 IP。',
-      '原生住宅 IP，支持月付试水。',
+      '原生住宅 IP，支持月付。',
       '全节点 1.0x 透明倍率，每日签到领流量。',
       '¥19.99/月 100GB，全站月付门槛最低。',
     ]
