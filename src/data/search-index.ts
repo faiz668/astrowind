@@ -50,10 +50,10 @@ export const SEARCH_INDEX: SearchEntry[] = [
     keywords: '教程 客户端 Hiddify NekoBox Quantumult X Shadowrocket V2RayNG Clash 新手',
   },
   {
-    title: '科学上网怎么选路线',
-    description: '先分清买机场、下客户端还是自建，再按需求选',
+    title: '科学上网怎么选路线：买机场、自建还是免费节点',
+    description: '三条路对比成本、难度、稳定性与风险，新手默认先月付机场验证',
     href: '/tutorials/choose-route/',
-    keywords: '科学上网 路线 机场 客户端 自建',
+    keywords: '科学上网 路线 买机场 自建 VPS 免费节点 新手 怎么选',
   },
   {
     title: '稳定 AI 网络环境',

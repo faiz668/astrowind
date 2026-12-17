@@ -27,6 +27,7 @@ const KEY_PAGE_HREFS = [
   '/reviews/airport/',
   '/reviews/airport-method/',
   '/tutorials/',
+  '/tutorials/choose-route/',
   '/clients/',
   '/clients/download/',
   '/ip-check/',

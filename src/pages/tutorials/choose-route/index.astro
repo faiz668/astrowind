@@ -1,80 +1,189 @@
 ---
-// 真实内容页：科学上网怎么选路线。正文为通用选型/方法/教程内容，口径按 vpsknow 现场原文；
-// 未实测的类目明确标注“待实测”，不编造商家数据与测试结果。
+// 科学上网怎么选路线：买机场 vs 自建 vs 免费节点，调研后干货版。
+// 成本口径：机场用本站在架价格带；自建用公开主流 VPS 挂牌价区间（2026 年公开比价）；
+// 免费节点风险为公开实测共识。不推荐低价低质量与免费节点，与站立场一致。
 import Layout from '~/layouts/PageLayout.astro';
 import Hero from '~/components/widgets/Hero.astro';
-import Content from '~/components/widgets/Content.astro';
 import Features2 from '~/components/widgets/Features2.astro';
 
 const metadata = {
-  title: '科学上网怎么选路线',
-  description: '先分清买机场、下客户端还是自建，再按需求选路线。三条路没有绝对好坏，只有适不适合你。',
+  title: '科学上网怎么选路线：买机场、自建还是免费节点',
+  description:
+    '新手先分清三条路：买机场订阅、自建 VPS、免费节点。对比成本、上手难度、稳定性和风险，给出默认路线：先月付机场验证，再下客户端导入订阅。',
 };
+
+const rows = [
+  ['月成本', '约 ¥13–100，看线路档位', '普通线路约 ¥15–40，优化线路 ¥80 起', '0 元，拿隐私和稳定性换'],
+  ['上手难度', '低，付款拿订阅链接，导入即用', '高，要会 Linux、域名、证书、部署维护', '低，复制节点就能连'],
+  ['稳定性', '多节点可切换，晚高峰有专线保障', '单点，IP 被封或机器故障就断', '差，晚高峰丢包严重，几天就失效'],
+  ['主要风险', '选错商家、跑路，年付押注风险', 'IP 被封换 IP、维护时间、线路普通', '流量被看、页面被篡改、账号风控'],
+  ['适合谁', '绝大多数人，尤其新手', '想学技术、要固定出口 IP 的人', '只适合临时应急查资料'],
+];
 ---
 
 <Layout metadata={metadata}>
   <Hero
     title="科学上网怎么选路线"
-    subtitle="先分清买机场、下客户端还是自建。三条路没有绝对好坏，只有适不适合你。"
-    actions={[{ variant: 'primary', text: '返回首页', href: '/' }]}
+    subtitle="买机场、自建、免费节点，三条路先分清。结论先行：新手默认买机场月付验证，别一上来就自建，更别长期用免费节点。"
+    actions={[{ variant: 'primary', text: '看机场榜单 →', href: '/airport/' }]}
   />
 
-  <Content
-    tagline="三条路"
-    title="三条路对比"
-    subtitle="先看你要解决什么，再选路。"
-    items={[
-      {
-        title: '买机场（订阅）',
-        description:
-          '付费后拿到订阅链接，导入客户端即用。适合不想折腾、要稳定省心的人；选之前先看试用与月付，见《机场推荐》。',
-        icon: 'tabler:rocket',
-        callToAction: { text: '机场推荐 →', href: '/airport/' },
-      },
-      {
-        title: '下客户端',
-        description:
-          '先确认设备，再选客户端：Windows 优先 Mihomo 生态，安卓免费开源多，iOS 看付费方式与地区限制。订阅格式与协议要匹配。',
-        icon: 'tabler:apps',
-        callToAction: { text: '代理软件 →', href: '/clients/' },
-      },
-      {
-        title: '自建',
-        description:
-          '自己买服务器搭节点：自由度最高，但要自己负责维护、安全与线路优化；免费节点只适合学习，不放重要业务。',
-        icon: 'tabler:server',
-      },
-    ]}
-  />
+  <section class="mx-auto max-w-5xl px-4 pb-4">
+    <img
+      src="/images/choose-route/three-routes.webp"
+      alt="三条路线示意：买机场、自建、免费节点"
+      class="w-full rounded-2xl"
+      loading="lazy"
+    />
+  </section>
 
-  <Content
-    tagline="选路口诀"
-    title="怎么决策"
-    subtitle="三句话。"
-    items={[
-      { title: '要省心', description: '买机场 + 现成客户端，先月付试用。', icon: 'tabler:star' },
-      { title: '要控制', description: '自建，但先确认自己能负责维护与安全。', icon: 'tabler:tool' },
-      {
-        title: '不确定',
-        description: '先买一个月机场试用，摸过再决定。',
-        icon: 'tabler:help',
-      },
-    ]}
-  />
+  <section class="mx-auto max-w-5xl px-4 py-10">
+    <h2 class="text-2xl font-semibold tracking-tight md:text-3xl">三条路一张表看清</h2>
+    <p class="mt-3 text-muted">
+      自建成本为公开主流 VPS 挂牌价区间：普通国际线路月均约 ¥15–40，CN2 GIA 等优化线路 ¥80 起，还没算域名、换 IP
+      和维护时间。
+    </p>
+    <div class="mt-6 overflow-x-auto">
+      <table class="w-full min-w-[640px] border-collapse text-left text-sm md:text-base">
+        <caption class="sr-only">买机场、自建、免费节点对比</caption>
+        <thead>
+          <tr class="border-b border-gray-200 dark:border-gray-700">
+            <th scope="col" class="py-3 pr-4 font-semibold">对比项</th>
+            <th scope="col" class="py-3 pr-4 font-semibold">买机场</th>
+            <th scope="col" class="py-3 pr-4 font-semibold">自建</th>
+            <th scope="col" class="py-3 font-semibold">免费节点</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            rows.map((r) => (
+              <tr class="border-b border-gray-100 dark:border-gray-800">
+                <th scope="row" class="py-3 pr-4 font-medium">
+                  {r[0]}
+                </th>
+                <td class="py-3 pr-4">{r[1]}</td>
+                <td class="py-3 pr-4">{r[2]}</td>
+                <td class="py-3">{r[3]}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-5xl space-y-10 px-4 py-10">
+    <div>
+      <h2 class="text-2xl font-semibold tracking-tight md:text-3xl">买机场：花钱买省心</h2>
+      <p class="mt-3 leading-relaxed text-muted">
+        机场就是别人搭好的节点合集，你付费拿到一条订阅链接，导入客户端就能用。好处是多节点可切换、晚高峰有专线、坏了有人修。坑在选商家：低价大流量多是超售，晚高峰卡成
+        PPT；年付看着便宜，商家跑路就全亏。
+      </p>
+      <p class="mt-3 leading-relaxed text-muted">
+        正确走法：先月付一家，用一周看晚高峰和常用地区，稳了再考虑长周期。本站只收录稳定高质量机场，不推荐低价低质量机场。先看
+        <a class="text-primary underline" href="/airport/">机场榜单</a>，每家价格和核实状态都标明了。
+      </p>
+    </div>
+    <div>
+      <h2 class="text-2xl font-semibold tracking-tight md:text-3xl">自建：省的是钱，费的是时间</h2>
+      <p class="mt-3 leading-relaxed text-muted">
+        自建是自己买一台海外服务器（VPS）搭节点。账面便宜：普通线路年付机器月均十几到几十块。但便宜机器线路普通，晚高峰延迟高；想要优化线路，价格直接上到每月八九十，比机场还贵。
+      </p>
+      <p class="mt-3 leading-relaxed text-muted">
+        真正的成本在后面：IP 被封要换 IP
+        重装，证书到期要续，系统要更新，断了没人修只有你自己。公开成本测算显示，普通用量下自建并不比机场省钱，算上维护时间更不划算。自建的价值是学技术和完全可控，不是省钱。新手想练手可以，但别拿它当唯一主力。
+      </p>
+    </div>
+    <div>
+      <h2 class="text-2xl font-semibold tracking-tight md:text-3xl">免费节点：免费的最贵</h2>
+      <p class="mt-3 leading-relaxed text-muted">
+        网上分享的免费节点，来源不明，生命周期以天计，晚高峰基本连不上。更要命的是安全：你的流量全经过陌生人的服务器，未加密内容能被看、页面能被插入广告，IP
+        被滥用还会让你频繁撞验证码、账号被风控。
+      </p>
+      <p class="mt-3 leading-relaxed text-muted">
+        临时查个资料应急可以，登录邮箱、支付、重要账号绝对不要走免费节点。长期用，省下的十几块不值得拿账号安全换。
+      </p>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-5xl px-4 py-10">
+    <h2 class="text-2xl font-semibold tracking-tight md:text-3xl">你该选哪条</h2>
+    <ul class="mt-5 space-y-3 leading-relaxed">
+      <li><strong>只想稳定上网、看视频、用 AI 工具</strong> → 买机场，月付先行。</li>
+      <li><strong>会 Linux、想学技术、需要固定出口 IP</strong> → 自建，但同时留一个机场做备份。</li>
+      <li><strong>临时应急查个资料</strong> → 免费节点凑合，不登重要账号。</li>
+      <li><strong>完全没概念</strong> → 别纠结，走下面默认路线，半小时能上网。</li>
+    </ul>
+    <img
+      src="/images/choose-route/three-steps.webp"
+      alt="新手默认路线三步：选机场、下客户端、导入订阅"
+      class="mt-8 w-full rounded-2xl"
+      loading="lazy"
+    />
+    <ol class="mt-6 space-y-3 leading-relaxed">
+      <li>
+        <strong>第一步选机场</strong>：在<a class="text-primary underline" href="/airport/">榜单</a
+        >里挑一家，先买一个月，晚高峰实测再决定续不续。
+      </li>
+      <li>
+        <strong>第二步下客户端</strong>：按设备去<a class="text-primary underline" href="/clients/download/"
+          >客户端下载页</a
+        >拿官方安装包直链，Windows 和安卓免费开源，iOS 用 Shadowrocket。
+      </li>
+      <li>
+        <strong>第三步导入订阅</strong>：把机场给的订阅链接粘进客户端，选个延迟低的节点打开开关。不会导入看<a
+          class="text-primary underline"
+          href="/tutorials/">教程</a
+        >，每款客户端都有图文。
+      </li>
+    </ol>
+  </section>
+
+  <section class="mx-auto max-w-5xl px-4 py-10">
+    <h2 class="text-2xl font-semibold tracking-tight md:text-3xl">常见问题</h2>
+    <div class="mt-5 space-y-5 leading-relaxed">
+      <div>
+        <h3 class="font-semibold">自建是不是更省钱？</h3>
+        <p class="mt-1 text-muted">
+          普通用量不是。便宜 VPS 线路差，优化线路比机场贵，再算换 IP
+          和维护时间，自建省钱的场景很窄。它适合学技术，不适合图便宜。
+        </p>
+      </div>
+      <div>
+        <h3 class="font-semibold">第一次买机场，月付还是年付？</h3>
+        <p class="mt-1 text-muted">
+          月付。先验证晚高峰和你常用地区，稳了再转长周期。年付省的那点钱，不值得押商家跑路的风险。
+        </p>
+      </div>
+      <div>
+        <h3 class="font-semibold">免费节点能长期用吗？</h3>
+        <p class="mt-1 text-muted">不能。失效快、晚高峰瘫痪，还有隐私和账号风控风险。应急查资料可以，长期用请付费。</p>
+      </div>
+      <div>
+        <h3 class="font-semibold">买了机场还要买客户端吗？</h3>
+        <p class="mt-1 text-muted">
+          Windows、安卓、macOS 都有免费开源客户端；iOS 的 Shadowrocket 等是买断制，美区账号购买。下载入口在<a
+            class="text-primary underline"
+            href="/clients/download/">客户端下载页</a
+          >。
+        </p>
+      </div>
+    </div>
+  </section>
 
   <Features2
     title="相关入口"
-    subtitle="从这里继续找对应的分类、测评或教程。"
+    subtitle="从这里继续。"
     columns={3}
     items={[
-      { title: '机场推荐', description: '科学上网订阅推荐。', icon: 'tabler:rocket', href: '/airport/' },
-      { title: '代理软件', description: '按平台选客户端。', icon: 'tabler:apps', href: '/clients/' },
+      { title: '机场推荐', description: '7 家精选，价格与核实状态标明。', icon: 'tabler:rocket', href: '/airport/' },
       {
-        title: '账号网络 FAQ',
-        description: '账号与网络相关的常见问题。',
-        icon: 'tabler:messages',
-        href: '/tutorials/account-network-faq/',
+        title: '客户端下载',
+        description: '14 款官方安装包直链。',
+        icon: 'tabler:download',
+        href: '/clients/download/',
       },
+      { title: '教程', description: '导入订阅、故障排查图文。', icon: 'tabler:book', href: '/tutorials/' },
     ]}
   />
 </Layout>
