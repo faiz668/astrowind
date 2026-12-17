@@ -38,7 +38,7 @@ tags:
 
 ## 预算没到顶级档：高端档两家
 
-**MESL** ¥155/年起，50G/月，BGP + IPLC / IEPL 专线，10Gbps 带宽，170+ 原生及家宽 IP。只用 AI、流量不大的人够用，图的是稳和 IP 干净。[MESL 详情](/reviews/airport/mesl/) · [去 MESL 注册](https://dash.makemesl.com/#/register?code=qNIhSDbI)
+**MESL** ¥12.9/月起（年付折合，50G/月），BGP + IPLC / IEPL 专线，10Gbps 带宽，170+ 原生及家宽 IP。只用 AI、流量不大的人够用，图的是稳和 IP 干净。[MESL 详情](/reviews/airport/mesl/) · [去 MESL 注册](https://dash.makemesl.com/#/register?code=qNIhSDbI)
 
 **SSRDOG** ¥105/季起，150GB/月，深港 IEPL 专线，最高 500Mbps，AnyTLS 协议。季付起步，想先月付试水的别选它。[SSRDOG 详情](/reviews/airport/ssrdog/) · [去 SSRDOG 注册](https://st2.hosbb.com/#/register?code=gbLC6Z1R)
 

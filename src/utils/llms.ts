@@ -5,7 +5,7 @@
 // llms 文件只链详情页，不泄露邀请码。
 import { METADATA } from 'astrowind:config';
 
-import { getAirportBySlug, getAirportsSortedByMonthlyValue } from '~/data/airports';
+import { getAirportBySlug, getAirportDisplayPrice, getAirportsSortedByMonthlyValue } from '~/data/airports';
 import { CLIENTS } from '~/data/clients';
 import { FAQ_GROUPS } from '~/data/faq';
 import { SEARCH_INDEX } from '~/data/search-index';
@@ -46,7 +46,7 @@ export async function buildLlmsTxt(siteBase: string): Promise<string> {
   lines.push('本站只收录稳定高质量机场，不推荐低价低质量机场。', '');
   for (const a of airports) {
     lines.push(
-      `- [${a.name}](${base}/reviews/airport/${a.slug}/): ${a.groupLabel}，${a.price}，${a.traffic}。${a.line}`
+      `- [${a.name}](${base}/reviews/airport/${a.slug}/): ${a.groupLabel}，${getAirportDisplayPrice(a)}${a.displayPrice ? '（年付折合）' : ''}，${a.traffic}。${a.line}`
     );
   }
   lines.push('', '## 重要页面', '');

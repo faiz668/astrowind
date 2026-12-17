@@ -8,7 +8,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { ensureBuilt } from './test-build.ts';
-import { AIRPORTS, getAirportsSortedByMonthlyValue } from '../src/data/airports.ts';
+import { AIRPORTS, getAirportDisplayPrice, getAirportsSortedByMonthlyValue } from '../src/data/airports.ts';
 import { CLIENTS } from '../src/data/clients.ts';
 
 const ROOT = new URL('..', import.meta.url).pathname;
@@ -61,11 +61,16 @@ test('llms.txt exists and lists all 7 airports with price, traffic and group', (
   assert.ok(txt.includes('jichang.world'), 'llms.txt must name the site');
   for (const a of AIRPORTS) {
     assert.ok(txt.includes(a.name), `llms.txt must list ${a.name}`);
-    assert.ok(txt.includes(a.price), `llms.txt must list ${a.name} price ${a.price}`);
+    assert.ok(
+      txt.includes(getAirportDisplayPrice(a)),
+      `llms.txt must list ${a.name} display price ${getAirportDisplayPrice(a)}`
+    );
     assert.ok(txt.includes(a.traffic), `llms.txt must list ${a.name} traffic ${a.traffic}`);
     assert.ok(txt.includes(a.groupLabel), `llms.txt must list ${a.name} group ${a.groupLabel}`);
     assert.ok(txt.includes(`/reviews/airport/${a.slug}/`), `llms.txt must link ${a.name} detail page`);
   }
+  assert.ok(!txt.includes('¥155/年起'), 'llms.txt must not show MESL ¥155/年起');
+  assert.ok(txt.includes('¥12.9/月起（年付折合）'), 'llms.txt must show MESL ¥12.9/月起（年付折合）');
   assert.ok(txt.includes('/reviews/airport-method/'), 'llms.txt must link the method page');
   assert.ok(txt.includes('官网核对信息，非自建测速'), 'llms.txt must state the method');
   assert.ok(txt.includes('/llms-full.txt'), 'llms.txt must point to the full version');
