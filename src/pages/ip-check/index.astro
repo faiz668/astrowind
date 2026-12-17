@@ -1,6 +1,5 @@
 ---
-// IP 工具箱：对标 vpsknow /ip-check 的 7 类工具 + 检测前硬规则。
-// 本页不显示任何 IP：不查出口公网 IP，不做 WebRTC 本地 IP 检测；只做工具入口聚合。
+// IP 工具箱：Ti 指定 6 个工具站，按用途分组。只做入口聚合，本页不查出口 IP。
 import Layout from '~/layouts/PageLayout.astro';
 import Hero from '~/components/widgets/Hero.astro';
 import Features2 from '~/components/widgets/Features2.astro';
@@ -8,7 +7,7 @@ import Note from '~/components/widgets/Note.astro';
 
 const metadata = {
   title: 'IP 工具箱',
-  description: 'IP 查询、欺诈检测、BGP 分析、DNS 泄露测试：按需查风险、路由与泄露。',
+  description: 'IP 综合检测、纯净度与欺诈分、DNS / WebRTC 泄漏、网络质量与路由追踪：6 个常用工具站，按用途分组。',
 };
 ---
 
@@ -16,7 +15,7 @@ const metadata = {
   <Hero
     tagline="IP & 网络工具箱"
     title="IP 工具箱"
-    subtitle="按需查风险、查路由还是查泄露。工具分 7 类：极简查询、深度定位、BGP 分析、欺诈检测、隐私 / DNS、网络连通、公网暴露。"
+    subtitle="6 个工具站按用途分组：综合检测、纯净度风控、泄漏检测、网络质量。代理前后各测一次，对比结果。"
   />
 
   <Note
@@ -26,52 +25,53 @@ const metadata = {
   />
 
   <Features2
-    title="7 类工具入口"
-    subtitle="站内只做轻量自测；深度检测跳转到对应公开工具站（外部链接，点开即对方站点）。"
+    title="综合 IP 查询与环境检测"
+    subtitle="先看出口 IP、地区、运营商、ASN 与匿名度，判断节点环境干不干净。"
     columns={3}
     items={[
       {
-        title: '🚀 极简 IP 查询',
-        description:
-          '打开即看 IP、地区、运营商和 ASN。新手第一步。Ping0.cc（综合展示 IP 类型与风控值）／ip.sb／ipinfo.io。',
+        title: 'ip.skk.moe',
+        description: '综合 IP 查询与环境检测：IPv4 / IPv6 出口、地区、运营商、ASN 与多出口分流，界面干净。',
         icon: 'tabler:eye',
-        href: 'https://ping0.cc/',
+        href: 'https://ip.skk.moe',
       },
       {
-        title: '🌍 深度定位',
-        description: 'IP 归属、ASN、机房 / 住宅 / ISP 类型交叉核对。ipinfo.io／ip.sb。',
+        title: 'IPCheck.ing',
+        description: '开源综合检测：IP 归属、泄漏、IP 质量与测速一站查完。',
         icon: 'tabler:world',
-        href: 'https://ipinfo.io/',
+        href: 'https://ipcheck.ing',
       },
       {
-        title: '📡 BGP 分析',
-        description: '怀疑线路绕路时看 BGP、MTR 和回程。bgp.tools／bgp.he.net。',
-        icon: 'tabler:route',
-        href: 'https://bgp.tools/',
-      },
-      {
-        title: '🛡️ 欺诈检测',
-        description: '欺诈分与黑名单：机房 IP、住宅 IP、历史滥用记录要分开判断。Scamalytics／AbuseIPDB。',
+        title: 'whoer.net',
+        description: '匿名度与环境检测：伪装度评分、DNS / WebRTC 泄漏、时区语言是否对得上。',
         icon: 'tabler:shield-check',
-        href: 'https://scamalytics.com/',
+        href: 'https://whoer.net',
       },
+    ]}
+  />
+
+  <Features2
+    title="纯净度、泄漏与网络质量"
+    subtitle="风控分、真实 IP 泄漏、线路质量分开查，不要混成一个结论。"
+    columns={3}
+    items={[
       {
-        title: '🕵️ 隐私 / DNS',
-        description: 'DNS 泄露、WebRTC 与 IPv6 泄露单独查。dnsleaktest.com／browserleaks.com。',
-        icon: 'tabler:lock',
-        href: 'https://dnsleaktest.com/',
-      },
-      {
-        title: '⚡ 网络连通',
-        description: 'Ping / MTR / TCP 定位网络哪里断了。ping.pe（多地 Ping / MTR）。',
-        icon: 'tabler:bolt',
-        href: 'https://ping.pe/',
-      },
-      {
-        title: '🧰 测速与解锁',
-        description: '晚高峰复测速度与流媒体 / AI 解锁。nPerf 测速；解锁情况以各机场详情页为准。',
+        title: 'ping0.cc',
+        description: 'IP 纯净度、风控与欺诈分：机房 / 住宅类型与历史滥用记录一起看。',
         icon: 'tabler:gauge',
-        href: '/reviews/airport/',
+        href: 'https://ping0.cc',
+      },
+      {
+        title: 'BrowserLeaks',
+        description: '泄漏检测必测：DNS、WebRTC、IPv6、Canvas 与字体指纹，防真实 IP 暴露。',
+        icon: 'tabler:lock',
+        href: 'https://browserleaks.com',
+      },
+      {
+        title: '17ce.com',
+        description: '网络质量与路由追踪：多地 Ping、路由与回程，定位晚高峰卡在哪一段。',
+        icon: 'tabler:route',
+        href: 'https://www.17ce.com',
       },
     ]}
   />
