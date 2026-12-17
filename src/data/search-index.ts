@@ -26,12 +26,6 @@ export const SEARCH_INDEX: SearchEntry[] = [
     keywords: '机场 梯子 科学上网 订阅 专线 IEPL IPLC',
   },
   {
-    title: '测评中心',
-    description: '推荐页负责缩小选择，测评页负责核对证据',
-    href: '/reviews/',
-    keywords: '测评 实测 证据 机场',
-  },
-  {
     title: '机场测评',
     description: `全部 ${AIRPORT_COUNT} 个机场价格与线路核对，按使用场景分组`,
     href: '/reviews/airport/',
@@ -116,12 +110,6 @@ export const SEARCH_INDEX: SearchEntry[] = [
     keywords: '隐私 Cookie 统计',
   },
   { title: '服务条款', description: '使用本站内容与链接前先读的条款', href: '/terms/', keywords: '条款 服务 责任' },
-  {
-    title: '联盟披露',
-    description: '本站链接里哪些可能含佣金、佣金影不影响排序',
-    href: '/affiliate/',
-    keywords: '联盟 佣金 Affiliate 披露',
-  },
   { title: '站内搜索', description: '搜本站全部页面：推荐、测评、教程、工具', href: '/search/', keywords: '搜索 查找' },
   // 机场条目：从数据文件派生（标题/描述/链接/关键词与旧版逐字一致，顺序不变）。
   ...AIRPORT_SEARCH_ORDER.flatMap((slug) => {

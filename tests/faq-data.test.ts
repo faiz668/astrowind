@@ -5,14 +5,14 @@ import assert from 'node:assert/strict';
 
 import { FAQ_GROUPS } from '../src/data/faq.ts';
 
-test('FAQ data holds 2 groups and 7 questions', () => {
+test('FAQ data holds 2 groups and 6 questions', () => {
   assert.equal(FAQ_GROUPS.length, 2);
   assert.deepEqual(
     FAQ_GROUPS.map((g) => g.id),
     ['airport', 'site']
   );
   const total = FAQ_GROUPS.reduce((n, g) => n + g.items.length, 0);
-  assert.equal(total, 7);
+  assert.equal(total, 6);
 });
 
 test('every FAQ item has a title and a non-empty description', () => {
@@ -32,7 +32,6 @@ test('FAQ questions match the live page wording', () => {
     '客户端怎么选？',
     'IP 检测应该查什么？',
     '本站内容免费吗？',
-    '推荐链接里有佣金吗？',
     '测评结论是怎么来的？',
   ]);
 });

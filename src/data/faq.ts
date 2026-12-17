@@ -57,12 +57,6 @@ export const FAQ_GROUPS: FaqGroup[] = [
         icon: 'tabler:star',
       },
       {
-        title: '推荐链接里有佣金吗？',
-        description:
-          '部分推荐链接可能含联盟佣金，佣金不增加你的任何额外费用，也不影响推荐排序。完整说明见 <a class="text-primary underline" href="/affiliate/">联盟披露</a>。',
-        icon: 'tabler:currency-dollar',
-      },
-      {
         title: '测评结论是怎么来的？',
         description:
           '官网直达链接逐个打开核对过目标地址与邀请码；核对口径与边界见 <a class="text-primary underline" href="/reviews/airport-method/">机场核对方法</a>。',

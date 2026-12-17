@@ -151,6 +151,26 @@
       "destination": "/tutorials/",
       "source": "/article/31/",
       "statusCode": 301
+    },
+    {
+      "destination": "/about/",
+      "source": "/affiliate",
+      "statusCode": 301
+    },
+    {
+      "destination": "/about/",
+      "source": "/affiliate/",
+      "statusCode": 301
+    },
+    {
+      "destination": "/airport/",
+      "source": "/reviews",
+      "statusCode": 301
+    },
+    {
+      "destination": "/airport/",
+      "source": "/reviews/",
+      "statusCode": 301
     }
   ],
   "trailingSlash": true

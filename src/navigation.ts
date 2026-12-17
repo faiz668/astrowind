@@ -18,7 +18,6 @@ export const footerData = {
     {
       title: '热门资源导航',
       links: [
-        { text: '机场测评中心', href: getPermalink('/reviews/') },
         { text: '稳定机场推荐', href: getPermalink('/airport/') },
         { text: '代理软件 / 客户端下载', href: getPermalink('/clients/download/') },
         { text: 'IP 查询 / 工具箱', href: getPermalink('/ip-check/') },
@@ -30,7 +29,6 @@ export const footerData = {
       title: '💎 核心推荐',
       links: [
         { text: '稳定机场推荐', href: getPermalink('/airport/') },
-        { text: '测评中心', href: getPermalink('/reviews/') },
         { text: '机场选路教程', href: getPermalink('/tutorials/choose-route/') },
       ],
     },
@@ -39,7 +37,6 @@ export const footerData = {
       links: [
         { text: 'IP 工具箱', href: getPermalink('/ip-check/') },
         { text: '代理软件', href: getPermalink('/clients/') },
-        { text: '测评中心', href: getPermalink('/reviews/') },
         { text: '使用教程', href: getPermalink('/tutorials/') },
         // AI 摘要文件：agent-readiness 要求发现文件必须从已读页面链过去，
         // 否则没有代理会去猜路径。getAsset 不补尾斜杠（getPermalink 会补成 /llms.txt/）。
@@ -55,13 +52,11 @@ export const footerData = {
         { text: '常见问题', href: getPermalink('/faq/') },
         { text: '隐私政策', href: getPermalink('/privacy/') },
         { text: '服务条款', href: getPermalink('/terms/') },
-        { text: '联盟披露', href: getPermalink('/affiliate/') },
       ],
     },
   ],
   secondaryLinks: [
     { text: '返回首页', href: getPermalink('/') },
-    { text: '测评中心', href: getPermalink('/reviews/') },
     { text: '站内搜索', href: getPermalink('/search/') },
   ],
   socialLinks: [{ ariaLabel: 'RSS', icon: 'tabler:rss', href: getAsset('/rss.xml') }],

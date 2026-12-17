@@ -90,12 +90,12 @@ test('llms-full.txt exists and adds per-airport facts and the full FAQ', () => {
       assert.ok(txt.includes(f.value), `llms-full.txt must include ${a.name} fact ${f.value}`);
     }
   }
-  // FAQ 页只发一份 FAQPage（7 问全量合并）；问题总数 7 个。
+  // FAQ 页只发一份 FAQPage（6 问全量合并）；问题总数 7 个。
   const faqHtml = readDist('faq/index.html');
   const faqPages = ldJson(faqHtml).filter((s) => s['@type'] === 'FAQPage');
   assert.equal(faqPages.length, 1, 'FAQ page must emit exactly one FAQPage block');
   const questions = faqPages.flatMap((f) => (f.mainEntity as { name: string }[]).map((e) => e.name));
-  assert.equal(questions.length, 7, 'FAQPage blocks must hold 7 questions in total');
+  assert.equal(questions.length, 6, 'FAQPage blocks must hold 6 questions in total');
   for (const q of questions) {
     assert.ok(txt.includes(q), `llms-full.txt must include FAQ question ${q}`);
   }
@@ -105,11 +105,11 @@ test('llms-full.txt exists and adds per-airport facts and the full FAQ', () => {
 test('FAQ page emits exactly one FAQPage JSON-LD matching the visible Q&A', () => {
   const html = readDist('faq/index.html');
   const schemas = ldJson(html);
-  // FAQPage 只发一份（Google 每页只认 1 个）；7 问全量合并。
+  // FAQPage 只发一份（Google 每页只认 1 个）；6 问全量合并。
   const faqPages = schemas.filter((s) => s['@type'] === 'FAQPage');
   assert.equal(faqPages.length, 1, 'FAQ page must emit exactly one FAQPage block');
   const entities = faqPages.flatMap((f) => f.mainEntity as { name: string; acceptedAnswer: { text: string } }[]);
-  assert.equal(entities.length, 7, 'FAQPage must have 7 questions in total');
+  assert.equal(entities.length, 6, 'FAQPage must have 6 questions in total');
   const visible = stripTags(html);
   for (const e of entities) {
     assert.ok(visible.includes(e.name), `FAQ question ${e.name} must be visible on the page`);
