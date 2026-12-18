@@ -37,6 +37,8 @@ Shadowrocket 是 iOS 上常用的代理客户端，付费下载，一次配置�
 
 订阅链接从机场用户中心复制，在小火箭里点加号选添加订阅，粘贴后点完成，节点就进来了。
 
+> 还没有订阅？iOS 常用这三家：[MESL ¥12.9/月起（年付折合）](/reviews/airport/mesl/)家宽 IP、解锁 Netflix 4K 与 ChatGPT Plus；[尔湾云 ¥24.99/月起](/reviews/airport/erwan/)原生住宅 IP、支持月付；[扬帆云 ¥19.99/月起](/reviews/airport/yangfan/)月付门槛最低。先月付验证晚高峰，再决定续不续。按用途选看[场景页](/scenes/)。
+
 步骤：
 
 1. 登录机场用户中心，复制订阅链接。以[尔湾云](/reviews/airport/erwan/)为例，在用户中心找到订阅链接并复制；[疾风云](/reviews/airport/jifeng/)、[MESL](/reviews/airport/mesl/)和[TAG](/reviews/airport/tag/)也是同样的位置。

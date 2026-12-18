@@ -3,6 +3,7 @@
 // 新增页面后把对应条目加进来即可；不要把后台地址写进索引。
 // 机场条目不再手写：从唯一数据源 src/data/airports.ts 派生（顺序按原文件保留）。
 import { AIRPORT_SEARCH_ORDER, LISTED_AIRPORTS, getAirportBySlug, getAirportSearchEntry } from './airports';
+import { SCENES } from './scenes';
 
 const AIRPORT_COUNT = LISTED_AIRPORTS.length;
 export interface SearchEntry {
@@ -111,6 +112,19 @@ export const SEARCH_INDEX: SearchEntry[] = [
   },
   { title: '服务条款', description: '使用本站内容与链接前先读的条款', href: '/terms/', keywords: '条款 服务 责任' },
   { title: '站内搜索', description: '搜本站全部页面：推荐、测评、教程、工具', href: '/search/', keywords: '搜索 查找' },
+  // 场景页条目：从 scenes.ts 派生，新增场景自动进搜索索引与 llms 全站页面。
+  {
+    title: '按场景选机场',
+    description: 'ChatGPT、Netflix、月付、便宜、晚高峰五场景选机场',
+    href: '/scenes/',
+    keywords: '场景 ChatGPT Netflix 月付 便宜 晚高峰 机场推荐',
+  },
+  ...SCENES.map((s) => ({
+    title: s.title,
+    description: s.description,
+    href: `/scenes/${s.slug}/`,
+    keywords: `${s.title} 机场 推荐`,
+  })),
   // 机场条目：从数据文件派生（标题/描述/链接/关键词与旧版逐字一致，顺序不变）。
   ...AIRPORT_SEARCH_ORDER.flatMap((slug) => {
     const airport = getAirportBySlug(slug);

@@ -37,6 +37,8 @@ V2RayNG 是安卓上的免费 V2Ray 客户端，支持 VMess、VLESS 等协议�
 
 订阅链接从机场用户中心复制，在 V2RayNG 里添加订阅、点更新，节点列表就出来了。
 
+> 还没有订阅？安卓常用这三家：[扬帆云 ¥19.99/月起](/reviews/airport/yangfan/)月付门槛最低；[疾风云 ¥24.99/月起](/reviews/airport/jifeng/)全节点 1.0x 透明倍率、7 天无理由退款；[MESL ¥12.9/月起（年付折合）](/reviews/airport/mesl/)家宽 IP、解锁 ChatGPT Plus。先月付验证晚高峰。按用途选看[场景页](/scenes/)。
+
 步骤：
 
 1. 登录机场用户中心，复制 V2Ray 订阅链接。以[尔湾云](/reviews/airport/erwan/)为例，在用户中心找到订阅链接并复制；[MESL](/reviews/airport/mesl/)和[疾风云](/reviews/airport/jifeng/)也是同样的位置。

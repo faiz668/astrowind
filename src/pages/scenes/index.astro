@@ -1,0 +1,55 @@
+---
+// 场景索引：5 个购买意图场景入口，家数从 scenes 过滤派生。
+import Layout from '~/layouts/PageLayout.astro';
+import StructuredData from '~/components/common/StructuredData.astro';
+import { SCENES, getSceneAirports } from '~/data/scenes';
+import { getCanonical } from '~/utils/permalinks';
+
+const metadata = {
+  title: '按场景选机场：ChatGPT、Netflix、月付、便宜、晚高峰',
+  description:
+    '按用途选机场：ChatGPT/Claude 解锁、Netflix 流媒体、月付、便宜、晚高峰不卡，五个场景逐家带起步价与筛选依据。',
+};
+
+const pageUrl = String(getCanonical('/scenes/'));
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: '按场景选机场',
+  url: pageUrl,
+  numberOfItems: SCENES.length,
+  itemListElement: SCENES.map((s, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: s.title,
+    url: String(getCanonical(`/scenes/${s.slug}/`)),
+  })),
+};
+---
+
+<Layout metadata={metadata}>
+  <StructuredData slot="head" schema={schema} />
+  <section class="mx-auto max-w-5xl px-5 pt-14 pb-20 md:pt-20">
+    <h1 class="text-3xl leading-tight font-semibold tracking-tight text-heading md:text-5xl">按场景选机场</h1>
+    <p class="mt-5 max-w-3xl leading-relaxed text-muted">
+      先想清主要拿来干什么，再看对应场景的榜单。每页写明筛选依据，只列符合条件的机场，价格与核实状态逐家标注。
+    </p>
+    <ul class="mt-8 divide-y divide-slate-100 border-t border-slate-200 dark:divide-slate-800/70 dark:border-slate-800">
+      {
+        SCENES.map((s) => (
+          <li class="py-5">
+            <a href={`/scenes/${s.slug}/`} class="text-lg font-semibold text-heading hover:text-primary">
+              {s.title}{' '}
+              <span aria-hidden="true" class="text-primary">
+                →
+              </span>
+            </a>
+            <p class="mt-1 text-sm text-muted">
+              {getSceneAirports(s).length} 家入选。{s.lead}
+            </p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</Layout>

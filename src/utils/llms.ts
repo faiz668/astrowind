@@ -24,6 +24,12 @@ const cleanBase = (siteBase: string): string => siteBase.replace(/\/+$/, '');
 const KEY_PAGE_HREFS = [
   '/',
   '/airport/',
+  '/scenes/',
+  '/scenes/chatgpt-claude/',
+  '/scenes/netflix/',
+  '/scenes/monthly/',
+  '/scenes/cheap/',
+  '/scenes/peak-hours/',
   '/reviews/airport/',
   '/reviews/airport-method/',
   '/tutorials/',

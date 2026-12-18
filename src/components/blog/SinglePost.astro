@@ -5,6 +5,7 @@ import Image from '~/components/common/Image.astro';
 import PostTags from '~/components/blog/Tags.astro';
 import SocialShare from '~/components/common/SocialShare.astro';
 import TableOfContents from '~/components/blog/TableOfContents.astro';
+import AirportCta from '~/components/AirportCta.astro';
 
 import { getFormattedDate } from '~/utils/utils';
 
@@ -90,6 +91,7 @@ const { post, url } = Astro.props;
           >
             <slot />
           </div>
+          <AirportCta slug={post.slug} title={post.title} tags={post.tags?.map((t) => t.title)} />
           <div class="mt-8 flex justify-between flex-col sm:flex-row">
             <PostTags tags={post.tags} class="mr-5 rtl:mr-0 rtl:ml-5" />
             <SocialShare

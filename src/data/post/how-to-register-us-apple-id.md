@@ -223,4 +223,4 @@ tags:
 > [!NOTE]{icon="🎉"} **美区账号注册成功后，下一步建议**
 >
 > 1. **下载推荐客户端**：前往美区 App Store 搜索下载 [Shadowrocket (小火箭)](/article/how-to-use-shadowrocket/)、[Stash](/article/stash-tutorial/) 或 [Quantumult X](/article/quantumult-x-tutorial/)，区别看[全平台客户端指南](/article/clients/)；
-> 1. **选机场**：参考[精选机场测评](/reviews/airport/)，按预算和用途挑一家，把订阅导入客户端即可。
+> 1. **选机场**：[MESL ¥12.9/月起（年付折合）](/reviews/airport/mesl/)家宽 IP、解锁 Netflix 4K；[尔湾云 ¥24.99/月起](/reviews/airport/erwan/)原生住宅 IP、支持月付；[扬帆云 ¥19.99/月起](/reviews/airport/yangfan/)月付门槛最低。挑一家把订阅导入客户端即可，按用途选看[场景页](/scenes/)。
