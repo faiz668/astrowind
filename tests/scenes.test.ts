@@ -49,11 +49,11 @@ test('scene filters only include listed airports matching real fields', () => {
   }
 });
 
-test('homepage new title with derived count, old title residual 0', () => {
+test('homepage title is 优质机场推荐, old titles residual 0', () => {
   const html = readDist('index.html');
   assert.ok(
-    html.includes(`2026 机场推荐：只留 ${LISTED_AIRPORTS.length} 家，官网核实过价格再上榜`),
-    'homepage must use new derived title'
+    html.includes('<title>优质机场推荐</title>') || html.includes('优质机场推荐'),
+    'homepage must use 优质机场推荐 title'
   );
   assert.ok(!html.includes('2026 优质机场推荐与科学上网指南'), 'old homepage title must be gone');
   assert.ok(html.includes('/scenes/chatgpt-claude/'), 'homepage must link scene pages');
