@@ -1,6 +1,6 @@
 ---
 publishDate: 2026-12-07T00:00:00Z
-updateDate: 2026-12-14T00:00:00Z
+updateDate: 2026-12-20T00:00:00Z
 title: 'OpenClash 教程 2026：OpenWrt 安装、订阅导入与分流规则设置'
 excerpt: 'OpenClash 教程：OpenWrt 路由器装好插件，全家设备走代理。分步讲安装、订阅导入、节点选择、Fake-IP 与 Redir-Host 区别、分流规则配置，含订阅更新失败、开启后断网、内核下载失败的排查办法。'
 category: 'tutorials'
@@ -141,6 +141,17 @@ OpenClash 和 [PassWall2](/article/passwall2-tutorial/) 都是 OpenWrt 路由器
 - **网络不通**：先确认路由器本身能上网，再点更新配置。
 
 如果上面都排除了还是失败，换个订阅格式再试，或者去机场官网看订阅链接有没有更换。
+
+## 路由器配机场要注意什么？
+
+全家流量都过路由器，套餐流量和节点倍率要算够，自动更新必须开。
+
+- **流量消耗翻倍算**：电视、手机、电脑全走节点，4K 视频一小时几个 GB。选套餐时流量往大选，节点倍率 2.0x 的用 1GB 扣 2GB，日常优先 1.0x 节点。
+- **订阅自动更新**：机场换节点后不更新就是全家断网，订阅和规则集都开每天自动拉一次。
+- **按设备分流**：电视固定走解锁流媒体的地区节点，电脑走美国节点用 AI 工具，国内盒子用访问控制排除。场景选法看 [Netflix 机场推荐](/scenes/netflix/)和 [ChatGPT / Claude 机场推荐](/scenes/chatgpt-claude/)。
+- **晚高峰**：全家同时用，专线机场明显稳，公网中转晚上容易全家一起卡。按档位看[晚高峰不卡场景页](/scenes/peak-hours/)。
+
+只是一两台手机要用，不用折腾路由器：iPhone 看 [Shadowrocket 小火箭教程](/article/how-to-use-shadowrocket/)，安卓看 [V2RayNG 教程](/article/how-to-use-v2rayng/)，安装包在[客户端下载页](/clients/download/)。
 
 ## 常见问题
 
