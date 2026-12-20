@@ -252,7 +252,7 @@ const structuredData = [
   <section class="mx-auto max-w-5xl px-5 pb-16 md:pb-20">
     <div class="border-t border-slate-200 pt-10 dark:border-slate-800">
       <h2 class="text-2xl font-semibold tracking-tight text-heading md:text-3xl">按场景选机场</h2>
-      <p class="mt-2 text-sm text-muted">用途不同，选法不同。每页只列符合条件的，筛选依据写明。</p>
+      <p class="mt-2 text-sm text-muted">你拿它干什么，就按哪种选法挑。每页只列符合条件的，为什么选这几家都写明了。</p>
     </div>
     <ul class="mt-4 divide-y divide-slate-100 dark:divide-slate-800/70">
       {
@@ -279,63 +279,72 @@ const structuredData = [
         <div>
           <h3 class="font-semibold text-heading">先看线路，再看价格</h3>
           <p class="mt-2 text-sm leading-relaxed text-muted">
-            机场分三档：公网中转便宜、晚高峰容易卡；专线（IEPL/IPLC）贵一点，晚高峰稳；家宽和原生 IP
-            解决的是解锁和风控，ChatGPT、Netflix 认这个。只刷网页聊天，均衡档够用；晚上看 4K、打游戏、用 AI
-            工具，往专线和原生 IP 选。价格差一倍，差的多半是线路，不是流量。
+            一句话：贵的那部分钱，买的是晚上不卡。机场分三档。便宜的是公网中转，走的是公共大路，晚上八九点大家都上网，就容易堵。贵一点的是专线（IEPL/IPLC，就是商家自己拉的专用通道），不跟别人挤，晚高峰也稳。再往上是家宽和原生
+            IP，意思是这个地址看起来像普通家庭宽带，不像机房，ChatGPT、Netflix
+            就认这个，不容易把你拦下来。只刷网页聊聊天，便宜档够用；晚上看 4K、打游戏、用 AI 工具，就往专线和原生 IP
+            选。两家价格差一倍，差的多半是这条路，不是流量多少。
           </p>
         </div>
         <div>
           <h3 class="font-semibold text-heading">流量和倍率要一起算</h3>
           <p class="mt-2 text-sm leading-relaxed text-muted">
-            标称 100GB 不等于能用 100GB：节点倍率 2.0x，用 1GB 扣 2GB。选之前看倍率透不透明，1.0x
-            的最省心。日常聊天刷网页一个月几十 GB 够了，天天看视频再往大流量套餐选，别为用不完的流量多付钱。
+            一句话：写着 100GB，不一定真能用满 100GB。有些节点带倍率，就是扣流量时翻倍算：标着 2.0x 的节点，你用
+            1GB，它扣你 2GB，好比打车遇到高峰加价。买之前先看倍率写没写清楚，1.0x
+            的用多少扣多少，最省心。平时聊天刷网页，一个月几十 GB
+            就够了；天天看视频，再选大流量的。别为用不完的流量多花钱。
           </p>
         </div>
         <div>
           <h3 class="font-semibold text-heading">计费周期决定风险</h3>
           <p class="mt-2 text-sm leading-relaxed text-muted">
-            支持月付的商家，跑路损失最多一个月；只卖季付年付的，折合月价再低也要掂量。本站榜单能筛「仅看支持月付」，月付{
+            一句话：一次交的钱越少，商家跑路你亏得越少。能月付的，跑路最多亏一个月；只卖季付、年付的，哪怕折算下来每月很便宜，也要想清楚再交。本站榜单能筛「仅看支持月付」，月付{
               ' '
             }
-            {MIN_MONTHLY} 元起。MESL ¥12.9/月起是年付折合价，适合已经验证过、打算长期用的人，不适合第一次试水。
+            {MIN_MONTHLY} 元起。像 MESL 的 ¥12.9/月起，是先交一整年、再摊到每个月的价，不是每月只交 12.9。已经用顺了、打算长期用的人合适；第一次买，先月付试一个月更稳妥。
           </p>
         </div>
         <div>
-          <h3 class="font-semibold text-heading">解锁标注看证据等级</h3>
+          <h3 class="font-semibold text-heading">「能解锁」要看有没有人核实过</h3>
           <p class="mt-2 text-sm leading-relaxed text-muted">
-            「解锁 Netflix」「支持 ChatGPT」谁都能写，区别在有没有人核实过。本站 {AIRPORT_COUNT} 家里 {OFFICIAL_COUNT}{
-              ' '
-            }
-            家官网登录核实过价格与套餐，榜单每行都标了核实状态；第三方整理的如实标注，不冒充官网核实。按用途选直接看上面的场景页，筛选依据每页写明。
+            一句话：「能看 Netflix」「能用 ChatGPT」这几个字谁都能写，关键看有没有人真的核实过。本站 {AIRPORT_COUNT} 家里有
+            {OFFICIAL_COUNT}{' '}
+            家，是登录官网把价格和套餐一条条对过的，榜单每一行都标了核实状态；没登录核实、靠第三方资料整理的，也如实写明，不冒充核实过。你按用途选就行，看上面的场景页，每页都写了为什么选这几家。
           </p>
         </div>
         <div>
           <h3 class="font-semibold text-heading">客户端按设备选</h3>
           <p class="mt-2 text-sm leading-relaxed text-muted">
-            iPhone 用 Shadowrocket（小火箭），安卓用 V2RayNG 或 FlClash，电脑用 Clash Verge Rev，路由器用 OpenClash
-            全家共享。客户端本身不决定速度，节点线路才决定；客户端选顺手的，订阅导入一次就行。下面有安装包直链和对应教程。
+            一句话：客户端就是装在设备上的那个 App，按设备选就行。iPhone 用 Shadowrocket（大家叫它小火箭），安卓用
+            V2RayNG 或 FlClash，电脑用 Clash Verge Rev，想让全家设备一起用就装在路由器上，用 OpenClash。快不快不看
+            App，看你买的机场线路；App
+            选顺手的，把商家给的订阅链接粘进去一次，就能用了。下面有安装包直链和一步步的教程。
           </p>
         </div>
         <div>
           <h3 class="font-semibold text-heading">节点地区怎么选</h3>
           <p class="mt-2 text-sm leading-relaxed text-muted">
-            日常上网选香港、日本，距离近延迟低；用 ChatGPT、Claude 选美国节点，IP 归属对得上风控才放行；看
-            Netflix、Disney+ 选标了解锁的地区节点，片库按 IP 归属走。别一个节点用到底：分流规则配好，AI
-            走美国、流媒体走解锁地区、国内直连，客户端教程里都写了配法。频繁跳国家反而容易触发账号风控，固定两三个地区用。
+            一句话：干什么事，就选哪个地区的节点。日常上网选香港、日本，离得近，打开网页快。用 ChatGPT、Claude
+            选美国节点，因为这些工具会看你地址在哪个国家，对不上就弹验证码拦你，这就叫风控。看 Netflix、Disney+
+            选标了「解锁」的地区，能看哪些片子是按你地址所在的国家算的。也不用一个节点用到底：分流就是让不同 App
+            各走各的路，AI 走美国、看剧走解锁地区、国内 App
+            直连，教程里写了怎么配。别老换国家，账号容易被怀疑，固定两三个地区用最稳。
           </p>
         </div>
         <div>
           <h3 class="font-semibold text-heading">价格多少算合理</h3>
           <p class="mt-2 text-sm leading-relaxed text-muted">
-            月付二十上下是均衡档的正常价，专线和家宽 IP
-            贵到五十一百也正常，贵在线路不在流量。十块以下还宣称专线解锁的，基本是话术。折合月价要看计费周期：年付折合
-            ¥12.9 和月付 ¥19.99 不是一回事，前者一次付一年，后者随时能停。本站榜单起步价都标了周期，比较时按同一口径比。
+            一句话：一个月二十块上下，是正常价。普通档月付二十左右；专线和家宽 IP
+            贵到五十一百也正常，贵在那条专用通道，不在流量。一个月十块以下，还说自己是专线、能解锁的，基本是吹的。比价格时要看清是一次交多久：年付摊下来
+            ¥12.9/月，和月付 ¥19.99
+            不是一回事，前者一次交一整年，后者随时能停。本站榜单的价格都标了周期，拿同一种比才公平。
           </p>
         </div>
         <div>
           <h3 class="font-semibold text-heading">避坑就三条</h3>
           <p class="mt-2 text-sm leading-relaxed text-muted">
-            一不囤年付，商家跑路剩的月份全是损失；二不信免费节点，失效以天计，还可能被风控；三不从第三方买共享账号，订阅随时被改密码。本站只收录稳定高质量机场，失效的直接下架，榜单只留正常运营的。
+            一句话：记住三条，基本不会被坑。一，别一次买一年，商家一跑路，没用完的月份全打水漂。二，别用免费节点，几天就失效不说，地址还容易被
+            ChatGPT
+            这类工具拉黑。三，别买别人转卖的共享账号，人家随时改密码，你就登不上了。本站只收录稳定高质量机场，哪家失效就直接下架，榜单上只留还在正常运营的。
           </p>
         </div>
       </div>
@@ -484,20 +493,21 @@ const structuredData = [
         <div class="py-5">
           <dt class="font-semibold text-heading">ChatGPT 老弹验证码怎么办？</dt>
           <dd class="mt-2 max-w-3xl text-sm leading-relaxed text-muted">
-            多半是出口 IP 太脏：机房 IP 被成千上万人共用，风控直接标记。换原生 IP 或家宽 IP
-            节点、固定一个地区用，别频繁跳国家。账号本身被风控时换机场也没用，先稳定用几天。哪几家明确标注解锁
-            ChatGPT，看<a href="/scenes/chatgpt-claude/" class="font-semibold text-primary hover:underline"
-              >ChatGPT / Claude 场景页</a
-            >，Claude 标注逐家写清。
+            一句话：不是你账号的问题，是你用的地址被太多人用过。便宜节点的地址在机房里，成千上万人共用一个，ChatGPT
+            一看就怀疑你是机器人，天天让你输验证码，这就叫 IP 太脏。换成原生 IP 或家宽 IP
+            的节点，也就是看起来像普通家庭宽带的地址，再固定一个地区用，别老换国家。哪几家明确写了能解锁 ChatGPT，看<a
+              href="/scenes/chatgpt-claude/"
+              class="font-semibold text-primary hover:underline">ChatGPT / Claude 场景页</a
+            >，Claude 能不能用也逐家写清了。
           </dd>
         </div>
         <div class="py-5">
           <dt class="font-semibold text-heading">晚高峰卡是机场的问题吗？</dt>
           <dd class="mt-2 max-w-3xl text-sm leading-relaxed text-muted">
-            先换节点、换地区试，还卡就是线路问题：公网中转晚上八九点最容易堵，专线机场这一档明显稳。判断一家机场值不值，别看白天测速，看晚高峰你常看的地区卡不卡。预算有限先月付一家实测，再决定续不续，<a
+            一句话：先换个节点试，还卡，就是这家机场的线路不行。便宜档走的是公共大路，晚上八九点全网都在用，最容易堵；专线走专用通道，这一档明显稳。判断一家机场值不值，别看白天测速多快，就看晚上八九点你常看的地区卡不卡。拿不准就先月付一家，晚上自己试几天，再决定续不续。<a
               href="/scenes/peak-hours/"
               class="font-semibold text-primary hover:underline">晚高峰场景页</a
-            >按档位列了。
+            >按档位列好了。
           </dd>
         </div>
       </dl>

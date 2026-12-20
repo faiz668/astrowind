@@ -98,15 +98,15 @@ V2RayNG 默认有一套路由：国内网站直连，国外网站走代理。这
 
 ## 连上了但打不开网页怎么办？
 
-先切全局模式验证：全局能开、规则打不开，是分流规则的问题；全局也打不开，换节点或查订阅。
+先切全局模式试试，这个模式是所有流量都走节点：全局能开、规则模式打不开，是分流规则配错了（分流就是让不同 App 各走各的路）；全局也打不开，换节点，或者查订阅。
 
 1. **换节点**：单个节点挂了最常见，换香港、日本地区再试。
 2. **更新订阅**：机场换节点地址后旧订阅全是死节点，订阅设置里点更新再连。
 3. **查流量和到期**：流量用完或套餐到期，节点全连不上，去机场用户中心确认。
-4. **关电池优化**：安卓省电策略会杀后台，V2RayNG 被杀就断流。把 V2RayNG 设为不优化、允许后台运行。
+4. **关电池优化**：安卓手机为了省电，会把后台 App 关掉，V2RayNG 一被关就断网。把 V2RayNG 设成不优化、允许后台运行。
 5. **分应用代理**：只让部分 App 走代理时，浏览器不在名单里就会直连打不开，检查分应用设置。
 
-ChatGPT 弹验证码是 IP 太脏，不是客户端问题，换原生或家宽 IP 节点，看 [ChatGPT / Claude 机场推荐](/scenes/chatgpt-claude/)。还没装客户端的看[客户端下载页](/clients/download/)，iPhone 用户看 [Shadowrocket 小火箭教程](/article/how-to-use-shadowrocket/)，路由器看 [OpenClash 教程](/article/openclash-tutorial/)。
+ChatGPT 弹验证码，是你用的地址被太多人用过、被当成机器人了，不是 App 的问题。换原生或家宽 IP 节点（看起来像普通家庭宽带的地址），看 [ChatGPT / Claude 机场推荐](/scenes/chatgpt-claude/)。还没装客户端的看[客户端下载页](/clients/download/)，iPhone 用户看 [Shadowrocket 小火箭教程](/article/how-to-use-shadowrocket/)，路由器看 [OpenClash 教程](/article/openclash-tutorial/)。
 
 ## 常见问题
 
