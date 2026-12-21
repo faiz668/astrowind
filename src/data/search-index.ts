@@ -58,9 +58,9 @@ export const SEARCH_INDEX: SearchEntry[] = [
   },
   {
     title: 'AI 订阅比价：ChatGPT、Claude、Gemini、Cursor 官方价格',
-    description: '四家 AI 各档官方月付年付价格与正规开通路径，礼品卡充值说明',
+    description: '四家 AI 各档官方月付年付价格与开通卡点',
     href: '/ai-subscriptions/',
-    keywords: 'AI订阅 ChatGPT Plus Claude Pro Gemini Cursor 价格 怎么订 礼品卡',
+    keywords: 'AI订阅 ChatGPT Plus Claude Pro Gemini Cursor 价格 怎么订',
   },
   {
     title: '稳定 AI 网络环境',

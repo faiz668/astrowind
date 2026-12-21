@@ -1,5 +1,5 @@
 ---
-// AI 订阅比价专栏：官方价核查后列全，导流正规开通路径，不代充不卖黑卡。
+// AI 订阅比价专栏：只列官方价核查结果与开通卡点。
 import Layout from '~/layouts/PageLayout.astro';
 import StructuredData from '~/components/common/StructuredData.astro';
 import { AI_SERVICES, AI_PRICE_CHECKED_AT } from '~/data/ai-subscriptions';
@@ -8,7 +8,7 @@ import { getCanonical } from '~/utils/permalinks';
 const metadata = {
   title: 'AI 订阅比价：ChatGPT、Claude、Gemini、Cursor 官方价格',
   description:
-    'ChatGPT Plus、Claude Pro、Google AI Pro、Cursor 各档官方月付年付价格一次看清，2026-12-21 核查官网。怎么订最划算、礼品卡充值怎么走正规渠道，都写明了。',
+    'ChatGPT Plus、Claude Pro、Google AI Pro、Cursor 各档官方月付年付价格一次看清，2026-12-21 核查官网。怎么订最划算、开通卡在哪，都写明了。',
 };
 
 const pageUrl = String(getCanonical('/ai-subscriptions/'));
@@ -44,52 +44,12 @@ const schema = [
     {
       AI_SERVICES.map((s) => (
         <div class="mt-12 border-t border-slate-200 pt-8 dark:border-slate-800">
-          <h2 class="text-2xl font-semibold tracking-tight text-heading">{s.name} 官方价格</h2>
-          <div class="mt-4 overflow-x-auto">
-            <table class="w-full text-left text-sm">
-              <thead>
-                <tr class="border-b border-slate-200 text-muted dark:border-slate-800">
-                  <th class="py-2 pr-4 font-medium">档位</th>
-                  <th class="py-2 pr-4 font-medium">月付</th>
-                  <th class="py-2 pr-4 font-medium">年付</th>
-                  <th class="py-2 font-medium">说明</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-slate-100 dark:divide-slate-800/70">
-                {s.plans.map((p) => (
-                  <tr>
-                    <td class="py-3 pr-4 font-semibold text-heading">{p.name}</td>
-                    <td class="py-3 pr-4">{p.monthly}</td>
-                    <td class="py-3 pr-4">{p.annual}</td>
-                    <td class="py-3 text-muted">{p.note}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <p class="mt-3 text-sm leading-relaxed text-muted">{s.verdict}</p>
-          <p class="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-sm font-semibold">
-            <a href={s.officialUrl} target="_blank" rel="noopener noreferrer" class="text-primary hover:underline">
-              官网定价页 →
-            </a>
-            {s.articleHref && (
-              <a href={s.articleHref} class="text-primary hover:underline">
-                怎么订最划算 →
-              </a>
-            )}
-          </p>
-        </div>
-      ))
-    }
-
-    <div class="mt-12 border-t border-slate-200 pt-8 dark:border-slate-800">
-      <h2 class="text-2xl font-semibold tracking-tight text-heading">没有海外卡，怎么正规订</h2>
+      <h2 class="text-2xl font-semibold tracking-tight text-heading">开通卡在哪</h2>
       <div class="mt-4 grid gap-x-10 gap-y-6 md:grid-cols-2">
         <div>
-          <h3 class="font-semibold text-heading">礼品卡充余额，再在官网订</h3>
+          <h3 class="font-semibold text-heading">支付方式是第一道坎</h3>
           <p class="mt-2 text-sm leading-relaxed text-muted">
-            路径是这样：买对应地区的 App Store 或 Google Play 礼品卡，充进自己的账号余额，再在官方 App
-            里用余额订阅。钱走的是你自己的账号，订阅也在你名下，这叫正规渠道。买卡先确认账号国家和地区对得上，充错区退不回来。
+            官网结账认的是支持地区的银行卡。国内卡大多付不了，这一步卡住的人最多。价格看明白了，付不出去，等于没看。
           </p>
         </div>
         <div>
@@ -101,26 +61,23 @@ const schema = [
         <div>
           <h3 class="font-semibold text-heading">低价区旧攻略基本过期了</h3>
           <p class="mt-2 text-sm leading-relaxed text-muted">
-            网上还在传的土耳其、尼日利亚低价区订法，很多是 2023
-            年的旧帖。各家这两年陆续把低价区价格涨回来了，按旧攻略折腾半天，最后和官网价差不多，还多了封号风险。
+            网上还在传的土耳其、尼日利亚低价区订法，很多是 2023 年的旧帖。各家这两年陆续把低价区价格涨回来了，按旧攻略折腾半天，最后和官网价差不多，还多了封号风险。
           </p>
         </div>
         <div>
           <h3 class="font-semibold text-heading">先把网络弄稳</h3>
           <p class="mt-2 text-sm leading-relaxed text-muted">
             订了用不上更亏。ChatGPT、Claude 对 IP 质量敏感，验证码弹个没完多半是节点的问题。先看
-            <a href="/scenes/chatgpt-claude/" class="font-semibold text-primary hover:underline"
-              >ChatGPT/Claude 场景榜单</a
-            >
+            <a href="/scenes/chatgpt-claude/" class="font-semibold text-primary hover:underline">ChatGPT/Claude 场景榜单</a>
             选一家稳的，再订订阅，顺序别反。
           </p>
         </div>
       </div>
       <p class="mt-6 text-sm text-muted">
-        还没想好买机场还是自建？先看<a
-          href="/tutorials/choose-route/"
-          class="font-semibold text-primary hover:underline">选路线指南</a
-        >；回<a href="/" class="font-semibold text-primary hover:underline">首页榜单</a>看 7 家精选机场。
+        还没想好买机场还是自建？先看<a href="/tutorials/choose-route/" class="font-semibold text-primary hover:underline">选路线指南</a>；回<a
+          href="/"
+          class="font-semibold text-primary hover:underline">首页榜单</a
+        >看 7 家精选机场。
       </p>
     </div>
   </section>
