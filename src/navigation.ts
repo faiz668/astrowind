@@ -21,6 +21,8 @@ export const footerData = {
         { text: '稳定机场推荐', href: getPermalink('/airport/') },
         { text: '代理软件 / 客户端下载', href: getPermalink('/clients/download/') },
         { text: 'IP 查询 / 工具箱', href: getPermalink('/ip-check/') },
+        { text: '低价 VPS', href: getPermalink('/vps/') },
+        { text: 'IP 供应商', href: getPermalink('/ip/') },
         { text: '机场测评', href: getPermalink('/reviews/airport/') },
         { text: '文章', href: getPermalink('/blog/') },
       ],

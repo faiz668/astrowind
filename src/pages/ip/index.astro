@@ -1,0 +1,188 @@
+---
+// IP 供应商专栏：国外住宅/静态/机房 + 国内短效/隧道，价格 2026-12-21 核查。
+// 只写正规用途：跨境电商合规运营、公开数据采集、广告验证、价格监测。
+import Layout from '~/layouts/PageLayout.astro';
+import StructuredData from '~/components/common/StructuredData.astro';
+import { FOREIGN_IP, DOMESTIC_IP, VPS_IP_CHECKED_AT } from '~/data/vps-ip';
+import { getCanonical } from '~/utils/permalinks';
+
+const metadata = {
+  title: 'IP 供应商推荐：住宅 IP、静态 IP、机房 IP 怎么选',
+  description:
+    'Decodo、Webshare、IPRoyal、Oxylabs 国外住宅与静态 IP，青果、快代理、站大爷国内代理，价格档位与用途一次看清，2026-12-21 核查。共享和独享的区别、标题价的坑，都写明了。',
+};
+
+const pageUrl = String(getCanonical('/ip/'));
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: metadata.title,
+    description: metadata.description,
+    url: pageUrl,
+    dateModified: VPS_IP_CHECKED_AT,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '首页', item: String(getCanonical('/')) },
+      { '@type': 'ListItem', position: 2, name: 'IP 供应商', item: pageUrl },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'IP 供应商',
+    url: pageUrl,
+    numberOfItems: FOREIGN_IP.length + DOMESTIC_IP.length,
+    itemListElement: [...FOREIGN_IP, ...DOMESTIC_IP].map((v, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: v.name,
+      url: v.url,
+    })),
+  },
+];
+---
+
+<Layout metadata={metadata}>
+  <StructuredData slot="head" schema={schema} />
+  <section class="mx-auto max-w-5xl px-5 pt-14 pb-20 md:pt-20">
+    <h1 class="text-3xl leading-tight font-semibold tracking-tight text-heading md:text-5xl">IP 供应商推荐</h1>
+    <p class="mt-5 max-w-3xl leading-relaxed text-muted">
+      一句话：先按用途选类型，别按价格选。跨境店铺要长期固定出口，选静态住宅
+      IP；看当地用户看到什么价、什么广告，选住宅轮换按流量买；大批量抓公开页面，机房 IP 便宜一个数量级。价格 {
+        VPS_IP_CHECKED_AT
+      } 核查，未登录标价，下单以结账页为准。
+    </p>
+
+    <div class="mt-10 grid gap-x-10 gap-y-8 md:grid-cols-3">
+      <div>
+        <h2 class="font-semibold text-heading">住宅轮换 IP</h2>
+        <p class="mt-2 text-sm leading-relaxed text-muted">
+          真实家庭宽带 IP 池，每次请求换一个。信任度最高，能定位到城市。按 GB
+          计费，图片视频一跑流量就烧完。适合公开数据采集、价格监测、广告验证。
+        </p>
+      </div>
+      <div>
+        <h2 class="font-semibold text-heading">静态住宅 IP</h2>
+        <p class="mt-2 text-sm leading-relaxed text-muted">
+          IP 挂在家庭运营商名下，固定不变，速度接近机房。按个包月。适合跨境电商多账号合规运营：一账号一
+          IP，地区和店铺市场一致，别频繁换。
+        </p>
+      </div>
+      <div>
+        <h2 class="font-semibold text-heading">机房 IP</h2>
+        <p class="mt-2 text-sm leading-relaxed text-muted">
+          服务器 IP，便宜、快，但一看就是机房，容易被限流。适合对 IP 类型不敏感的大批量公开页面抓取和可用性监测。
+        </p>
+      </div>
+    </div>
+
+    <h2 class="mt-14 text-2xl font-semibold tracking-tight text-heading">国外供应商</h2>
+    <div class="mt-6 overflow-x-auto">
+      <table class="w-full min-w-[720px] border-collapse text-sm">
+        <thead>
+          <tr class="border-b border-slate-200 text-left dark:border-slate-800">
+            <th class="py-3 pr-4 font-semibold text-heading">商家</th>
+            <th class="py-3 pr-4 font-semibold text-heading">类型</th>
+            <th class="py-3 pr-4 font-semibold text-heading">起步价</th>
+            <th class="py-3 font-semibold text-heading">适合谁 / 坑</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            FOREIGN_IP.map((v) => (
+              <tr class="border-b border-slate-100 align-top dark:border-slate-800/70">
+                <td class="py-4 pr-4">
+                  <a
+                    href={v.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="font-semibold text-heading hover:text-primary"
+                  >
+                    {v.name}{' '}
+                    <span aria-hidden="true" class="text-primary">
+                      →
+                    </span>
+                  </a>
+                  <div class="mt-1 text-xs text-muted">{v.source}</div>
+                </td>
+                <td class="py-4 pr-4 text-muted">{v.type}</td>
+                <td class="py-4 pr-4 font-medium text-heading">{v.price}</td>
+                <td class="py-4 text-muted">{v.note}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <h2 class="mt-14 text-2xl font-semibold tracking-tight text-heading">国内供应商</h2>
+    <p class="mt-3 max-w-3xl text-sm leading-relaxed text-muted">
+      国内主流是短效和隧道代理，服务公开数据采集、舆情监测这类场景，购买普遍要实名。「住宅」标签多是商家标称，真要家宽先试用自查出口归属。
+    </p>
+    <div class="mt-6 overflow-x-auto">
+      <table class="w-full min-w-[720px] border-collapse text-sm">
+        <thead>
+          <tr class="border-b border-slate-200 text-left dark:border-slate-800">
+            <th class="py-3 pr-4 font-semibold text-heading">商家</th>
+            <th class="py-3 pr-4 font-semibold text-heading">类型</th>
+            <th class="py-3 pr-4 font-semibold text-heading">起步价</th>
+            <th class="py-3 font-semibold text-heading">注意</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            DOMESTIC_IP.map((v) => (
+              <tr class="border-b border-slate-100 align-top dark:border-slate-800/70">
+                <td class="py-4 pr-4">
+                  <a
+                    href={v.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="font-semibold text-heading hover:text-primary"
+                  >
+                    {v.name}{' '}
+                    <span aria-hidden="true" class="text-primary">
+                      →
+                    </span>
+                  </a>
+                  <div class="mt-1 text-xs text-muted">{v.source}</div>
+                </td>
+                <td class="py-4 pr-4 text-muted">{v.type}</td>
+                <td class="py-4 pr-4 font-medium text-heading">{v.price}</td>
+                <td class="py-4 text-muted">{v.note}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <h2 class="mt-14 text-2xl font-semibold tracking-tight text-heading">三个坑先说清</h2>
+    <ul class="mt-4 max-w-3xl list-disc space-y-2 pl-5 text-sm leading-relaxed text-muted">
+      <li>
+        <strong class="text-heading">共享不是独享</strong>：几毛钱一个的静态 IP
+        基本是共享，别人也在用。账号场景直接排除，比价必须独享对独享。
+      </li>
+      <li>
+        <strong class="text-heading">标题价是批量价</strong>：写着 $1.75/GB 的可能要买
+        10TB。看自己量级那一档的单价，再算月成本。
+      </li>
+      <li>
+        <strong class="text-heading">流量会过期</strong>：有的按量付费不过期，有的 30
+        天作废。用量不稳的选长有效期，别买完用不完。
+      </li>
+    </ul>
+    <p class="mt-6 max-w-3xl text-sm leading-relaxed text-muted">
+      细节看<a href="/article/residential-vs-datacenter-ip/" class="font-semibold text-primary hover:underline"
+        >住宅 IP 和机房 IP 区别怎么选 →</a
+      >。 要自己搭服务的看<a href="/vps/" class="font-semibold text-primary hover:underline">低价 VPS 专栏 →</a>；
+      只是日常上网的，按<a href="/scenes/chatgpt-claude/" class="font-semibold text-primary hover:underline"
+        >ChatGPT/Claude 场景榜单</a
+      >选机场更省心。
+    </p>
+  </section>
+</Layout>
