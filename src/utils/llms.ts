@@ -34,6 +34,7 @@ const KEY_PAGE_HREFS = [
   '/reviews/airport-method/',
   '/tutorials/',
   '/tutorials/choose-route/',
+  '/ai-subscriptions/',
   '/clients/',
   '/clients/download/',
   '/ip-check/',

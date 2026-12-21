@@ -1,0 +1,127 @@
+---
+// AI 订阅比价专栏：官方价核查后列全，导流正规开通路径，不代充不卖黑卡。
+import Layout from '~/layouts/PageLayout.astro';
+import StructuredData from '~/components/common/StructuredData.astro';
+import { AI_SERVICES, AI_PRICE_CHECKED_AT } from '~/data/ai-subscriptions';
+import { getCanonical } from '~/utils/permalinks';
+
+const metadata = {
+  title: 'AI 订阅比价：ChatGPT、Claude、Gemini、Cursor 官方价格',
+  description:
+    'ChatGPT Plus、Claude Pro、Google AI Pro、Cursor 各档官方月付年付价格一次看清，2026-12-21 核查官网。怎么订最划算、礼品卡充值怎么走正规渠道，都写明了。',
+};
+
+const pageUrl = String(getCanonical('/ai-subscriptions/'));
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: metadata.title,
+    description: metadata.description,
+    url: pageUrl,
+    dateModified: AI_PRICE_CHECKED_AT,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '首页', item: String(getCanonical('/')) },
+      { '@type': 'ListItem', position: 2, name: 'AI 订阅比价', item: pageUrl },
+    ],
+  },
+];
+---
+
+<Layout metadata={metadata}>
+  <StructuredData slot="head" schema={schema} />
+  <section class="mx-auto max-w-5xl px-5 pt-14 pb-20 md:pt-20">
+    <h1 class="text-3xl leading-tight font-semibold tracking-tight text-heading md:text-5xl">AI 订阅比价</h1>
+    <p class="mt-5 max-w-3xl leading-relaxed text-muted">
+      一句话：四家主力 AI 的入门档都在每月 20 美元上下，差别在有没有年付优惠。Claude 年付能省，ChatGPT
+      官方只有月付，Gemini 捆了存储，Cursor 新用户已经换了档位名。下面是 {AI_PRICE_CHECKED_AT} 核查各家官网的价格，美元未含税，订之前以官网结账页为准。
+    </p>
+
+    {
+      AI_SERVICES.map((s) => (
+        <div class="mt-12 border-t border-slate-200 pt-8 dark:border-slate-800">
+          <h2 class="text-2xl font-semibold tracking-tight text-heading">{s.name} 官方价格</h2>
+          <div class="mt-4 overflow-x-auto">
+            <table class="w-full text-left text-sm">
+              <thead>
+                <tr class="border-b border-slate-200 text-muted dark:border-slate-800">
+                  <th class="py-2 pr-4 font-medium">档位</th>
+                  <th class="py-2 pr-4 font-medium">月付</th>
+                  <th class="py-2 pr-4 font-medium">年付</th>
+                  <th class="py-2 font-medium">说明</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 dark:divide-slate-800/70">
+                {s.plans.map((p) => (
+                  <tr>
+                    <td class="py-3 pr-4 font-semibold text-heading">{p.name}</td>
+                    <td class="py-3 pr-4">{p.monthly}</td>
+                    <td class="py-3 pr-4">{p.annual}</td>
+                    <td class="py-3 text-muted">{p.note}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p class="mt-3 text-sm leading-relaxed text-muted">{s.verdict}</p>
+          <p class="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-sm font-semibold">
+            <a href={s.officialUrl} target="_blank" rel="noopener noreferrer" class="text-primary hover:underline">
+              官网定价页 →
+            </a>
+            {s.articleHref && (
+              <a href={s.articleHref} class="text-primary hover:underline">
+                怎么订最划算 →
+              </a>
+            )}
+          </p>
+        </div>
+      ))
+    }
+
+    <div class="mt-12 border-t border-slate-200 pt-8 dark:border-slate-800">
+      <h2 class="text-2xl font-semibold tracking-tight text-heading">没有海外卡，怎么正规订</h2>
+      <div class="mt-4 grid gap-x-10 gap-y-6 md:grid-cols-2">
+        <div>
+          <h3 class="font-semibold text-heading">礼品卡充余额，再在官网订</h3>
+          <p class="mt-2 text-sm leading-relaxed text-muted">
+            路径是这样：买对应地区的 App Store 或 Google Play 礼品卡，充进自己的账号余额，再在官方 App
+            里用余额订阅。钱走的是你自己的账号，订阅也在你名下，这叫正规渠道。买卡先确认账号国家和地区对得上，充错区退不回来。
+          </p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-heading">代充和拼车号别碰</h3>
+          <p class="mt-2 text-sm leading-relaxed text-muted">
+            别人拿黑卡（就是来路不明的盗刷卡）帮你充，便宜是便宜，卡主一拒付，你的账号跟着被封，钱和聊天记录一起没。拼车号就是多人共用一个账号，密码随时被改。省那几十块，不值。
+          </p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-heading">低价区旧攻略基本过期了</h3>
+          <p class="mt-2 text-sm leading-relaxed text-muted">
+            网上还在传的土耳其、尼日利亚低价区订法，很多是 2023
+            年的旧帖。各家这两年陆续把低价区价格涨回来了，按旧攻略折腾半天，最后和官网价差不多，还多了封号风险。
+          </p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-heading">先把网络弄稳</h3>
+          <p class="mt-2 text-sm leading-relaxed text-muted">
+            订了用不上更亏。ChatGPT、Claude 对 IP 质量敏感，验证码弹个没完多半是节点的问题。先看
+            <a href="/scenes/chatgpt-claude/" class="font-semibold text-primary hover:underline"
+              >ChatGPT/Claude 场景榜单</a
+            >
+            选一家稳的，再订订阅，顺序别反。
+          </p>
+        </div>
+      </div>
+      <p class="mt-6 text-sm text-muted">
+        还没想好买机场还是自建？先看<a
+          href="/tutorials/choose-route/"
+          class="font-semibold text-primary hover:underline">选路线指南</a
+        >；回<a href="/" class="font-semibold text-primary hover:underline">首页榜单</a>看 7 家精选机场。
+      </p>
+    </div>
+  </section>
+</Layout>

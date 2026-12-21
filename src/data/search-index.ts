@@ -57,6 +57,12 @@ export const SEARCH_INDEX: SearchEntry[] = [
     keywords: '科学上网 路线 买机场 自建 VPS 免费节点 新手 怎么选',
   },
   {
+    title: 'AI 订阅比价：ChatGPT、Claude、Gemini、Cursor 官方价格',
+    description: '四家 AI 各档官方月付年付价格与正规开通路径，礼品卡充值说明',
+    href: '/ai-subscriptions/',
+    keywords: 'AI订阅 ChatGPT Plus Claude Pro Gemini Cursor 价格 怎么订 礼品卡',
+  },
+  {
     title: '稳定 AI 网络环境',
     description: 'ChatGPT / Cursor 等开发出口怎么规划',
     href: '/tutorials/ai-network/',
