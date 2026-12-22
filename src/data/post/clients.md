@@ -23,6 +23,8 @@ tags:
 
 ---
 
+<a id="windows"></a>
+
 ## 💻 01. Windows 客户端推荐
 
 ### 🏆 主力推荐：Clash Verge Rev（高颜值 / 原生中文 / 首选）
@@ -45,6 +47,8 @@ Windows 平台上生命力最持久的经典工具，功能极其全面。
 
 ---
 
+<a id="macos"></a>
+
 ## 🍎 02. macOS 客户端推荐
 
 ### 🏆 主力推荐：Mihomo Party（原生 M 芯片适配 / 极简流畅）
@@ -66,6 +70,8 @@ macOS 平台上公认最强大的商业级网络代理工具。
 - **新手图文教程**：[查看 Surge 使用教程](https://www.jichang.world/article/surge-tutorial) | [查看 Stash 使用教程](https://www.jichang.world/article/stash-tutorial)
 
 ---
+
+<a id="ios"></a>
 
 ## 📱 03. iOS (iPhone / iPad) 客户端推荐
 
@@ -91,6 +97,8 @@ Clash 规则在 iOS 平台的官方移植代表，提供近乎桌面级的规则
 
 ---
 
+<a id="android"></a>
+
 ## 🤖 04. Android 安卓客户端推荐
 
 ### 🏆 主力推荐：v2rayNG（开源经典 / 稳定首选）
@@ -112,6 +120,8 @@ Clash 规则在 iOS 平台的官方移植代表，提供近乎桌面级的规则
 - **新手图文教程**：[查看 FlClash 使用教程](https://www.jichang.world/article/flclash-tutorial)
 
 ---
+
+<a id="router"></a>
 
 ## 🌐 05. OpenWrt 软路由客户端
 
