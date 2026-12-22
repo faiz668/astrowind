@@ -31,7 +31,7 @@ PassWall2 是 OpenWrt 软路由系统下的科学上网代理软件客户端，O
 
 ### 官网下载
 
-**PassWall2官网**下载地址：[https://github.com/xiaorouji/openwrt-passwall2/releases](https://github.com/xiaorouji/openwrt-passwall2/releases) 新手使用建议下载稳定版本，即版本号后标记为 `Latest` 的版本。
+**PassWall2官网**下载地址：[https://github.com/Openwrt-Passwall/openwrt-passwall2/releases](https://github.com/Openwrt-Passwall/openwrt-passwall2/releases) 新手使用建议下载稳定版本，即版本号后标记为 `Latest` 的版本。
 ---
 
 ## 节点服务器

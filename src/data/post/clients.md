@@ -86,7 +86,7 @@ Clash 规则在 iOS 平台的官方移植代表，提供近乎桌面级的规则
 
 - **核心优势**：完全兼容 Clash 规则集、策略组可视化切换、支持按应用/域名精细分流。
 - **适合人群**：熟悉 Clash 配置生态、希望手机与电脑共用规则的高阶用户。
-- **官方正版下载**：[App Store 正版直达](https://apps.apple.com/app/stash/id1596072479)
+- **官方正版下载**：[App Store 正版直达](https://apps.apple.com/us/app/stash-rule-based-proxy/id1596063349)
 - **新手图文教程**：[查看 Stash 图文教程](https://www.jichang.world/article/stash-tutorial)
 
 ---
@@ -118,7 +118,7 @@ Clash 规则在 iOS 平台的官方移植代表，提供近乎桌面级的规则
 若希望家庭所有设备（智能电视、Switch/PS5 游戏主机、家庭 IoT）无需安装软件即可实现全屋无缝出海，推荐在软路由中部署：
 
 - **OpenClash（主流首选）**：基于 Clash/Mihomo 内核，规则与分流极其完善。[查看 OpenClash 软路由配置教程](https://www.jichang.world/article/openclash-tutorial)
-- **PassWall 2（备选轻量）**：支持节点故障自动切换，适合追求极简稳定的路由器环境。[查看 PassWall 2 源码与教程](https://github.com/xiaorouji/openwrt-passwall)
+- **PassWall 2（备选轻量）**：支持节点故障自动切换，适合追求极简稳定的路由器环境。[查看 PassWall 2 源码与教程](https://github.com/Openwrt-Passwall/openwrt-passwall2)
 
 ---
 
