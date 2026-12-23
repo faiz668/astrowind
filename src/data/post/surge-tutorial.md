@@ -15,11 +15,13 @@ tags:
 
 Surge是iOS及macOS平台下一款网络代理软件客户端，同时支持苹果电视操作系统Apple TV OS，支持翻墙协议有AnyTLS、HTTP、Hysteria2、Shadow-TLS、Shadowsocks、Shadowsocks-2022、Snell、SOCKS、Trojan、TrustTunnel、TUIC、VMess、WireGuard等科学上网协议。通过本文2026最新Surge使用教程快速入门篇所掌握的技巧，能快速方便配置代理协议进行代理访问。
 ![Surge 从入门到精通](/images/tutorials/surge-tutorial/banner.jpg)
+
 ---
 
 ## 界面预览
 
 ![Surge 主界面](/images/tutorials/surge-tutorial/interface.jpg)
+
 ---
 
 ## 下载
@@ -46,12 +48,14 @@ Surge是iOS及macOS平台下一款网络代理软件客户端，同时支持苹�
 
 直接使用外区 Apple ID 登录 App Store 后，使用搜索功能找到软件直接购买下载安装即可，如下图所示：
 ![Surge App Store 购买下载安装界面](/images/tutorials/surge-tutorial/app-store-buy.jpg)
+
 ---
 
 ## 服务器节点
 
 在使用之前，首先需要添加一个 Surge 节点即服务端才能使用代理上网功能。
 👉 **最新高速机场推荐榜单**：请参阅 [2026年第一梯队顶级专线机场测评指南](/reviews/airport/)，包含了支持 IPLC 专线与全解锁的优质机场。
+
 ---
 
 ## 使用教程
@@ -66,6 +70,7 @@ Surge是iOS及macOS平台下一款网络代理软件客户端，同时支持苹�
 ![Surge 输入节点订阅链接](/images/tutorials/surge-tutorial/import-enter-url.jpg)
 成功导入配置文件后，可以重命名为好记的文件名称：
 ![Surge 重命名配置文件](/images/tutorials/surge-tutorial/rename-profile.jpg)
+
 ---
 
 ### 启用代理与出站模式切换

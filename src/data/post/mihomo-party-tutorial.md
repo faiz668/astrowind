@@ -24,6 +24,7 @@ tags:
 ## 界面预览
 
 ![Mihomo Party 主界面](/images/tutorials/mihomo-party-tutorial/interface.jpg)
+
 ---
 
 ## 下载
@@ -62,6 +63,7 @@ tags:
 ## 安装教程
 
 软件的安装教程和一般安软件没什么不同，一般按照默认的选项直接安装即可。
+
 ---
 
 ## 服务器节点
@@ -80,6 +82,7 @@ tags:
 ### 自己搭建节点
 
 如果对稳定性要求高且有一定的技术基础，推荐自己搭建节点，速度有保证且安全性也最高，具体搭建教程可参考以下协议：VMess、VLESS (Xray)、Trojan、Shadowsocks。
+
 ---
 
 ## 使用教程
@@ -127,18 +130,21 @@ tags:
 
 启用系统代理，需要点击界面左侧菜单 `系统代理` 选项卡并开启开关即可，开启状态下按钮状态为蓝色，如下图所示为开启状态。
 ![Mihomo Party 启用代理](/images/tutorials/mihomo-party-tutorial/sysproxy-on.jpg)
+
 ---
 
 ### 设置开机自动启动
 
 设置开机自启动，需要点击界面左侧菜单 `齿轮图标`，找到 `开机自启` 并开启开关即可，开启状态下按钮状态为蓝色，如下图所示为开启状态。
 ![Mihomo Party 开机自动启动](/images/tutorials/mihomo-party-tutorial/start-with-system.jpg)
+
 ---
 
 ### 更新配置文件
 
 点击界面左侧菜单 `配置文件`，点击 `更新图标` 即可更新配置文件，如下图所示。
 ![Mihomo Party 更新配置文件](/images/tutorials/mihomo-party-tutorial/update-profile.jpg)
+
 ---
 
 ## 常见问题

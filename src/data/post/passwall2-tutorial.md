@@ -15,16 +15,19 @@ tags:
 
 PassWall2 是 OpenWrt 软路由系统下的科学上网代理软件客户端，OpenWrt安装包名为 passwall2 ，相比较 PassWall 功能更强大且支持多种代理协议，如 Brook、GOST、Hysteria、Hysteria2、Naive、Reality、Shadow-TLS、Shadowsocks、Shadowsocks-2022、ShadowsocksR、Trojan、TUIC、VLESS、VLESS-Reality、VLESS-Visison、VLESS-XTLS、VMess、WireGuard、XHTTP 等代理协议。通过本文2026最新 PassWall2 使用教程快速入门篇所掌握的技巧，能快速方便配置代理协议进行代理访问。
 ![PassWall2 从入门到精通](/images/tutorials/passwall2-tutorial/banner.jpg)
+
 ---
 
 ## 简介
 
 PassWall2 是 OpenWrt 软路由系统下的科学上网代理软件客户端，OpenWrt软件包名为：`luci-app-passwall2`。
+
 ---
 
 ## 界面预览
 
 ![PassWall2 主界面](/images/tutorials/passwall2-tutorial/interface.jpg)
+
 ---
 
 ## PassWall2下载
@@ -32,6 +35,7 @@ PassWall2 是 OpenWrt 软路由系统下的科学上网代理软件客户端，O
 ### 官网下载
 
 **PassWall2官网**下载地址：[https://github.com/Openwrt-Passwall/openwrt-passwall2/releases](https://github.com/Openwrt-Passwall/openwrt-passwall2/releases) 新手使用建议下载稳定版本，即版本号后标记为 `Latest` 的版本。
+
 ---
 
 ## 节点服务器
@@ -46,6 +50,7 @@ PassWall2 是 OpenWrt 软路由系统下的科学上网代理软件客户端，O
 
 免费节点资源少或者觉得免费节点不稳定的话可以考虑购买收费节点。推荐使用全专线 IPLC 机场，技术小白建议购买机场，无需编写配置文件，直接导入节点订阅地址链接即可使用。
 👉 **最新高速机场推荐榜单**：请参阅 [2026年第一梯队顶级专线机场测评指南](/reviews/airport/)，包含了支持 IPLC 专线与全解锁的优质机场。
+
 ---
 
 ## 添加节点
@@ -72,6 +77,7 @@ PassWall2 是 OpenWrt 软路由系统下的科学上网代理软件客户端，O
 最后点击主菜单的基本设置，可以看到 Core 显示运行中，节点服务器就是上图选择的节点，代表开启系统代理成功，如下图所示：
 ![PassWall2 系统代理状态](/images/tutorials/passwall2-tutorial/status-ok.jpg)
 开启系统代理后，打开浏览器，先打开一个无痕窗口访问 Google，访问正常说明代理配置无误！
+
 ---
 
 ## 常见问题

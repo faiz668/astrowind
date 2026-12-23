@@ -15,16 +15,19 @@ tags:
 
 Stash 是 iOS 系统即苹果手机系统及 macOS 即苹果电脑系统下的代理软件客户端，可完美兼容Clash节点订阅地址，功能强大且支持多种代理协议，如 Direct、HTTP、Hysteria、Hysteria2、Shadowsocks (SS)、ShadowsocksR (SSR)、Snell、Socks5、Trojan、TUIC、V2Ray、WireGuard、Xray 等代理协议。通过本文 2026 最新 Stash 使用教程快速入门篇所掌握的技巧，能快速方便配置代理协议进行代理访问。
 ![Stash 从入门到精通](/images/tutorials/stash-tutorial/banner.jpg)
+
 ---
 
 ## 简介
 
 Stash 是一款 iOS/tvOS/macOS 平台基于规则的多协议代理客户端，完全兼容 Clash Premium 配置，支持 Rule Set 规则、按需连接、SSID Policy Group、MitM、HTTP 嗅探、JavaScript 脚本改写等丰富特性，是 Clash 规则在 iOS 平台的最佳选择。
+
 ---
 
 ## 界面预览
 
 ![Stash for iOS 界面预览](/images/tutorials/stash-tutorial/interface-preview.jpg)
+
 ---
 
 ## Stash 下载
@@ -51,12 +54,14 @@ Stash 是一款 iOS/tvOS/macOS 平台基于规则的多协议代理客户端，�
 
 直接使用外区 Apple ID 登录 App Store 后，使用搜索功能找到软件直接购买下载安装即可，如下图所示：
 ![App Store 购买下载安装界面](/images/tutorials/stash-tutorial/app-store-buy.jpg)
+
 ---
 
 ## 节点服务器
 
 节点即大多数科学上网客户端软件中的服务器，在使用之前，首先需要添加一个 Stash 节点即服务端才能使用代理上网功能。
 👉 **最新高速机场推荐榜单**：请参阅 [2026年第一梯队顶级专线机场测评指南](/reviews/airport/)，包含了支持 IPLC 专线与全解锁的优质机场。
+
 ---
 
 ## 配置文件导入教程
@@ -80,18 +85,21 @@ Stash 是一款 iOS/tvOS/macOS 平台基于规则的多协议代理客户端，�
 
 软件支持扫描二维码导入节点，在配置列表页面，点击 `扫描 QRcode 下载`：
 ![Stash 导入配置列表扫描QRcode下载](/images/tutorials/stash-tutorial/scan-qrcode.jpg)
+
 ---
 
 ### 从文件导入
 
 软件支持从配置文件导入节点，在配置列表页面，点击 `从文件中导入`：
 ![从文件导入](/images/tutorials/stash-tutorial/import-from-file.png)
+
 ---
 
 ### 成功导入配置
 
 在通过以上三种方法成功导入配置之后，可以在配置列表页面看到添加的配置文件，点击选择该配置文件：
 ![Stash 成功导入配置文件](/images/tutorials/stash-tutorial/import-success.jpg)
+
 ---
 
 ## 使用教程
@@ -115,6 +123,7 @@ Stash 是一款 iOS/tvOS/macOS 平台基于规则的多协议代理客户端，�
 
 点击软件最底部菜单 `策略组` 选项卡，可以看到有很多节点，点击任意节点即可切换代理节点服务器：
 ![Stash 切换代理](/images/tutorials/stash-tutorial/switch-proxy.jpg)
+
 ---
 
 ## 常见问题
