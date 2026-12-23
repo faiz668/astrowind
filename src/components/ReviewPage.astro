@@ -88,7 +88,13 @@ function linkifyClients(text: string): string {
     title={title}
     subtitle={description}
     actions={[
-      { variant: 'primary', text: officialLabel, href: officialUrl, target: '_blank' },
+      {
+        variant: 'primary',
+        text: officialLabel,
+        href: officialUrl,
+        target: '_blank',
+        rel: 'sponsored noopener noreferrer',
+      },
       { text: '返回首页', href: '/' },
     ]}
   />
@@ -219,7 +225,7 @@ function linkifyClients(text: string): string {
     </p>
     <p class="text-muted mt-6 text-sm">
       官网直达：
-      <a class="text-primary underline" href={officialUrl} target="_blank" rel="noopener noreferrer">
+      <a class="text-primary underline" href={officialUrl} target="_blank" rel="sponsored noopener noreferrer">
         {`直达${airportName}官网 🔗`}
       </a>
     </p>

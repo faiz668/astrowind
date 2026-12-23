@@ -19,7 +19,7 @@ tags:
 
 适合外贸跨境协作、天天开视频会议、机场断一次就耽误事的人。买的是上限和省心。短板也直说：起步 ¥99/月不便宜，退款说法两来源矛盾，下单前自己再核一遍。
 
-[WgetCloud 详情](/reviews/airport/wgetcloud/) · [去 WgetCloud 注册](https://invite.wgetcloud.ltd/auth/register?code=3JoxCs)
+[WgetCloud 详情](/reviews/airport/wgetcloud/) · <a href="https://invite.wgetcloud.ltd/auth/register?code=3JoxCs" target="_blank" rel="sponsored noopener noreferrer">去 WgetCloud 注册</a>
 
 ## TAG：冷门国家节点选它
 
@@ -30,7 +30,7 @@ tags:
 
 适合要冷门国家节点、做跨区业务、预算充足的人。注意两条：仅限中国大陆使用，海外和新疆不可用；Special 档 ¥162/年是全年 200GB 总量，不是每月重置，别看错。
 
-[TAG 详情](/reviews/airport/tag/) · [去 TAG 注册](https://tagss.pro/#/auth/IU7uKdqf)
+[TAG 详情](/reviews/airport/tag/) · <a href="https://tagss.pro/#/auth/IU7uKdqf" target="_blank" rel="sponsored noopener noreferrer">去 TAG 注册</a>
 
 ## 两家怎么选
 
@@ -38,9 +38,9 @@ tags:
 
 ## 预算没到顶级档：高端档两家
 
-**MESL** ¥12.9/月起（年付折合，50G/月），BGP + IPLC / IEPL 专线，10Gbps 带宽，170+ 原生及家宽 IP。只用 AI、流量不大的人够用，图的是稳和 IP 干净。[MESL 详情](/reviews/airport/mesl/) · [去 MESL 注册](https://dash.makemesl.com/#/register?code=qNIhSDbI)
+**MESL** ¥12.9/月起（年付折合，50G/月），BGP + IPLC / IEPL 专线，10Gbps 带宽，170+ 原生及家宽 IP。只用 AI、流量不大的人够用，图的是稳和 IP 干净。[MESL 详情](/reviews/airport/mesl/) · <a href="https://dash.makemesl.com/#/register?code=qNIhSDbI" target="_blank" rel="sponsored noopener noreferrer">去 MESL 注册</a>
 
-**SSRDOG** ¥105/季起，150GB/月，深港 IEPL 专线，最高 500Mbps，AnyTLS 协议。季付起步，只想月付的别选它。[SSRDOG 详情](/reviews/airport/ssrdog/) · [去 SSRDOG 注册](https://st2.hosbb.com/#/register?code=gbLC6Z1R)
+**SSRDOG** ¥105/季起，150GB/月，深港 IEPL 专线，最高 500Mbps，AnyTLS 协议。季付起步，只想月付的别选它。[SSRDOG 详情](/reviews/airport/ssrdog/) · <a href="https://st2.hosbb.com/#/register?code=gbLC6Z1R" target="_blank" rel="sponsored noopener noreferrer">去 SSRDOG 注册</a>
 
 再往下是均衡档尔湾云、疾风云，都是 ¥24.99/月起 100GB，日常主力够用。7 家全表在[机场列表](/airport/)。
 
