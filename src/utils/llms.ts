@@ -35,6 +35,8 @@ const KEY_PAGE_HREFS = [
   '/tutorials/',
   '/tutorials/choose-route/',
   '/ai-subscriptions/',
+  '/vps/',
+  '/ip/',
   '/clients/',
   '/clients/download/',
   '/ip-check/',
