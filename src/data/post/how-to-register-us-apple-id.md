@@ -1,6 +1,6 @@
 ---
 publishDate: 2026-09-23T00:00:00Z
-updateDate: 2026-12-14T00:00:00Z
+updateDate: 2026-12-21T00:00:00Z
 title: '美区 Apple ID 注册教程 2026：官网注册、免税州地址与无付款方式（None）'
 excerpt: '美区 Apple ID 怎么注册：在苹果官网 appleid.apple.com 创建美国账号，用大陆手机号收验证码，付款方式选 None 并填免税州地址，再到 App Store 完成激活。含无法创建账户、没有 None 选项、账号被锁等排查办法。'
 image: '/images/tutorials/how-to-register-us-apple-id/create-account.png'

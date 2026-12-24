@@ -1,5 +1,6 @@
 ---
 publishDate: 2026-07-31T00:00:00Z
+updateDate: 2026-12-23T00:00:00Z
 title: 'Stash 详细使用教程与节点配置指南 (2026最新版)'
 excerpt: '2026最新 Stash 详细使用教程与节点配置指南。面向 iOS 与 macOS 用户的规则分流客户端，手把手教你非国区 App Store 下载、机场订阅链接导入、分流策略组选择与家庭网络按需连接设置。'
 image: '/images/tutorials/stash-tutorial/banner.jpg'

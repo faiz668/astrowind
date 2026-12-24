@@ -1,5 +1,6 @@
 ---
 publishDate: 2026-07-31T00:00:00Z
+updateDate: 2026-12-09T00:00:00Z
 title: '2026最新 v2rayN 使用教程快速入门篇'
 excerpt: '2026最新 v2rayN Windows 客户端使用教程快速入门篇。提供官方正版下载、Xray/sing-box 核心解压配置、机场订阅链接一键导入、系统代理开启与快捷键切换设置，手把手教新手快速上手。'
 image: '/images/tutorials/v2rayn-tutorial/banner.jpg'

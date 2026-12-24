@@ -1,5 +1,6 @@
 ---
 publishDate: 2026-12-12T00:00:00Z
+updateDate: 2026-12-23T00:00:00Z
 title: '2026年第一梯队机场推荐：WgetCloud 与 TAG 怎么选'
 excerpt: '2026年第一梯队机场推荐：顶级档 WgetCloud ¥99/月起 230G、TAG ¥185/季起 250G/月，线路、节点、适合谁一次说清；预算没到顶级档，再看高端档 MESL 与 SSRDOG。价格 2026.12 核对，以官网为准。'
 category: 'guides'

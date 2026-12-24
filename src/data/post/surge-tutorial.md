@@ -1,5 +1,6 @@
 ---
 publishDate: 2026-07-31T00:00:00Z
+updateDate: 2026-12-23T00:00:00Z
 title: 'Surge (macOS / iOS) 详细使用教程与节点配置指南 (2026最新版)'
 excerpt: '2026最新 Surge (macOS / iOS) 详细使用教程与节点配置指南。专业级网络调试与代理工具入门，包含模块配置、机场托管订阅导入、MitM 与出站规则设置，助你打造稳定省电的网络体验。'
 image: '/images/tutorials/surge-tutorial/banner.jpg'

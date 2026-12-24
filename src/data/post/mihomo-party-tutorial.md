@@ -1,5 +1,6 @@
 ---
 publishDate: 2026-07-31T00:00:00Z
+updateDate: 2026-12-23T00:00:00Z
 title: 'Mihomo Party 详细使用教程与节点配置指南 (2026最新版)'
 excerpt: '2026最新 Mihomo Party 详细使用教程与节点配置指南。专为 macOS 与 Windows 设计的高颜值代理客户端，提供正版安装包下载、机场订阅导入、侧边栏快捷切换与覆写规则配置，新手开箱即用。'
 image: '/images/tutorials/mihomo-party-tutorial/banner.jpg'

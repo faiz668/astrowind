@@ -1,6 +1,6 @@
 ---
 publishDate: 2026-07-31T00:00:00Z
-updateDate: 2026-12-14T00:00:00Z
+updateDate: 2026-12-23T00:00:00Z
 title: 'FlClash 教程 2026：下载安装、导入订阅与节点测速（Windows/macOS/Android）'
 excerpt: 'FlClash 教程：开源多平台代理客户端，支持 Windows、macOS、Android、Linux。本文讲官方下载、导入机场订阅、规则与全局模式区别、TUN 与系统代理怎么选，以及导入失败、启动后没网、延迟超时等常见报错排查。'
 image: '/images/tutorials/flclash-tutorial/banner.webp'

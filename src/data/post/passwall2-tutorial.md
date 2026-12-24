@@ -1,5 +1,6 @@
 ---
 publishDate: 2026-07-31T00:00:00Z
+updateDate: 2026-12-23T00:00:00Z
 title: 'PassWall 2 详细使用教程与软路由配置指南 (2026最新版)'
 excerpt: '2026最新 PassWall 2 详细使用教程与软路由配置指南。针对 OpenWrt 固件提供 PassWall 2 插件安装、机场节点批量添加、自动切换备份节点、TCP/UDP 分流设置，实现全家设备高速无感跨境访问。'
 image: '/images/tutorials/passwall2-tutorial/banner.jpg'

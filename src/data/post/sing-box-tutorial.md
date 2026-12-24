@@ -1,5 +1,6 @@
 ---
 publishDate: 2026-07-31T00:00:00Z
+updateDate: 2026-12-23T00:00:00Z
 title: '2026最新 sing-box 使用教程快速入门篇'
 excerpt: '2026最新 sing-box 通用代理客户端使用教程快速入门篇。支持 Windows/macOS/Android/iOS 全平台，提供各版本正版下载地址、机场订阅导入、自定义分流规则及 TUN 虚拟网卡模式配置指南。'
 image: '/images/tutorials/sing-box-tutorial/banner.jpg'

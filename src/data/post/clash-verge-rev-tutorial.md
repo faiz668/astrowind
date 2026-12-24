@@ -1,5 +1,6 @@
 ---
 publishDate: 2026-07-31T00:00:00Z
+updateDate: 2026-12-09T00:00:00Z
 title: 'Clash Verge Rev 详细使用教程与节点配置指南 (2026最新版)'
 excerpt: '2026最新 Clash Verge Rev 详细使用教程与节点配置指南。涵盖 Windows 与 Mac 官方正版下载、中文语言设置、机场节点订阅一键导入、TUN 模式开启及常见连不上、端口冲突等问题快速解决方案。'
 image: '/images/tutorials/clash-verge-rev-tutorial/home-traffic.png'

@@ -1,5 +1,6 @@
 ---
 publishDate: 2026-12-08T00:00:00Z
+updateDate: 2026-12-10T00:00:00Z
 title: 'Quantumult X 教程：iOS 导入订阅、选节点与运行模式'
 excerpt: 'Quantumult X（圈 X）是 iOS 上功能最强的代理客户端，付费下载，规则分流、重写、脚本都能自己改。本文讲怎么用境外 Apple ID 购买、导入机场订阅、选节点、切运行模式，以及订阅更新失败怎么办。'
 category: 'tutorials'

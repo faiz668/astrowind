@@ -1,5 +1,6 @@
 ---
 publishDate: 2026-07-31T00:00:00Z
+updateDate: 2026-12-22T00:00:00Z
 title: '全平台科学上网客户端下载与安装指南 (2026最新版)'
 excerpt: '全平台科学上网客户端下载与安装指南 (2026最新版)。汇集 Windows、macOS、Android、iOS 及软路由主流客户端正版安全下载地址、协议内核支持对比与新手快速入门图文教程，一站式搞定配置。'
 image: '/images/tutorials/clients/banner.jpg'
