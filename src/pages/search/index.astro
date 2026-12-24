@@ -19,6 +19,8 @@ const SEARCH_INDEX_WITH_POSTS = [...SEARCH_INDEX, ...postEntries];
 const metadata = {
   title: '站内搜索',
   description: '搜本站全部页面：推荐、测评、教程、工具。输入关键词即时过滤，不走后端。',
+  // 搜索页 noindex：GSC 把 SearchAction 模板 URL /search/?q={search_term_string} 报软 404（2026-12-24 复盘实查）
+  robots: { index: false, follow: true },
 };
 ---
 
