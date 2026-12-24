@@ -2,7 +2,7 @@
 publishDate: 2026-12-12T00:00:00Z
 updateDate: 2026-12-23T00:00:00Z
 title: '2026年第一梯队机场推荐：WgetCloud 与 TAG 怎么选'
-excerpt: '2026年第一梯队机场推荐：顶级档 WgetCloud ¥99/月起 230G、TAG ¥185/季起 250G/月，线路、节点、适合谁一次说清；预算没到顶级档，再看高端档 MESL 与 SSRDOG。价格 2026.12 核对，以官网为准。'
+excerpt: '2026年第一梯队机场推荐：顶级档 WgetCloud ¥79/月起 160G、TAG ¥185/季起 250G/月，线路、节点、适合谁一次说清；预算没到顶级档，再看高端档 MESL 与 SSRDOG。价格 2026.12 核对，以官网为准。'
 category: 'guides'
 tags:
   - '机场推荐'
@@ -13,12 +13,12 @@ tags:
 
 ## WgetCloud：商务办公选它
 
-- **价格**：¥99/月起，230G
+- **价格**：¥79/月起，160G
 - **线路**：华为云 BGP + IEPL 专线，企业级 SLA 保障，单节点限额 400 人
 - **节点**：实测 62 个节点，精品档覆盖 19 个地区
 - **解锁**：Netflix、Disney+、HBO Max、ChatGPT、Claude 按节点而异，不保证每个节点现时可用，欧洲节点多数不支持 Netflix
 
-适合外贸跨境协作、天天开视频会议、机场断一次就耽误事的人。买的是上限和省心。短板也直说：起步 ¥99/月不便宜，退款说法两来源矛盾，下单前自己再核一遍。
+适合外贸跨境协作、天天开视频会议、机场断一次就耽误事的人。买的是上限和省心。短板也直说：起步 ¥79/月不便宜，退款说法两来源矛盾，下单前自己再核一遍。
 
 [WgetCloud 详情](/reviews/airport/wgetcloud/) · <a href="https://invite.wgetcloud.ltd/auth/register?code=3JoxCs" target="_blank" rel="sponsored noopener noreferrer">去 WgetCloud 注册</a>
 
@@ -35,7 +35,7 @@ tags:
 
 ## 两家怎么选
 
-要稳定办公、视频会议不断线，选 WgetCloud。要节点国家多、IP 原生，选 TAG。一个月流量用不满 230G、也不需要冷门节点的，两家都不用上，往下看高端档。
+要稳定办公、视频会议不断线，选 WgetCloud。要节点国家多、IP 原生，选 TAG。一个月流量用不满 160G、也不需要冷门节点的，两家都不用上，往下看高端档。
 
 ## 预算没到顶级档：高端档两家
 

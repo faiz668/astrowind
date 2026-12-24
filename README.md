@@ -15,7 +15,7 @@
 | [扬帆云](https://ml.yfqz1.net/register?code=cAQNg9T5)               | 性价比均衡 | ¥19.99/月起 | 100GB    | LV3 部分 IEPL 专线，LV4 全 IEPL 专线，月付门槛最低         | [详情](https://www.jichang.world/reviews/airport/yangfan/)   |
 | [SSRDOG](https://st2.hosbb.com/#/register?code=gbLC6Z1R)            | 高端专线   | ¥105/季起   | 150GB/月 | 深港 IEPL 专线，最高 500Mbps，AnyTLS                       | [详情](https://www.jichang.world/reviews/airport/ssrdog/)    |
 | [TAG Internet](https://tagss.pro/#/auth/IU7uKdqf)                   | 顶级       | ¥185/季起   | 250G/月  | 海南-香港 IEPL 专线，全球 100+ 国家冷门节点，原生住宅 IP   | [详情](https://www.jichang.world/reviews/airport/tag/)       |
-| [WgetCloud](https://invite.wgetcloud.ltd/auth/register?code=3JoxCs) | 顶级       | ¥99/月起    | 230G     | 华为云 BGP + IEPL 专线，企业级 SLA，单节点限额 400 人      | [详情](https://www.jichang.world/reviews/airport/wgetcloud/) |
+| [WgetCloud](https://invite.wgetcloud.ltd/auth/register?code=3JoxCs) | 顶级       | ¥79/月起    | 160G     | 华为云 BGP + IEPL 专线，企业级 SLA，单节点限额 400 人      | [详情](https://www.jichang.world/reviews/airport/wgetcloud/) |
 
 > 核实口径：尔湾云、疾风云、MESL、扬帆云为 2026.12 官网登录核实；SSRDOG、TAG、WgetCloud 为第三方资料整理，未经官网逐家核实。价格与条款以官网结算页为准。
 
@@ -66,7 +66,7 @@
 - 大带宽、年付性价比：MESL ¥155/年，50G/月，折合 ¥12.9/月，10Gbps。
 - 深港专线、季付：SSRDOG ¥105/季，150GB/月，折合 ¥35/月。
 - 全球冷门节点漫游：TAG ¥185/季，250G/月，折合 ¥61.7/月。
-- 企业级、商务办公：WgetCloud ¥99/月，230G。
+- 企业级、商务办公：WgetCloud ¥79/月，160G。
 
 先月付或小额套餐试水，稳定再续长期。价格与套餐以官网结算页为准。
 

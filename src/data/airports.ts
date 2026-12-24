@@ -521,15 +521,15 @@ export const AIRPORTS: Airport[] = [
     listed: true,
     group: 'top',
     groupLabel: '顶级',
-    monthlyValue: 99,
-    price: '¥99/月起',
-    traffic: '230G',
+    monthlyValue: 79,
+    price: '¥79/月起',
+    traffic: '160G',
     line: '华为云 BGP + IEPL 专线，企业级 SLA。解锁 Netflix / Disney+ / HBO Max / ChatGPT / Claude。',
     description: '顶级：商务办公与企业级 SLA 标杆。华为云 BGP + IEPL 专线，企业级 SLA 保障，单节点严格限额 400 人。',
     metaDescription:
-      'WgetCloud 顶级机场测评：¥99/月起（230G/月），华为云 BGP + IEPL 专线，企业级 SLA 保障，单节点限额 400 人，实测 62 个节点。解锁 Netflix、Disney+、HBO Max、ChatGPT；退款说法两来源矛盾；精品 ¥357/季 270GB/月。价格以官网为准。',
+      'WgetCloud 顶级机场测评：¥79/月起（160G/月），华为云 BGP + IEPL 专线，企业级 SLA 保障，单节点限额 400 人，实测 62 个节点。解锁 Netflix、Disney+、HBO Max、ChatGPT；退款说法两来源矛盾；精品 ¥357/季 270GB/月。价格以官网为准。',
     facts: [
-      { label: '起步资费', value: '¥99/月（230G）' },
+      { label: '起步资费', value: '¥79/月（160G）' },
       { label: '物理线路', value: '华为云 BGP + IEPL 专线，自建骨干 BGP / IEPL 跨境' },
       { label: '核心亮点', value: '企业级 SLA 保障，单节点严格限额 400 人' },
       { label: '解锁能力', value: '全系深度解锁 Netflix、Disney+、HBO Max、ChatGPT、Claude' },
@@ -540,8 +540,8 @@ export const AIRPORTS: Airport[] = [
       { slug: 'jifeng', blurb: '性价比均衡：¥24.99/月 100GB，BGP 中转 + IPLC 专线。' },
       { slug: 'tag', blurb: '顶级：¥185/季 250G/月，海南-香港 IEPL。' },
     ],
-    searchDescription: '¥99/月 230G，华为云 BGP + IEPL 专线',
-    searchKeywords: 'WgetCloud 99 230G BGP IEPL Netflix',
+    searchDescription: '¥79/月 160G，华为云 BGP + IEPL 专线',
+    searchKeywords: 'WgetCloud 79 160G BGP IEPL Netflix',
     plans: [
       { name: '基础', price: '¥297/季', traffic: '230GB/月', note: '月付 ¥79/月 160GB' },
       { name: '优质', price: '¥327/季', traffic: '250GB/月', note: '月付 ¥89/月 180GB' },
@@ -561,7 +561,7 @@ export const AIRPORTS: Airport[] = [
       fit: '外贸企业跨境协作、需要企业级 SLA 与高并发连接的商务团队。',
       source: 'third-party',
     },
-    offer: { price: 99, period: '月' },
+    offer: { price: 79, period: '月' },
   },
 ];
 

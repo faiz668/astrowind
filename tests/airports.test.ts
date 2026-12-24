@@ -50,7 +50,7 @@ test('sorted by monthlyValue ascending, slugs and values match the live order', 
   );
   assert.deepEqual(
     sorted.map((a) => a.monthlyValue),
-    [12.92, 19.99, 24.99, 24.99, 35, 61.67, 99]
+    [12.92, 19.99, 24.99, 24.99, 35, 61.67, 79]
   );
 });
 
@@ -62,7 +62,7 @@ test('compare zone puts monthly-payable first, then non-monthly, each by monthly
   );
   assert.deepEqual(
     sorted.map((a) => a.monthlyValue),
-    [19.99, 24.99, 24.99, 99, 12.92, 35, 61.67]
+    [19.99, 24.99, 24.99, 79, 12.92, 35, 61.67]
   );
   // 第一张必须是能月付的最便宜那家（扬帆云 ¥19.99/月），而不是折合最便宜的 MESL（仅年付）。
   assert.equal(sorted[0].slug, 'yangfan');
@@ -113,7 +113,7 @@ test('price and traffic copy matches the live site', () => {
     jifeng: ['¥24.99/月起', '100GB'],
     ssrdog: ['¥105/季起', '150GB/月'],
     tag: ['¥185/季起', '250G/月'],
-    wgetcloud: ['¥99/月起', '230G'],
+    wgetcloud: ['¥79/月起', '160G'],
     yangfan: ['¥19.99/月起', '100GB'],
   };
   for (const a of AIRPORTS) {
@@ -205,9 +205,9 @@ test('search entries derive titles, descriptions, hrefs and keywords', () => {
   const want: Record<string, { title: string; description: string; href: string; keywords: string }> = {
     wgetcloud: {
       title: 'WgetCloud 机场测评',
-      description: '¥99/月 230G，华为云 BGP + IEPL 专线',
+      description: '¥79/月 160G，华为云 BGP + IEPL 专线',
       href: '/reviews/airport/wgetcloud/',
-      keywords: 'WgetCloud 99 230G BGP IEPL Netflix',
+      keywords: 'WgetCloud 79 160G BGP IEPL Netflix',
     },
     mesl: {
       title: 'MESL 机场测评',
@@ -331,7 +331,7 @@ test('offer price and period match the real starting price', () => {
     jifeng: { price: 24.99, period: '月' },
     ssrdog: { price: 105, period: '季' },
     tag: { price: 185, period: '季' },
-    wgetcloud: { price: 99, period: '月' },
+    wgetcloud: { price: 79, period: '月' },
     yangfan: { price: 19.99, period: '月' },
   };
   for (const a of AIRPORTS) {
