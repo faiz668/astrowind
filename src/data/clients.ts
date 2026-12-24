@@ -181,25 +181,25 @@ export const CLIENTS: ClientApp[] = [
     platforms: 'Windows / macOS / Linux / Android / iOS',
     group: '桌面（Windows / macOS / Linux）',
     description: '新一代代理内核本体，协议与规则能力强，适合进阶用户自配，免费开源。',
-    version: 'v1.14.10',
-    updated: '2026-12-18',
+    version: 'v1.14.11',
+    updated: '2026-12-23',
     downloads: [
-      { label: 'Windows', url: 'https://github.com/SagerNet/sing-box/releases/download/v1.14.10/SFW-1.14.10-x64.exe' },
+      { label: 'Windows', url: 'https://github.com/SagerNet/sing-box/releases/download/v1.14.11/SFW-1.14.11-x64.exe' },
       {
         label: 'macOS (Apple 芯片)',
-        url: 'https://github.com/SagerNet/sing-box/releases/download/v1.14.10/SFM-1.14.10-Apple.pkg',
+        url: 'https://github.com/SagerNet/sing-box/releases/download/v1.14.11/SFM-1.14.11-Apple.pkg',
       },
       {
         label: 'macOS (Intel)',
-        url: 'https://github.com/SagerNet/sing-box/releases/download/v1.14.10/SFM-1.14.10-Intel.pkg',
+        url: 'https://github.com/SagerNet/sing-box/releases/download/v1.14.11/SFM-1.14.11-Intel.pkg',
       },
       {
         label: 'Android',
-        url: 'https://github.com/SagerNet/sing-box/releases/download/v1.14.10/SFA-1.14.10-arm64-v8a.apk',
+        url: 'https://github.com/SagerNet/sing-box/releases/download/v1.14.11/SFA-1.14.11-arm64-v8a.apk',
       },
       {
         label: 'Linux (deb)',
-        url: 'https://github.com/SagerNet/sing-box/releases/download/v1.14.10/SFL-1.14.10-amd64.deb',
+        url: 'https://github.com/SagerNet/sing-box/releases/download/v1.14.11/SFL-1.14.11-amd64.deb',
       },
     ],
     releaseUrl: 'https://github.com/SagerNet/sing-box/releases',
