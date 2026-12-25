@@ -74,6 +74,9 @@ test('llms.txt exists and lists all 7 airports with price, traffic and group', (
   assert.ok(txt.includes('/reviews/airport-method/'), 'llms.txt must link the method page');
   assert.ok(txt.includes('官网核对信息，非自建测速'), 'llms.txt must state the method');
   assert.ok(txt.includes('/llms-full.txt'), 'llms.txt must point to the full version');
+  for (const href of ['/reviews/method/', '/tutorials/ai-network/', '/tutorials/account-network-faq/']) {
+    assert.ok(txt.includes(href), `llms.txt must link key page ${href}`);
+  }
 });
 
 test('llms.txt links use the configured site base and contain no invite codes', () => {
