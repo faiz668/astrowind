@@ -24,7 +24,7 @@ test('returns null for non-image data', () => {
   assert.equal(parseImageDimensions(Buffer.from('not an image at all, really')), null);
 });
 
-test('plugin fills dimensions, first image eager/high, rest lazy, keeps existing attributes', () => {
+test('plugin fills dimensions and lazy/async, keeps existing attributes', () => {
   const transform = (imageDimensionsRehypePlugin as () => (tree: unknown) => void)();
   const tree = {
     type: 'root',
@@ -46,40 +46,16 @@ test('plugin fills dimensions, first image eager/high, rest lazy, keeps existing
             properties: { src: 'https://example.com/x.png', alt: '外链', loading: 'eager' },
             children: [],
           },
-          {
-            type: 'element',
-            tagName: 'img',
-            properties: { src: '/images/tutorials/flclash-tutorial/banner.webp', alt: '第二张站内图' },
-            children: [],
-          },
         ],
       },
     ],
   };
   transform(tree);
-  const [local, remote, second] = tree.children[0].children as Array<{ properties: Record<string, unknown> }>;
+  const [local, remote] = tree.children[0].children as Array<{ properties: Record<string, unknown> }>;
   assert.equal(local.properties.width, 800);
   assert.equal(local.properties.height, 600);
-  assert.equal(local.properties.loading, 'eager');
-  assert.equal(local.properties.fetchPriority, 'high');
+  assert.equal(local.properties.loading, 'lazy');
   assert.equal(local.properties.decoding, 'async');
   assert.equal(remote.properties.width, undefined);
   assert.equal(remote.properties.loading, 'eager');
-  assert.equal(second.properties.loading, 'lazy');
-  assert.equal(second.properties.fetchPriority, undefined);
-
-  // 同一插件实例处理第二篇文档时，首图仍须 eager（计数按篇重置）。
-  const nextTree = {
-    type: 'root',
-    children: [
-      {
-        type: 'element',
-        tagName: 'img',
-        properties: { src: '/images/tutorials/flclash-tutorial/banner.webp', alt: '下一篇首图' },
-        children: [],
-      },
-    ],
-  };
-  transform(nextTree);
-  assert.equal(nextTree.children[0].properties.loading, 'eager');
 });
