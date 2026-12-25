@@ -23,7 +23,7 @@ tags:
 推荐使用系统自带 Edge 或 Chrome 浏览器直接下载：
 
 - 👉 [小飞机网盘下载（直连免代理）](https://share.feijipan.com/s/YAbcbhC9)
-- 👉 [蓝奏云网盘下载（直连免代理）](http://wwaoz.appbco.com/ieBxy3qtmr2f)
+- 👉 [蓝奏云网盘下载（直连免代理）](http://wwaoz.vovo2.com/ieBxy3qtmr2f)
 
 ---
 
@@ -39,7 +39,7 @@ tags:
 若首次启动提示缺失 `XXXX.DLL` 动态链接库文件，可下载以下修复工具进行环境修复（两个组件均需下载安装）：
 
 - 👉 [小飞机网盘：DLL 修复工具下载](https://share.feijipan.com/s/xbbWAQJ4)
-- 👉 [蓝奏云网盘：DLL 修复工具下载](http://wwaoz.appbco.com/b016ku3vra)
+- 👉 [蓝奏云网盘：DLL 修复工具下载](http://wwaoz.vovo2.com/b016ku3vra)
 
 ### 3. 防火墙安全授权
 

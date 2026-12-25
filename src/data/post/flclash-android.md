@@ -26,7 +26,7 @@ FlClash 是基于 Mihomo（Clash Meta）核心的开源代理客户端，安卓�
 ## 模拟器版本下载
 
 👉 [小飞机网盘](https://share.feijipan.com/s/UJb6HJCk)（此网盘无需挂代理，大陆网络可以直接打开）
-👉 [蓝奏云网盘](http://wwaoz.appddo.com/iPZfZ3qwjqhe)（此网盘无需挂代理，大陆网络可以直接打开）
+👉 [蓝奏云网盘](http://wwaoz.vovo2.com/iPZfZ3qwjqhe)（此网盘无需挂代理，大陆网络可以直接打开）
 
 ## 使用教程
 
