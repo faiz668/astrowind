@@ -130,6 +130,8 @@ export const imageDimensionsRehypePlugin: RehypePlugin = () => {
     for (const child of node.children ?? []) walk(child as typeof node);
   };
   return function (tree) {
+    // 插件实例跨文档复用，每篇重置，否则只有全站第一篇的首图能 eager。
+    seenFirstImage = false;
     walk(tree as Parameters<typeof walk>[0]);
   };
 };

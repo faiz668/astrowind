@@ -67,4 +67,19 @@ test('plugin fills dimensions, first image eager/high, rest lazy, keeps existing
   assert.equal(remote.properties.loading, 'eager');
   assert.equal(second.properties.loading, 'lazy');
   assert.equal(second.properties.fetchPriority, undefined);
+
+  // 同一插件实例处理第二篇文档时，首图仍须 eager（计数按篇重置）。
+  const nextTree = {
+    type: 'root',
+    children: [
+      {
+        type: 'element',
+        tagName: 'img',
+        properties: { src: '/images/tutorials/flclash-tutorial/banner.webp', alt: '下一篇首图' },
+        children: [],
+      },
+    ],
+  };
+  transform(nextTree);
+  assert.equal(nextTree.children[0].properties.loading, 'eager');
 });
