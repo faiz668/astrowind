@@ -25,7 +25,7 @@ test('returns null for non-image data', () => {
 });
 
 test('plugin fills dimensions and lazy/async, keeps existing attributes', () => {
-  const transform = imageDimensionsRehypePlugin() as (tree: unknown) => void;
+  const transform = (imageDimensionsRehypePlugin as () => (tree: unknown) => void)();
   const tree = {
     type: 'root',
     children: [
@@ -51,7 +51,7 @@ test('plugin fills dimensions and lazy/async, keeps existing attributes', () => 
     ],
   };
   transform(tree);
-  const [local, remote] = tree.children[0].children;
+  const [local, remote] = tree.children[0].children as Array<{ properties: Record<string, unknown> }>;
   assert.equal(local.properties.width, 800);
   assert.equal(local.properties.height, 600);
   assert.equal(local.properties.loading, 'lazy');
