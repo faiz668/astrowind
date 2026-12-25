@@ -119,7 +119,7 @@ tags:
 
 - 退出后页面自动返回顶部，输入刚刚注册的美区 Apple ID 和密码，点击 **登录 (Sign In)**。
 - 输入手机接收到的双重认证短信验证码完成验证。
-  ![App Store退出原账号与登录新账号示意图](/images/tutorials/how-to-register-us-apple-id/app-store-switch-account.png)
+  ![App Store退出原账号与登录新账号示意图](/images/tutorials/how-to-register-us-apple-id/app-store-switch-account.webp)
 
 1. **完成首次使用检查 (Review)**：
 

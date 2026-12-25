@@ -40,7 +40,7 @@ Stash 是一款 iOS/tvOS/macOS 平台基于规则的多协议代理客户端，�
 ### 官网下载
 
 **Stash官网**下载地址：[https://apps.apple.com/us/app/stash-rule-based-proxy/id1596063349](https://apps.apple.com/us/app/stash-rule-based-proxy/id1596063349)，Stash 只能使用非大陆区苹果 Apple Store 下载，推荐使用美区 Apple ID 登录后在美区 Apple Store 下载。
-![Stash App Store 下载](/images/tutorials/stash-tutorial/app-store-download.png)
+![Stash App Store 下载](/images/tutorials/stash-tutorial/app-store-download.webp)
 
 ### 购买价格
 
