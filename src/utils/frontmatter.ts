@@ -100,6 +100,8 @@ const localImageDimensions = (src: string) => {
 };
 
 export const imageDimensionsRehypePlugin: RehypePlugin = () => {
+  // 正文首图多半是 LCP 元素，lazy 会拖慢最大内容绘制：首图 eager + 高优先级，其余 lazy。
+  let seenFirstImage = false;
   const walk = (node: {
     type?: string;
     tagName?: string;
@@ -116,7 +118,13 @@ export const imageDimensionsRehypePlugin: RehypePlugin = () => {
           properties.height = dims.height;
         }
       }
-      if (!properties.loading) properties.loading = 'lazy';
+      if (!seenFirstImage) {
+        seenFirstImage = true;
+        if (!properties.loading) properties.loading = 'eager';
+        if (!properties.fetchPriority) properties.fetchPriority = 'high';
+      } else if (!properties.loading) {
+        properties.loading = 'lazy';
+      }
       if (!properties.decoding) properties.decoding = 'async';
     }
     for (const child of node.children ?? []) walk(child as typeof node);
