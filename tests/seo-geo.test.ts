@@ -458,3 +458,15 @@ test('listing and guide pages emit JSON-LD (ItemList/Article/BreadcrumbList), no
     'tutorials index must emit BreadcrumbList'
   );
 });
+
+test('every page head advertises the RSS feed for discovery', () => {
+  for (const rel of ['index.html', 'airport/index.html', 'reviews/airport/mesl/index.html']) {
+    const html = readDist(rel);
+    assert.ok(
+      /<link[^>]+rel="alternate"[^>]+type="application\/rss\+xml"[^>]+href="\/rss\.xml"/.test(html) ||
+        /<link[^>]+href="\/rss\.xml"[^>]+rel="alternate"/.test(html),
+      `${rel} must advertise /rss.xml via rel=alternate`
+    );
+  }
+  assert.ok(existsSync(join(DIST, 'rss.xml')), 'dist/rss.xml must exist');
+});
