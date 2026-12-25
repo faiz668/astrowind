@@ -7,6 +7,9 @@
 import Layout from '~/layouts/PageLayout.astro';
 import Hero from '~/components/widgets/Hero.astro';
 import Features2 from '~/components/widgets/Features2.astro';
+import StructuredData from '~/components/common/StructuredData.astro';
+import { SITE } from 'astrowind:config';
+import { getCanonical } from '~/utils/permalinks';
 import { LISTED_AIRPORTS, getAirportCardDescription, getAirportDisplayPrice, type AirportGroup } from '~/data/airports';
 
 const COUNT = LISTED_AIRPORTS.length;
@@ -26,9 +29,41 @@ const metadata = {
   title: '机场推荐',
   description: `科学上网订阅推荐：全部 ${COUNT} 个机场按使用场景分组——顶级、性价比均衡、高端专线。`,
 };
+const pageUrl = String(getCanonical('/airport/'));
+
+// ItemList + BreadcrumbList：与场景页同口径，只写页面可见的真实字段；
+// 顺序与页面分组卡片一致（顶级→高端专线→性价比均衡，组内折合月价升序）。
+const orderedAirports = (['top', 'premium', 'balanced'] as AirportGroup[]).flatMap((group) =>
+  LISTED_AIRPORTS.filter((a) => a.group === group).sort((a, b) => a.monthlyValue - b.monthlyValue)
+);
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'ItemList',
+      name: metadata.title,
+      url: pageUrl,
+      numberOfItems: orderedAirports.length,
+      itemListElement: orderedAirports.map((a, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        name: a.name,
+        url: `${SITE?.site}/reviews/airport/${a.slug}/`,
+      })),
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: '首页', item: String(getCanonical('/')) },
+        { '@type': 'ListItem', position: 2, name: metadata.title, item: pageUrl },
+      ],
+    },
+  ],
+};
 ---
 
 <Layout metadata={metadata}>
+  <StructuredData slot="head" schema={schema} />
   <Hero
     title="机场推荐"
     subtitle={`全部 ${COUNT} 个机场按使用场景分组。先月付短周期验证，再对照测评与风险状态；陌生商家先月付。`}

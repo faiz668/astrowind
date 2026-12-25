@@ -7,7 +7,8 @@ import Hero from '~/components/widgets/Hero.astro';
 import Features2 from '~/components/widgets/Features2.astro';
 import Headline from '~/components/ui/Headline.astro';
 import { fetchPosts } from '~/utils/blog';
-import { getPermalink } from '~/utils/permalinks';
+import { getCanonical, getPermalink } from '~/utils/permalinks';
+import StructuredData from '~/components/common/StructuredData.astro';
 import { TUTORIAL_GROUPS } from '~/data/tutorial-groups';
 import type { Post } from '~/types';
 
@@ -15,6 +16,22 @@ const metadata = {
   title: '使用教程',
   description:
     '科学上网选路指南与 19 篇客户端教程：先分清买机场、下客户端还是自建，再按 Windows、macOS、iOS、安卓、路由器找对应的客户端教程，含 Hiddify、NekoBox、Quantumult X、Shadowrocket、V2RayNG、OpenClash 等。',
+};
+
+const pageUrl = String(getCanonical('/tutorials/'));
+
+// BreadcrumbList：与教程子页同口径，只写页面可见的真实字段。
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: '首页', item: String(getCanonical('/')) },
+        { '@type': 'ListItem', position: 2, name: metadata.title, item: pageUrl },
+      ],
+    },
+  ],
 };
 
 // 客户端/平台分组见 src/data/tutorial-groups.ts（与文章页“相关教程”共用单一数据源）。
@@ -30,6 +47,7 @@ const totalArticles = groups.reduce((n, group) => n + group.posts.length, 0);
 ---
 
 <Layout metadata={metadata}>
+  <StructuredData slot="head" schema={schema} />
   <Hero
     title="使用教程"
     subtitle="先选路，再按设备找教程：3 篇选路指南 + 19 篇客户端教程与指南。"

@@ -5,15 +5,46 @@ import Layout from '~/layouts/PageLayout.astro';
 import Hero from '~/components/widgets/Hero.astro';
 import Content from '~/components/widgets/Content.astro';
 import Features2 from '~/components/widgets/Features2.astro';
+import StructuredData from '~/components/common/StructuredData.astro';
+import { SITE } from 'astrowind:config';
+import { getCanonical } from '~/utils/permalinks';
 import { LISTED_AIRPORTS } from '~/data/airports';
 
 const metadata = {
   title: '机场核对方法',
   description: `${LISTED_AIRPORTS.length} 家机场的价格、流量、线路怎么来的：官网链接逐个核对；官网核对信息，非自建测速。`,
 };
+const pageUrl = String(getCanonical('/reviews/airport-method/'));
+
+// Article + BreadcrumbList：只写页面可见的真实字段，不编评分、不加 FAQPage（站规）；
+// 上线日期无据，不写 datePublished/dateModified。
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Article',
+      headline: metadata.title,
+      description: metadata.description,
+      author: { '@type': 'Organization', name: SITE?.name, url: String(getCanonical('/')) },
+      publisher: { '@type': 'Organization', name: SITE?.name, url: String(getCanonical('/')) },
+      articleSection: '测评',
+      inLanguage: 'zh-CN',
+      mainEntityOfPage: pageUrl,
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: '首页', item: String(getCanonical('/')) },
+        { '@type': 'ListItem', position: 2, name: '机场测评', item: String(getCanonical('/reviews/airport/')) },
+        { '@type': 'ListItem', position: 3, name: '机场核对方法', item: pageUrl },
+      ],
+    },
+  ],
+};
 ---
 
 <Layout metadata={metadata}>
+  <StructuredData slot="head" schema={schema} />
   <Hero
     title="机场核对方法"
     subtitle="价格、流量、线路怎么来的，先说清楚口径。"

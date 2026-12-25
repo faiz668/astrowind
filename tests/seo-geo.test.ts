@@ -416,3 +416,33 @@ test('choose-route page emits Article and BreadcrumbList JSON-LD, no FAQPage or 
   assert.ok(items[2].item.endsWith('/tutorials/choose-route/'));
   assert.match(html, /<meta[^>]+content="[^"]*买机场订阅[^"]*自建 VPS[^"]*免费节点[^"]*"[^>]+name="description"/);
 });
+
+test('listing and guide pages emit JSON-LD (ItemList/Article/BreadcrumbList), no FAQPage', () => {
+  const listed = AIRPORTS.filter((a) => a.listed);
+  for (const rel of ['airport/index.html', 'reviews/airport/index.html']) {
+    const schemas = ldJson(readDist(rel));
+    const list = schemas.find((s) => s['@type'] === 'ItemList');
+    assert.ok(list, `${rel} must emit ItemList JSON-LD`);
+    assert.equal(list.numberOfItems, listed.length, `${rel} ItemList must cover every listed airport`);
+    const items = list.itemListElement as { position: number; name: string; url: string }[];
+    assert.deepEqual(
+      items.map((i) => i.name).sort(),
+      listed.map((a) => a.name).sort(),
+      `${rel} ItemList names must match listed airports`
+    );
+    assert.ok(schemas.some((s) => s['@type'] === 'BreadcrumbList'), `${rel} must emit BreadcrumbList`);
+  }
+  for (const rel of [
+    'reviews/airport-method/index.html',
+    'reviews/method/index.html',
+    'tutorials/ai-network/index.html',
+    'tutorials/account-network-faq/index.html',
+  ]) {
+    const schemas = ldJson(readDist(rel));
+    assert.ok(schemas.some((s) => s['@type'] === 'Article'), `${rel} must emit Article JSON-LD`);
+    assert.ok(schemas.some((s) => s['@type'] === 'BreadcrumbList'), `${rel} must emit BreadcrumbList`);
+    assert.ok(!schemas.some((s) => s['@type'] === 'FAQPage'), `${rel} must not emit FAQPage JSON-LD`);
+  }
+  const tutorials = ldJson(readDist('tutorials/index.html'));
+  assert.ok(tutorials.some((s) => s['@type'] === 'BreadcrumbList'), 'tutorials index must emit BreadcrumbList');
+});

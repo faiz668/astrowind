@@ -5,14 +5,44 @@ import Layout from '~/layouts/PageLayout.astro';
 import Hero from '~/components/widgets/Hero.astro';
 import Content from '~/components/widgets/Content.astro';
 import Features2 from '~/components/widgets/Features2.astro';
+import StructuredData from '~/components/common/StructuredData.astro';
+import { SITE } from 'astrowind:config';
+import { getCanonical } from '~/utils/permalinks';
 
 const metadata = {
   title: '住宅代理测试方法',
   description: '按轮换、粘性、地区命中、协议和受控下载核对证据边界。单次测试只代表当时的套餐、节点和网络环境。',
 };
+const pageUrl = String(getCanonical('/reviews/method/'));
+
+// Article + BreadcrumbList：只写页面可见的真实字段，不编评分、不加 FAQPage（站规）；
+// 上线日期无据，不写 datePublished/dateModified。
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Article',
+      headline: metadata.title,
+      description: metadata.description,
+      author: { '@type': 'Organization', name: SITE?.name, url: String(getCanonical('/')) },
+      publisher: { '@type': 'Organization', name: SITE?.name, url: String(getCanonical('/')) },
+      articleSection: '测评',
+      inLanguage: 'zh-CN',
+      mainEntityOfPage: pageUrl,
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: '首页', item: String(getCanonical('/')) },
+        { '@type': 'ListItem', position: 2, name: '住宅代理测试方法', item: pageUrl },
+      ],
+    },
+  ],
+};
 ---
 
 <Layout metadata={metadata}>
+  <StructuredData slot="head" schema={schema} />
   <Hero
     title="住宅代理测试方法"
     subtitle="按轮换、粘性、地区命中、协议和受控下载核对证据边界。方法公开，结论才能复核。"
