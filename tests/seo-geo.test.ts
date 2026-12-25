@@ -430,7 +430,10 @@ test('listing and guide pages emit JSON-LD (ItemList/Article/BreadcrumbList), no
       listed.map((a) => a.name).sort(),
       `${rel} ItemList names must match listed airports`
     );
-    assert.ok(schemas.some((s) => s['@type'] === 'BreadcrumbList'), `${rel} must emit BreadcrumbList`);
+    assert.ok(
+      schemas.some((s) => s['@type'] === 'BreadcrumbList'),
+      `${rel} must emit BreadcrumbList`
+    );
   }
   for (const rel of [
     'reviews/airport-method/index.html',
@@ -439,10 +442,19 @@ test('listing and guide pages emit JSON-LD (ItemList/Article/BreadcrumbList), no
     'tutorials/account-network-faq/index.html',
   ]) {
     const schemas = ldJson(readDist(rel));
-    assert.ok(schemas.some((s) => s['@type'] === 'Article'), `${rel} must emit Article JSON-LD`);
-    assert.ok(schemas.some((s) => s['@type'] === 'BreadcrumbList'), `${rel} must emit BreadcrumbList`);
+    assert.ok(
+      schemas.some((s) => s['@type'] === 'Article'),
+      `${rel} must emit Article JSON-LD`
+    );
+    assert.ok(
+      schemas.some((s) => s['@type'] === 'BreadcrumbList'),
+      `${rel} must emit BreadcrumbList`
+    );
     assert.ok(!schemas.some((s) => s['@type'] === 'FAQPage'), `${rel} must not emit FAQPage JSON-LD`);
   }
   const tutorials = ldJson(readDist('tutorials/index.html'));
-  assert.ok(tutorials.some((s) => s['@type'] === 'BreadcrumbList'), 'tutorials index must emit BreadcrumbList');
+  assert.ok(
+    tutorials.some((s) => s['@type'] === 'BreadcrumbList'),
+    'tutorials index must emit BreadcrumbList'
+  );
 });
