@@ -172,11 +172,11 @@ test('related sets match the current site, resolve to real airports, exclude sel
 
 test('related blurbs match the current copy', () => {
   const erwanMesl = getRelatedAirports(getAirportBySlug('erwan')!).find((r) => r.airport.slug === 'mesl');
-  assert.equal(erwanMesl?.blurb, '高端专线：¥155/年 50G/月，10Gbps 超大带宽。');
+  assert.equal(erwanMesl?.blurb, '高端专线：¥12.9/月起（年付折合）50G/月，10Gbps 超大带宽。');
   const wgetcloudTag = getRelatedAirports(getAirportBySlug('wgetcloud')!).find((r) => r.airport.slug === 'tag');
   assert.equal(wgetcloudTag?.blurb, '顶级：¥185/季 250G/月，海南-香港 IEPL。');
   const tagMesl = getRelatedAirports(getAirportBySlug('tag')!).find((r) => r.airport.slug === 'mesl');
-  assert.equal(tagMesl?.blurb, '高端专线：¥155/年 50G/月，10Gbps。');
+  assert.equal(tagMesl?.blurb, '高端专线：¥12.9/月起（年付折合）50G/月，10Gbps。');
 });
 
 test('top4 is mesl, erwan, jifeng, yangfan in order with the live pick labels', () => {
@@ -211,7 +211,7 @@ test('search entries derive titles, descriptions, hrefs and keywords', () => {
     },
     mesl: {
       title: 'MESL 机场测评',
-      description: '¥155/年 50G/月，10Gbps',
+      description: '¥12.9/月起（年付折合）50G/月，10Gbps',
       href: '/reviews/airport/mesl/',
       keywords: 'MESL 155 50G IPLC IEPL',
     },

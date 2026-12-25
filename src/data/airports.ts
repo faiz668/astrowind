@@ -157,7 +157,7 @@ export const AIRPORTS: Airport[] = [
       { slug: 'ssrdog', blurb: '高端专线：¥105/季 150G/月，深港 IEPL。' },
     ],
     top3: { pick: '年付大带宽', advantage: '10Gbps 超大带宽，170+ 原生及家宽 IP。' },
-    searchDescription: '¥155/年 50G/月，10Gbps',
+    searchDescription: '¥12.9/月起（年付折合）50G/月，10Gbps',
     searchKeywords: 'MESL 155 50G IPLC IEPL',
     cardSuffix: '年付折合约 ¥12.9/月。',
     plans: [
@@ -220,7 +220,7 @@ export const AIRPORTS: Airport[] = [
     ],
     officialUrl: 'https://ewanwtt.net/auth/register?code=fq9y1j',
     related: [
-      { slug: 'mesl', blurb: '高端专线：¥155/年 50G/月，10Gbps 超大带宽。' },
+      { slug: 'mesl', blurb: '高端专线：¥12.9/月起（年付折合）50G/月，10Gbps 超大带宽。' },
       { slug: 'yangfan', blurb: '性价比均衡：¥19.99/月 100GB，月付门槛全站最低。' },
     ],
     top3: { pick: '原生住宅 IP 首选', advantage: '原生住宅 IP，支持月付。' },
@@ -479,7 +479,7 @@ export const AIRPORTS: Airport[] = [
     billing: '仅季付起',
     monthly: '折合约 ¥61.7/月',
     related: [
-      { slug: 'mesl', blurb: '高端专线：¥155/年 50G/月，10Gbps。' },
+      { slug: 'mesl', blurb: '高端专线：¥12.9/月起（年付折合）50G/月，10Gbps。' },
       { slug: 'ssrdog', blurb: '高端专线：¥105/季 150G/月，深港 IEPL。' },
     ],
     searchDescription: '¥185/季 250G/月，海南-香港 IEPL',
