@@ -20,7 +20,10 @@ const { compact = false } = Astro.props;
             <img
               src={c.image}
               alt={c.imageAlt}
+              width={c.imageWidth}
+              height={c.imageHeight}
               loading="lazy"
+              decoding="async"
               class:list={['w-full object-cover object-top', compact ? 'h-36' : 'h-48']}
             />
             <div class="flex flex-1 flex-col p-5">

@@ -59,3 +59,11 @@ test('plugin fills dimensions and lazy/async, keeps existing attributes', () => 
   assert.equal(remote.properties.width, undefined);
   assert.equal(remote.properties.loading, 'eager');
 });
+
+test('client card images declare real dimensions', async () => {
+  const { CLIENTS } = await import('../src/data/clients.ts');
+  for (const c of CLIENTS) {
+    const dims = parseImageDimensions(readFileSync(join(ROOT, 'public', c.image)));
+    assert.deepEqual({ width: c.imageWidth, height: c.imageHeight }, dims, c.id);
+  }
+});

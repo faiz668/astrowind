@@ -20,6 +20,8 @@ export interface ClientApp {
   tutorialUrl: string;
   image: string;
   imageAlt: string;
+  imageWidth: number;
+  imageHeight: number;
 }
 
 export const CLIENT_GROUPS = ['桌面（Windows / macOS / Linux）', 'Android', 'iOS', '路由器（OpenWrt）'] as const;
@@ -55,6 +57,8 @@ export const CLIENTS: ClientApp[] = [
     tutorialUrl: '/article/clash-verge-rev-tutorial/',
     image: '/images/tutorials/clash-verge-rev-tutorial/home-traffic.png',
     imageAlt: 'Clash Verge Rev 主界面流量统计截图',
+    imageWidth: 1164,
+    imageHeight: 906,
   },
   {
     id: 'flclash',
@@ -90,6 +94,8 @@ export const CLIENTS: ClientApp[] = [
     tutorialUrl: '/article/flclash-tutorial/',
     image: '/images/tutorials/flclash-tutorial/banner.webp',
     imageAlt: 'FlClash 客户端界面截图',
+    imageWidth: 1024,
+    imageHeight: 576,
   },
   {
     id: 'mihomo-party',
@@ -121,6 +127,8 @@ export const CLIENTS: ClientApp[] = [
     tutorialUrl: '/article/mihomo-party-tutorial/',
     image: '/images/tutorials/mihomo-party-tutorial/interface.jpg',
     imageAlt: 'Mihomo Party 主界面截图',
+    imageWidth: 800,
+    imageHeight: 600,
   },
   {
     id: 'v2rayn',
@@ -146,6 +154,8 @@ export const CLIENTS: ClientApp[] = [
     tutorialUrl: '/article/v2rayn-tutorial/',
     image: '/images/tutorials/v2rayn-tutorial/main-interface.jpg',
     imageAlt: 'v2rayN 主界面节点列表截图',
+    imageWidth: 886,
+    imageHeight: 693,
   },
   {
     id: 'hiddify',
@@ -174,6 +184,8 @@ export const CLIENTS: ClientApp[] = [
     tutorialUrl: '/article/how-to-use-hiddify/',
     image: '/images/tutorials/hiddify/hiddify-connected.png',
     imageAlt: 'Hiddify 连接成功界面截图',
+    imageWidth: 1736,
+    imageHeight: 1336,
   },
   {
     id: 'sing-box',
@@ -206,6 +218,8 @@ export const CLIENTS: ClientApp[] = [
     tutorialUrl: '/article/sing-box-tutorial/',
     image: '/images/tutorials/sing-box-tutorial/banner.jpg',
     imageAlt: 'sing-box 客户端示意图',
+    imageWidth: 1024,
+    imageHeight: 538,
   },
   {
     id: 'v2rayng',
@@ -225,6 +239,8 @@ export const CLIENTS: ClientApp[] = [
     tutorialUrl: '/article/how-to-use-v2rayng/',
     image: '/images/tutorials/v2rayng/v2rayng-interface.jpg',
     imageAlt: 'v2rayNG 主界面截图',
+    imageWidth: 720,
+    imageHeight: 1612,
   },
   {
     id: 'nekobox',
@@ -244,6 +260,8 @@ export const CLIENTS: ClientApp[] = [
     tutorialUrl: '/article/how-to-use-nekobox/',
     image: '/images/tutorials/nekobox/nekobox-overview.webp',
     imageAlt: 'NekoBox 主界面截图',
+    imageWidth: 905,
+    imageHeight: 401,
   },
   {
     id: 'shadowrocket',
@@ -255,6 +273,8 @@ export const CLIENTS: ClientApp[] = [
     tutorialUrl: '/article/how-to-use-shadowrocket/',
     image: '/images/tutorials/shadowrocket/shadowrocket-main.jpg',
     imageAlt: 'Shadowrocket 主界面截图',
+    imageWidth: 1125,
+    imageHeight: 2436,
   },
   {
     id: 'quantumult-x',
@@ -266,6 +286,8 @@ export const CLIENTS: ClientApp[] = [
     tutorialUrl: '/article/quantumult-x-tutorial/',
     image: '/images/tutorials/quantumult-x/quantumultx-home.png',
     imageAlt: 'Quantumult X 主界面截图',
+    imageWidth: 473,
+    imageHeight: 1024,
   },
   {
     id: 'stash',
@@ -277,6 +299,8 @@ export const CLIENTS: ClientApp[] = [
     tutorialUrl: '/article/stash-tutorial/',
     image: '/images/tutorials/stash-tutorial/interface-preview.jpg',
     imageAlt: 'Stash 界面预览截图',
+    imageWidth: 473,
+    imageHeight: 1024,
   },
   {
     id: 'surge',
@@ -288,6 +312,8 @@ export const CLIENTS: ClientApp[] = [
     tutorialUrl: '/article/surge-tutorial/',
     image: '/images/tutorials/surge-tutorial/interface.jpg',
     imageAlt: 'Surge 主界面截图',
+    imageWidth: 660,
+    imageHeight: 1434,
   },
   {
     id: 'openclash',
@@ -311,6 +337,8 @@ export const CLIENTS: ClientApp[] = [
     tutorialUrl: '/article/openclash-tutorial/',
     image: '/images/tutorials/openclash/openclash-interface.jpg',
     imageAlt: 'OpenClash 路由器后台界面截图',
+    imageWidth: 1200,
+    imageHeight: 800,
   },
   {
     id: 'passwall2',
@@ -334,5 +362,7 @@ export const CLIENTS: ClientApp[] = [
     tutorialUrl: '/article/passwall2-tutorial/',
     image: '/images/tutorials/passwall2-tutorial/interface.jpg',
     imageAlt: 'PassWall2 路由器后台界面截图',
+    imageWidth: 1200,
+    imageHeight: 800,
   },
 ];
