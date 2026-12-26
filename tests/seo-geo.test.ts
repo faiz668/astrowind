@@ -477,9 +477,7 @@ test('vercel.json ships baseline security headers on every path', () => {
   };
   const entry = (config.headers ?? []).find((h) => h.source === '/(.*)');
   assert.ok(entry, 'vercel.json must define headers for /(.*)');
-  const byKey: Record<string, string> = Object.fromEntries(
-    entry.headers.map((h) => [h.key, h.value])
-  );
+  const byKey: Record<string, string> = Object.fromEntries(entry.headers.map((h) => [h.key, h.value]));
   assert.equal(byKey['X-Content-Type-Options'], 'nosniff');
   assert.equal(byKey['Referrer-Policy'], 'strict-origin-when-cross-origin');
   assert.equal(byKey['X-Frame-Options'], 'SAMEORIGIN');
