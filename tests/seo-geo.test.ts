@@ -470,3 +470,14 @@ test('every page head advertises the RSS feed for discovery', () => {
   }
   assert.ok(existsSync(join(DIST, 'rss.xml')), 'dist/rss.xml must exist');
 });
+
+test('vercel.json ships baseline security headers on every path', () => {
+  const config = JSON.parse(readFileSync(join(ROOT, 'vercel.json'), 'utf8'));
+  const entry = (config.headers ?? []).find((h) => h.source === '/(.*)');
+  assert.ok(entry, 'vercel.json must define headers for /(.*)');
+  const byKey = Object.fromEntries(entry.headers.map((h) => [h.key, h.value]));
+  assert.equal(byKey['X-Content-Type-Options'], 'nosniff');
+  assert.equal(byKey['Referrer-Policy'], 'strict-origin-when-cross-origin');
+  assert.equal(byKey['X-Frame-Options'], 'SAMEORIGIN');
+  assert.match(byKey['Permissions-Policy'] ?? '', /camera=\(\)/);
+});
