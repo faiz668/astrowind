@@ -472,10 +472,14 @@ test('every page head advertises the RSS feed for discovery', () => {
 });
 
 test('vercel.json ships baseline security headers on every path', () => {
-  const config = JSON.parse(readFileSync(join(ROOT, 'vercel.json'), 'utf8'));
+  const config = JSON.parse(readFileSync(join(ROOT, 'vercel.json'), 'utf8')) as {
+    headers?: { source: string; headers: { key: string; value: string }[] }[];
+  };
   const entry = (config.headers ?? []).find((h) => h.source === '/(.*)');
   assert.ok(entry, 'vercel.json must define headers for /(.*)');
-  const byKey = Object.fromEntries(entry.headers.map((h) => [h.key, h.value]));
+  const byKey: Record<string, string> = Object.fromEntries(
+    entry.headers.map((h) => [h.key, h.value])
+  );
   assert.equal(byKey['X-Content-Type-Options'], 'nosniff');
   assert.equal(byKey['Referrer-Policy'], 'strict-origin-when-cross-origin');
   assert.equal(byKey['X-Frame-Options'], 'SAMEORIGIN');
