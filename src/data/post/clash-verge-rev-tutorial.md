@@ -124,5 +124,5 @@ tags:
 ## 🔗 延伸阅读
 
 - [2026年最新好用的机场推荐与节点分享](/reviews/airport/)
-- [Mihomo Party (Clash Party) 详细使用教程](https://www.jichang.world/article/mihomo-party-tutorial)
-- [v2rayN 详细使用教程](https://www.jichang.world/article/v2rayn-tutorial)
+- [Mihomo Party (Clash Party) 详细使用教程](https://www.jichang.world/article/mihomo-party-tutorial/)
+- [v2rayN 详细使用教程](https://www.jichang.world/article/v2rayn-tutorial/)

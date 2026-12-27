@@ -44,7 +44,7 @@ Windows 平台上生命力最持久的经典工具，功能极其全面。
 - **核心优势**：支持内核无缝切换（Xray / sing-box），支持高度自定义的路由规则与抓包调试。
 - **适合人群**：技术极客、需要精细化网络分流与多协议调优的用户。
 - **官方正版下载**：[GitHub Releases 官方直达](https://github.com/2dust/v2rayN/releases)
-- **新手图文教程**：[查看 v2rayN 快速入门教程](https://www.jichang.world/article/v2rayn-tutorial)
+- **新手图文教程**：[查看 v2rayN 快速入门教程](https://www.jichang.world/article/v2rayn-tutorial/)
 
 ---
 
@@ -59,7 +59,7 @@ Windows 平台上生命力最持久的经典工具，功能极其全面。
 - **核心优势**：极低功耗与发热、支持状态栏一键启停、内置最新 Mihomo (Clash Meta) 内核。
 - **适合人群**：所有 MacBook / Mac mini 用户，开箱即用。
 - **官方正版下载**：[GitHub Releases 官方直达](https://github.com/mihomo-party-org/mihomo-party/releases)
-- **新手图文教程**：[查看 Mihomo Party 详细配置教程](https://www.jichang.world/article/mihomo-party-tutorial)
+- **新手图文教程**：[查看 Mihomo Party 详细配置教程](https://www.jichang.world/article/mihomo-party-tutorial/)
 
 ### 🛠️ 备选方案：Surge for Mac / Stash（商业级调试 / 旗舰体验）
 
@@ -68,7 +68,7 @@ macOS 平台上公认最强大的商业级网络代理工具。
 - **核心优势**：工业级精细分流规则、实时网络抓包分析、企业级稳定性。
 - **适合人群**：开发者、网络工程师以及对体验有极致要求的专业用户。
 - **官方正版下载**：[Surge 官网直达](https://nssurge.com/) | [Stash 官网直达](https://stash.ws/)
-- **新手图文教程**：[查看 Surge 使用教程](https://www.jichang.world/article/surge-tutorial) | [查看 Stash 使用教程](https://www.jichang.world/article/stash-tutorial)
+- **新手图文教程**：[查看 Surge 使用教程](https://www.jichang.world/article/surge-tutorial/) | [查看 Stash 使用教程](https://www.jichang.world/article/stash-tutorial/)
 
 ---
 
@@ -94,7 +94,7 @@ Clash 规则在 iOS 平台的官方移植代表，提供近乎桌面级的规则
 - **核心优势**：完全兼容 Clash 规则集、策略组可视化切换、支持按应用/域名精细分流。
 - **适合人群**：熟悉 Clash 配置生态、希望手机与电脑共用规则的高阶用户。
 - **官方正版下载**：[App Store 正版直达](https://apps.apple.com/us/app/stash-rule-based-proxy/id1596063349)
-- **新手图文教程**：[查看 Stash 图文教程](https://www.jichang.world/article/stash-tutorial)
+- **新手图文教程**：[查看 Stash 图文教程](https://www.jichang.world/article/stash-tutorial/)
 
 ---
 
@@ -118,7 +118,7 @@ Clash 规则在 iOS 平台的官方移植代表，提供近乎桌面级的规则
 - **核心优势**：卡片式美观界面、多端操作逻辑一致。
 - **适合人群**：看重界面美观与动画交互的用户。
 - **官方正版下载**：[GitHub Releases 官方直达](https://github.com/chen08209/FlClash/releases)
-- **新手图文教程**：[查看 FlClash 使用教程](https://www.jichang.world/article/flclash-tutorial)
+- **新手图文教程**：[查看 FlClash 使用教程](https://www.jichang.world/article/flclash-tutorial/)
 
 ---
 
@@ -128,7 +128,7 @@ Clash 规则在 iOS 平台的官方移植代表，提供近乎桌面级的规则
 
 若希望家庭所有设备（智能电视、Switch/PS5 游戏主机、家庭 IoT）无需安装软件即可实现全屋无缝出海，推荐在软路由中部署：
 
-- **OpenClash（主流首选）**：基于 Clash/Mihomo 内核，规则与分流极其完善。[查看 OpenClash 软路由配置教程](https://www.jichang.world/article/openclash-tutorial)
+- **OpenClash（主流首选）**：基于 Clash/Mihomo 内核，规则与分流极其完善。[查看 OpenClash 软路由配置教程](https://www.jichang.world/article/openclash-tutorial/)
 - **PassWall 2（备选轻量）**：支持节点故障自动切换，适合追求极简稳定的路由器环境。[查看 PassWall 2 源码与教程](https://github.com/Openwrt-Passwall/openwrt-passwall2)
 
 ---
