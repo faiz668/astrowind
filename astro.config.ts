@@ -132,7 +132,7 @@ export default defineConfig({
       // 取不到（无 git 历史/浅克隆）就不写，不编日期。动态页按其数据源文件算。
       serialize: (item) => {
         const lastmod = sitemapLastmod(new URL(item.url).pathname);
-        return lastmod ? { ...item, lastmod } : item;
+        return lastmod ? { ...item, lastmod: lastmod.toISOString() } : item;
       },
     }),
     mdx(),
