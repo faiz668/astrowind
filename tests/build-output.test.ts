@@ -255,3 +255,45 @@ test('listed switch: homepage counts and detail routes follow LISTED_AIRPORTS', 
     .sort();
   assert.deepEqual(detailDirs, LISTED_AIRPORTS.map((a) => a.slug).sort());
 });
+
+test('2026-12-27 batch: four deepening sections ship, residuals gone, affiliate tracking present', () => {
+  const shadow = readDist('article/how-to-use-shadowrocket/index.html');
+  assert.ok(shadow.includes('节点全部超时怎么办'), 'shadowrocket timeout section must ship');
+  assert.ok(shadow.includes('CONNECT'), 'shadowrocket timeout section must keep CONNECT step');
+  assert.ok(readDist('ip/index.html').includes('买完自己验三步'), '/ip/ ASN verify section must ship');
+  assert.ok(readDist('vps/index.html').includes('便宜的代价'), '/vps/ cost table must ship');
+  assert.ok(
+    readDist('ai-subscriptions/index.html').includes('免费版够不够'),
+    '/ai-subscriptions/ free-tier section must ship'
+  );
+  assert.ok(
+    readDist('ai-subscriptions/index.html').includes('年付到底省不省'),
+    '/ai-subscriptions/ annual section must ship'
+  );
+
+  const home = readDist('index.html');
+  assert.ok(home.includes('affiliate_click'), 'GA affiliate_click tracking must be present');
+  assert.ok(home.includes('风险提示：2026-12-08'), 'SSRDOG risk note must show on homepage ranking');
+  assert.ok(
+    readDist('reviews/airport/ssrdog/index.html').includes('风险提示：2026-12-08'),
+    'SSRDOG risk note must show on detail page'
+  );
+
+  for (const file of walkHtml(DIST)) {
+    const html = readFileSync(file, 'utf8');
+    assert.ok(!html.includes('170+'), `${file} must not contain removed 170+ claim`);
+    assert.ok(!html.includes('先月付试一个月更稳妥'), `${file} must not contain removed homepage sentence`);
+    assert.ok(!html.includes('先月付短周期验证'), `${file} must not contain removed subtitle wording`);
+  }
+  assert.ok(!readDist('llms.txt').includes('170+'), 'llms.txt must not contain 170+');
+  assert.ok(!readDist('llms-full.txt').includes('170+'), 'llms-full.txt must not contain 170+');
+});
+
+test('sitemap carries lastmod and image sitemap lists content images', () => {
+  const sitemap = readDist('sitemap-0.xml');
+  assert.ok(sitemap.includes('<lastmod>'), 'sitemap must carry lastmod');
+  const images = readDist('sitemap-images.xml');
+  assert.ok(images.includes('sitemap-image'), 'image sitemap must declare image namespace');
+  assert.ok((images.match(/<image:image>/g) ?? []).length >= 100, 'image sitemap must list 100+ images');
+  assert.ok(readDist('robots.txt').includes('sitemap-images.xml'), 'robots.txt must reference image sitemap');
+});

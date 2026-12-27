@@ -70,7 +70,8 @@ export const SEARCH_INDEX: SearchEntry[] = [
   },
   {
     title: 'IP 供应商推荐：住宅 IP、静态 IP、机房 IP',
-    description: 'Decodo、Webshare、IPRoyal 与青果、快代理等国内外 IP 供应商价格与用途，静态住宅/住宅轮换/机房区别与 ASN 自查',
+    description:
+      'Decodo、Webshare、IPRoyal 与青果、快代理等国内外 IP 供应商价格与用途，静态住宅/住宅轮换/机房区别与 ASN 自查',
     href: '/ip/',
     keywords: '住宅IP 静态IP 机房IP 代理 Decodo Webshare IPRoyal 青果 快代理',
   },

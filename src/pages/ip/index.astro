@@ -161,7 +161,6 @@ const schema = [
       </table>
     </div>
 
-
     <h2 class="mt-14 text-2xl font-semibold tracking-tight text-heading">先分清两个轴，别被名字绕晕</h2>
     <p class="mt-3 max-w-3xl text-sm leading-relaxed text-muted">
       买 IP 时商家名字五花八门，其实只两个轴：出口挂在谁名下（住宅还是机房），和地址变不变（静态还是轮换）。
@@ -192,7 +191,8 @@ const schema = [
       </table>
     </div>
     <p class="mt-4 max-w-3xl text-sm leading-relaxed text-muted">
-      判断口诀：账号场景看「固定 + 住宅」，采集场景看「轮换 + 量级」，只跑服务看「机房」就够。名字里带「住宅」不等于真住宅，验收看下一节。区别细讲见<a
+      判断口诀：账号场景看「固定 + 住宅」，采集场景看「轮换 +
+      量级」，只跑服务看「机房」就够。名字里带「住宅」不等于真住宅，验收看下一节。区别细讲见<a
         href="/article/residential-vs-datacenter-ip/"
         class="font-semibold text-primary hover:underline">住宅 IP 和机房 IP 区别怎么选 →</a
       >
@@ -204,16 +204,15 @@ const schema = [
     <ol class="mt-4 max-w-3xl list-decimal space-y-2 pl-5 text-sm leading-relaxed text-muted">
       <li>
         <strong class="text-heading">查出口归属</strong>：连上代理后打开 IP 检测页，看 ASN
-        归属——是家庭宽带运营商（如电信/联通/当地 ISP）还是云厂商/机房。显示云厂商，就是机房
-        IP，不管商家叫它什么。
+        归属——是家庭宽带运营商（如电信/联通/当地 ISP）还是云厂商/机房。显示云厂商，就是机房 IP，不管商家叫它什么。
       </li>
       <li>
         <strong class="text-heading">查类型标记</strong>：检测页若标 hosting/datacenter，就是机房；标 residential/ISP
         才对得上住宅宣传。两处对不上，直接找商家退或换。
       </li>
       <li>
-        <strong class="text-heading">查是否独享与固定</strong
-        >：隔天再连一次，出口 IP 变了就不是静态；同一 IP 若频繁弹验证码、多半是共享被滥用，账号场景换独享。
+        <strong class="text-heading">查是否独享与固定</strong>：隔天再连一次，出口 IP 变了就不是静态；同一 IP
+        若频繁弹验证码、多半是共享被滥用，账号场景换独享。
       </li>
     </ol>
     <p class="mt-4 max-w-3xl text-sm leading-relaxed text-muted">

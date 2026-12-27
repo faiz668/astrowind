@@ -23,33 +23,29 @@ const affiliateNames = Object.fromEntries(LISTED_AIRPORTS.map((a) => [new URL(a.
   }
 </script>
 
-{
-  id && (
-    <script is:inline id="affiliate-click-tracking" data-names={JSON.stringify(affiliateNames)} type={scriptType}>
-      {`
-        (function () {
-          if (window.__affiliateClickTracking) return;
-          window.__affiliateClickTracking = true;
-          var names = {};
-          try {
-            names = JSON.parse(document.getElementById('affiliate-click-tracking').dataset.names || '{}');
-          } catch (e) {}
-          document.addEventListener(
-            'click',
-            function (event) {
-              var link = event.target && event.target.closest ? event.target.closest('a[rel~="sponsored"]') : null;
-              if (!link || typeof window.gtag !== 'function') return;
-              var href = link.getAttribute('href') || '';
-              window.gtag('event', 'affiliate_click', {
-                airport_name: names[link.hostname] || link.textContent.trim().slice(0, 40) || 'unknown',
-                page_path: window.location.pathname,
-                transport_type: 'beacon',
-              });
-            },
-            true
-          );
-        })();
-      `}
-    </script>
-  )
-}
+<script is:inline id="affiliate-click-tracking" data-names={JSON.stringify(affiliateNames)} type={scriptType}>
+  (function () {
+    if (!document.getElementById('ga-init').dataset.id) return;
+    if (window.__affiliateClickTracking) return;
+    window.__affiliateClickTracking = true;
+    var names = {};
+    try {
+      names = JSON.parse(document.getElementById('affiliate-click-tracking').dataset.names || '{}');
+    } catch {
+      names = {};
+    }
+    document.addEventListener(
+      'click',
+      function (event) {
+        var link = event.target && event.target.closest ? event.target.closest('a[rel~="sponsored"]') : null;
+        if (!link || typeof window.gtag !== 'function') return;
+        window.gtag('event', 'affiliate_click', {
+          airport_name: names[link.hostname] || link.textContent.trim().slice(0, 40) || 'unknown',
+          page_path: window.location.pathname,
+          transport_type: 'beacon',
+        });
+      },
+      true
+    );
+  })();
+</script>

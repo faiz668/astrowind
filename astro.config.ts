@@ -47,7 +47,6 @@ const hasExternalScripts = false;
 const whenExternalScripts = (items: (() => AstroIntegration) | (() => AstroIntegration)[] = []) =>
   hasExternalScripts ? (Array.isArray(items) ? items.map((item) => item()) : [items()]) : [];
 
-
 // 路径 -> 内容文件（lastmod 用）：文章按 slug，场景/详情按数据源，其余按页面文件推导。
 const gitDateCache = new Map<string, Date | undefined>();
 const gitDateOf = (files: string[]): Date | undefined => {

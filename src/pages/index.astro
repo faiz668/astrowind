@@ -202,7 +202,9 @@ const structuredData = [
                   </p>
                   {i === 0 && <p class="mt-2 text-sm leading-relaxed text-heading">{advantage}长期用选它。</p>}
                   <p class="mt-1.5 text-xs text-muted">{evidenceOf(a)}</p>
-                  {a.riskNote && <p class="mt-1.5 text-xs font-medium text-amber-700 dark:text-amber-400">{a.riskNote}</p>}
+                  {a.riskNote && (
+                    <p class="mt-1.5 text-xs font-medium text-amber-700 dark:text-amber-400">{a.riskNote}</p>
+                  )}
                   <p class="mt-2 text-sm leading-relaxed text-muted md:hidden">{advantage}</p>
                 </td>
                 <td class="py-5 pr-4 align-top whitespace-nowrap">
@@ -364,8 +366,7 @@ const structuredData = [
             不是一回事，前者一次交一整年，后者随时能停。本站榜单的价格都标了周期，拿同一种比才公平。预算卡得紧先看<a
               href="/scenes/cheap/"
               class="font-semibold text-primary hover:underline">便宜机场推荐</a
-            >，只想按月交看<a href="/scenes/monthly/" class="font-semibold text-primary hover:underline"
-              >月付机场推荐</a
+            >，只想按月交看<a href="/scenes/monthly/" class="font-semibold text-primary hover:underline">月付机场推荐</a
             >。
           </p>
         </div>
