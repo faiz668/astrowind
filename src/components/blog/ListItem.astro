@@ -13,9 +13,10 @@ import { getFormattedDate } from '~/utils/utils';
 
 export interface Props {
   post: Post;
+  eager?: boolean;
 }
 
-const { post } = Astro.props;
+const { post, eager = false } = Astro.props;
 const image = (await findImage(post.image)) as ImageMetadata | undefined;
 
 const link = APP_BLOG?.post?.isEnabled ? getPermalink(post.permalink, 'post') : '';
@@ -37,7 +38,7 @@ const link = APP_BLOG?.post?.isEnabled ? getPermalink(post.permalink, 'post') : 
                 sizes="(max-width: 900px) 400px, 900px"
                 alt={post.title}
                 format="webp"
-                loading="lazy"
+                loading={eager ? 'eager' : 'lazy'}
                 decoding="async"
               />
             )}
@@ -55,7 +56,7 @@ const link = APP_BLOG?.post?.isEnabled ? getPermalink(post.permalink, 'post') : 
               sizes="(max-width: 900px) 400px, 900px"
               alt={post.title}
               format="webp"
-              loading="lazy"
+              loading={eager ? 'eager' : 'lazy'}
               decoding="async"
             />
           )}

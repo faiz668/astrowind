@@ -8,11 +8,11 @@ const { compact = false } = Astro.props;
 ---
 
 {
-  CLIENT_GROUPS.map((group) => (
+  CLIENT_GROUPS.map((group, groupIndex) => (
     <section class="mx-auto max-w-6xl px-4 py-8 sm:px-6">
       <h2 class="text-2xl font-bold tracking-tight text-gray-900 dark:text-white">{group}</h2>
       <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {CLIENTS.filter((c) => c.group === group).map((c) => (
+        {CLIENTS.filter((c) => c.group === group).map((c, cardIndex) => (
           <article
             id={c.id}
             class="flex flex-col overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm dark:border-gray-700 dark:bg-slate-900"
@@ -22,7 +22,7 @@ const { compact = false } = Astro.props;
               alt={c.imageAlt}
               width={c.imageWidth}
               height={c.imageHeight}
-              loading="lazy"
+              loading={groupIndex === 0 && cardIndex === 0 ? 'eager' : 'lazy'}
               decoding="async"
               class:list={['w-full object-cover object-top', compact ? 'h-36' : 'h-48']}
             />
