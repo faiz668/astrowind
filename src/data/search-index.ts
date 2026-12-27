@@ -4,6 +4,7 @@
 // 机场条目不再手写：从唯一数据源 src/data/airports.ts 派生（顺序按原文件保留）。
 import { AIRPORT_SEARCH_ORDER, LISTED_AIRPORTS, getAirportBySlug, getAirportSearchEntry } from './airports';
 import { SCENES } from './scenes';
+import { MERCHANT_PAGES } from './merchant-pages';
 
 const AIRPORT_COUNT = LISTED_AIRPORTS.length;
 export interface SearchEntry {
@@ -75,6 +76,13 @@ export const SEARCH_INDEX: SearchEntry[] = [
     href: '/ip/',
     keywords: '住宅IP 静态IP 机房IP 代理 Decodo Webshare IPRoyal 青果 快代理',
   },
+  // 单商家长尾页条目：从 merchant-pages.ts 派生，新增商家自动进搜索索引与 llms。
+  ...MERCHANT_PAGES.map((m) => ({
+    title: m.title,
+    description: m.description,
+    href: m.href,
+    keywords: `${m.title} 怎么样 多少钱 价格 续费`,
+  })),
   {
     title: '稳定 AI 网络环境',
     description: 'ChatGPT / Cursor 等开发出口怎么规划',

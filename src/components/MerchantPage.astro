@@ -1,0 +1,136 @@
+---
+// VPS/IP 单商家长尾页渲染：内容全部来自 src/data/merchant-pages.ts。
+// 结构化数据只用 Article + BreadcrumbList（真实日期），不编评分；
+// FAQ 只作正文，不发 FAQPage（站内既定口径）。
+import Layout from '~/layouts/PageLayout.astro';
+import StructuredData from '~/components/common/StructuredData.astro';
+import { MERCHANT_CHECKED_AT, type MerchantPage } from '~/data/merchant-pages';
+import { getCanonical } from '~/utils/permalinks';
+
+interface Props {
+  page: MerchantPage;
+}
+
+const { page } = Astro.props;
+const metadata = { title: page.title, description: page.description };
+const pageUrl = String(getCanonical(page.href));
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: page.title,
+    description: page.description,
+    url: pageUrl,
+    datePublished: MERCHANT_CHECKED_AT,
+    dateModified: MERCHANT_CHECKED_AT,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '首页', item: String(getCanonical('/')) },
+      { '@type': 'ListItem', position: 2, name: page.parentName, item: String(getCanonical(page.parentHref)) },
+      { '@type': 'ListItem', position: 3, name: page.title, item: pageUrl },
+    ],
+  },
+];
+---
+
+<Layout metadata={metadata}>
+  <StructuredData slot="head" schema={schema} />
+  <section class="mx-auto max-w-5xl px-5 pt-14 pb-20 md:pt-20">
+    <nav class="text-sm text-muted" aria-label="面包屑">
+      <a href="/" class="hover:text-primary">首页</a>
+      <span aria-hidden="true"> / </span>
+      <a href={page.parentHref} class="hover:text-primary">{page.parentName}</a>
+    </nav>
+    <h1 class="mt-4 text-3xl leading-tight font-semibold tracking-tight text-heading md:text-5xl">{page.title}</h1>
+    <p class="mt-4 text-sm text-muted">{page.checkedNote}活动与价格随时变，下单以结账页为准。</p>
+    <p class="mt-5 max-w-3xl leading-relaxed text-muted">{page.intro}</p>
+
+    {
+      page.sections.map((section) => (
+        <>
+          <h2 class="mt-12 text-2xl font-semibold tracking-tight text-heading">{section.heading}</h2>
+          {section.table && (
+            <div class="mt-6 overflow-x-auto">
+              <table class="w-full min-w-[640px] border-collapse text-sm">
+                <thead>
+                  <tr class="border-b border-slate-200 text-left dark:border-slate-800">
+                    {section.table.headers.map((h) => (
+                      <th class="py-3 pr-4 font-semibold text-heading">{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {section.table.rows.map((row) => (
+                    <tr class="border-b border-slate-100 align-top dark:border-slate-800/70">
+                      {row.map((cell, i) => (
+                        <td class:list={['py-4 pr-4', i === 0 ? 'font-medium text-heading' : 'text-muted']}>{cell}</td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+          {section.paragraphs?.map((p) => (
+            <p class="mt-4 max-w-3xl text-sm leading-relaxed text-muted">{p}</p>
+          ))}
+          {section.bullets && (
+            <ul class="mt-4 max-w-3xl list-disc space-y-2 pl-5 text-sm leading-relaxed text-muted">
+              {section.bullets.map((b) => (
+                <li>{b}</li>
+              ))}
+            </ul>
+          )}
+        </>
+      ))
+    }
+
+    <h2 class="mt-12 text-2xl font-semibold tracking-tight text-heading">常见问题</h2>
+    <dl class="mt-4 max-w-3xl space-y-5">
+      {
+        page.faq.map((item) => (
+          <div>
+            <dt class="font-semibold text-heading">{item.q}</dt>
+            <dd class="mt-1 text-sm leading-relaxed text-muted">{item.a}</dd>
+          </div>
+        ))
+      }
+    </dl>
+
+    <h2 class="mt-12 text-2xl font-semibold tracking-tight text-heading">官网链接</h2>
+    <p class="mt-3 max-w-3xl text-sm leading-relaxed text-muted">
+      本站与这家暂无联盟合作，下面是官网链接，不带推广参数，也没有优惠码。
+    </p>
+    <div class="mt-4 flex max-w-3xl flex-wrap gap-3">
+      {
+        page.officialLinks.map((link) => (
+          <a
+            href={link.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-white hover:opacity-90"
+          >
+            {link.label}
+            <span aria-hidden="true">→</span>
+          </a>
+        ))
+      }
+    </div>
+
+    <h2 class="mt-12 text-2xl font-semibold tracking-tight text-heading">相关页面</h2>
+    <ul class="mt-4 max-w-3xl space-y-2 text-sm leading-relaxed">
+      {
+        page.relatedLinks.map((link) => (
+          <li>
+            <a href={link.href} class="font-semibold text-primary hover:underline">
+              {link.label} →
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</Layout>

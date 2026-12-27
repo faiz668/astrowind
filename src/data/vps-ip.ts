@@ -1,4 +1,5 @@
-// VPS 与 IP 供应商数据：2026-12-21 核查。价格为未登录标价，来源等级逐条标：
+// VPS 与 IP 供应商数据：榜单 2026-12-21 核查，RackNerd/腾讯云轻量/Decodo/Webshare
+// 四家 2026-12-27 按单商家页复核同步。价格为未登录标价，来源等级逐条标：
 // 官网实查 / 第三方转述 / 商家自报。活动价随时变，下单以结账页为准。
 export const VPS_IP_CHECKED_AT = '2026-12-21';
 
@@ -9,6 +10,7 @@ export interface VpsDeal {
   note: string;
   source: string;
   url: string;
+  detailHref?: string;
 }
 
 // 国外 VPS：年付低价与月付性价比两类。
@@ -25,9 +27,10 @@ export const FOREIGN_VPS: VpsDeal[] = [
     name: 'RackNerd',
     plan: '1核1GB/20GB SSD/3TB流量，多机房',
     price: '$21.99/年，2GB $35.99/年',
-    note: '年付小站、探针够用，支付宝方便；普通国际线路，不是优化线路',
-    source: '第三方转述官网特价页',
-    url: 'https://www.racknerd.com/',
+    note: '续费同价；普通国际线路，不是优化线路；第三方转述支持支付宝，下单页确认',
+    source: '官网特价页未登录实查 2026-12-27',
+    url: 'https://racknerd.com/specials',
+    detailHref: '/vps/racknerd/',
   },
   {
     name: 'BuyVM',
@@ -93,9 +96,10 @@ export const DOMESTIC_VPS: VpsDeal[] = [
     name: '腾讯云轻量',
     plan: '2核2G/4M/50G盘/300GB月流量',
     price: '99元/年',
-    note: '同价续费1次；另有68元/年档（3M）新用户首单',
-    source: '第三方12-19核官网活动',
-    url: 'https://cloud.tencent.com/',
+    note: '同价续费1次；另有68元/年档（3M）新用户首单；活动规则至2026-12-30',
+    source: '68/99元档第三方12-19转述，活动规则官网实查 2026-12-27',
+    url: 'https://cloud.tencent.com/act/pro/lhsale',
+    detailHref: '/vps/tencent-lighthouse/',
   },
   {
     name: '阿里云轻量',
@@ -130,6 +134,7 @@ export interface IpDeal {
   note: string;
   source: string;
   url: string;
+  detailHref?: string;
 }
 
 // 国外 IP 供应商：住宅轮换 / 静态住宅 / 机房。
@@ -138,17 +143,19 @@ export const FOREIGN_IP: IpDeal[] = [
     name: 'Decodo（原Smartproxy）',
     type: '住宅轮换/静态住宅/机房',
     price: '住宅 $4/GB按量，包月3GB $11.25起',
-    note: '小团队门槛低能小额试；共享静态IP便宜但别人也在用，账号场景别碰',
-    source: '第三方11月复读官网，税前',
-    url: 'https://decodo.com/',
+    note: '小额起步；3天试用与14天退款互斥，二选一',
+    source: '官网住宅定价页未登录实查 2026-12-27，税前另加VAT',
+    url: 'https://decodo.com/proxies/residential-proxies/pricing',
+    detailHref: '/ip/decodo/',
   },
   {
     name: 'Webshare',
     type: '机房/静态住宅/住宅轮换',
     price: '住宅1GB $3.50/月起，机房100个 $2.99/月起',
     note: '机房IP便宜量大；静态住宅低价档是共享IP，看清再买',
-    source: '官网实查',
-    url: 'https://www.webshare.io/',
+    source: '官网定价页未登录实查 2026-12-27',
+    url: 'https://www.webshare.io/pricing',
+    detailHref: '/ip/webshare/',
   },
   {
     name: 'IPRoyal',
