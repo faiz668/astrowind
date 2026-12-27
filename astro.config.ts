@@ -83,6 +83,8 @@ const sitemapLastmod = (pathname: string): Date | undefined => {
   }
   if (/^\/scenes\/[^/]+$/.test(clean)) return gitDateOf(['src/data/scenes.ts', 'src/data/airports.ts']);
   if (/^\/reviews\/airport\/[^/]+$/.test(clean)) return gitDateOf(['src/data/airports.ts']);
+  // 核查记录每周只改数据源，lastmod 跟数据文件走，不跟页面壳走。
+  if (clean === '/updates') return gitDateOf(['src/data/updates.ts', 'src/pages/updates/index.astro']);
   if (clean === '/blog') return gitDateOf(['src/data/post']);
   const candidates =
     clean === '/'

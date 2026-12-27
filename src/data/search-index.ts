@@ -118,6 +118,12 @@ export const SEARCH_INDEX: SearchEntry[] = [
     keywords: '联系',
   },
   {
+    title: '机场核查记录：价格变动、上下架与客户端版本更新',
+    description: '价格变动、上下架、风险状态与客户端版本逐条记，每条带核查日期与来源等级',
+    href: '/updates/',
+    keywords: '核查记录 更新记录 价格变动 上下架 跑路 风险 客户端版本 changelog',
+  },
+  {
     title: '常见问题',
     description: '机场与代理、IP 检测高频问题',
     href: '/faq/',

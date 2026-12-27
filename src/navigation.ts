@@ -24,6 +24,7 @@ export const footerData = {
         { text: '低价 VPS', href: getPermalink('/vps/') },
         { text: 'IP 供应商', href: getPermalink('/ip/') },
         { text: '机场测评', href: getPermalink('/reviews/airport/') },
+        { text: '核查记录', href: getPermalink('/updates/') },
         { text: '文章', href: getPermalink('/blog/') },
       ],
     },

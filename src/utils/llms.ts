@@ -31,6 +31,7 @@ const KEY_PAGE_HREFS = [
   '/scenes/cheap/',
   '/scenes/peak-hours/',
   '/reviews/airport/',
+  '/updates/',
   '/reviews/airport-method/',
   '/reviews/method/',
   '/tutorials/',

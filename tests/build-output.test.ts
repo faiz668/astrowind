@@ -8,6 +8,7 @@ import { join } from 'node:path';
 
 import { ensureBuilt } from './test-build.ts';
 import { LISTED_AIRPORTS } from '../src/data/airports.ts';
+import { UPDATE_LOG } from '../src/data/updates.ts';
 
 const ROOT = new URL('..', import.meta.url).pathname;
 const DIST = join(ROOT, 'dist');
@@ -296,4 +297,26 @@ test('sitemap carries lastmod and image sitemap lists content images', () => {
   assert.ok(images.includes('sitemap-image'), 'image sitemap must declare image namespace');
   assert.ok((images.match(/<image:image>/g) ?? []).length >= 100, 'image sitemap must list 100+ images');
   assert.ok(readDist('robots.txt').includes('sitemap-images.xml'), 'robots.txt must reference image sitemap');
+});
+
+test('updates page lists every log entry with date and source grade, wired into sitemap/llms/nav', () => {
+  // 数据源保持日期倒序，每条字段齐全（每周维护往头部加条目，顺序错了这里先红）。
+  for (let i = 0; i < UPDATE_LOG.length; i++) {
+    const entry = UPDATE_LOG[i];
+    assert.match(entry.date, /^\d{4}-\d{2}-\d{2}$/, `entry ${i} date must be YYYY-MM-DD`);
+    assert.ok(entry.target && entry.result && entry.source, `entry ${i} must carry target/result/source`);
+    if (i > 0) assert.ok(UPDATE_LOG[i - 1].date >= entry.date, 'UPDATE_LOG must stay date-descending');
+  }
+  const html = readDist('updates/index.html');
+  assert.ok(html.includes('机场核查记录'), 'updates page must render its title');
+  for (const entry of UPDATE_LOG) {
+    assert.ok(html.includes(entry.date), `updates page must show ${entry.date}`);
+    assert.ok(html.includes(entry.source), `updates page must show source grade for ${entry.date} ${entry.target}`);
+  }
+  assert.ok(html.includes(`"numberOfItems":${UPDATE_LOG.length}`), 'ItemList count must derive from UPDATE_LOG');
+  assert.ok(!html.includes('礼品卡'), 'updates page must not mention gift cards');
+  assert.ok(readDist('sitemap-0.xml').includes('/updates/'), 'sitemap must include /updates/');
+  assert.ok(readDist('llms.txt').includes('/updates/'), 'llms.txt must include /updates/');
+  assert.ok(readDist('airport/index.html').includes('href="/updates/"'), '/airport/ must link to /updates/');
+  assert.ok(readDist('index.html').includes('href="/updates/"'), 'footer must link to /updates/');
 });

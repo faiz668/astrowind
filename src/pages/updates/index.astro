@@ -1,0 +1,95 @@
+---
+// 公开核查记录：价格变动、上下架、风险状态与客户端版本逐条记，只记真实复核，
+// 每条带日期与来源等级。数据唯一来源 src/data/updates.ts，每周往头部加条目。
+import Layout from '~/layouts/PageLayout.astro';
+import Hero from '~/components/widgets/Hero.astro';
+import StructuredData from '~/components/common/StructuredData.astro';
+import { getCanonical } from '~/utils/permalinks';
+import { UPDATE_LOG, LATEST_UPDATE_DATE } from '~/data/updates';
+import { LISTED_AIRPORTS } from '~/data/airports';
+
+const metadata = {
+  title: '机场核查记录：价格变动、上下架与客户端版本更新',
+  description: `jichang.world 公开核查记录：${LISTED_AIRPORTS.length} 家在架机场的价格变动、上下架、风险状态与代理客户端版本更新逐条记，每条带核查日期与来源等级（官网实查、GitHub 上游实查、投诉记录未实测）。没核实的不写、不编测速与评分；最新一条 ${LATEST_UPDATE_DATE}，购买前请以官网结算页为准。`,
+};
+const pageUrl = String(getCanonical('/updates/'));
+
+// ItemList + BreadcrumbList：只写页面可见的真实条目，日期用条目本身的核查日。
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'ItemList',
+      name: metadata.title,
+      url: pageUrl,
+      numberOfItems: UPDATE_LOG.length,
+      itemListElement: UPDATE_LOG.map((entry, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        name: `${entry.date} ${entry.target}（${entry.category}）`,
+        ...(entry.href ? { url: String(getCanonical(entry.href)) } : {}),
+      })),
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: '首页', item: String(getCanonical('/')) },
+        { '@type': 'ListItem', position: 2, name: '核查记录', item: pageUrl },
+      ],
+    },
+  ],
+};
+---
+
+<Layout metadata={metadata}>
+  <StructuredData slot="head" schema={schema} />
+  <Hero
+    tagline="公开核查记录"
+    title="机场核查记录"
+    subtitle={`价格变动、上下架、风险状态、客户端版本——查过什么、查到什么，逐条写在这里。共 ${UPDATE_LOG.length} 条，最新一条 ${LATEST_UPDATE_DATE}。没核实的不写，不编测速、不编评分。`}
+    actions={[{ variant: 'primary', text: '看机场推荐 →', href: '/airport/' }]}
+  />
+
+  <section class="mx-auto max-w-4xl px-4 pb-16 sm:px-6">
+    <p class="text-muted mb-8 text-sm leading-relaxed">
+      每条记录标明来源等级：<strong>官网实查</strong>是本站直接查了商家官网；<strong>GitHub 上游实查</strong
+      >是对照客户端官方仓库的最新版；<strong>投诉记录（本站未实测）</strong
+      >是公开投诉、本站没亲自测过节点，只记录不下结论。核对口径详见<a
+        class="text-primary underline"
+        href="/reviews/airport-method/">机场核对方法</a
+      >。价格以商家官网结算页为准。
+    </p>
+
+    <ol class="space-y-4">
+      {
+        UPDATE_LOG.map((entry) => (
+          <li class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-700 dark:bg-slate-900 sm:p-5">
+            <div class="mb-2 flex flex-wrap items-center gap-2 text-sm">
+              <time datetime={entry.date} class="font-semibold">
+                {entry.date}
+              </time>
+              <span class="bg-primary/10 text-primary rounded-full px-2 py-0.5 text-xs font-medium">
+                {entry.category}
+              </span>
+              {entry.href ? (
+                <a class="font-semibold underline" href={entry.href}>
+                  {entry.target} →
+                </a>
+              ) : (
+                <span class="font-semibold">{entry.target}</span>
+              )}
+            </div>
+            <p class="leading-relaxed">{entry.result}</p>
+            <p class="text-muted mt-2 text-xs">来源等级：{entry.source}</p>
+          </li>
+        ))
+      }
+    </ol>
+
+    <p class="text-muted mt-10 text-sm leading-relaxed">
+      想看现在能买哪家：<a class="text-primary underline" href="/airport/">机场推荐</a
+      >按场景分组带起步价；客户端直链在<a class="text-primary underline" href="/clients/download/">代理客户端下载</a
+      >，版本号随上游更新同步核对。
+    </p>
+  </section>
+</Layout>
