@@ -8,7 +8,7 @@ import { getCanonical } from '~/utils/permalinks';
 const metadata = {
   title: 'AI 订阅比价：ChatGPT、Claude、Gemini、Cursor 官方价格',
   description:
-    'ChatGPT Plus、Claude Pro、Google AI Pro、Cursor 各档官方月付年付价格一次看清，2026-12-21 核查官网。怎么订最划算、开通卡在哪，都写明了。',
+    'ChatGPT Plus、Claude Pro、Google AI Pro、Cursor 各档官方月付年付价格一次看清，2026-12-21 核查官网。免费版够不够、年付省不省、开通卡在哪，都写明了。',
 };
 
 const pageUrl = String(getCanonical('/ai-subscriptions/'));
@@ -19,7 +19,7 @@ const schema = [
     headline: metadata.title,
     description: metadata.description,
     url: pageUrl,
-    dateModified: AI_PRICE_CHECKED_AT,
+    dateModified: '2026-12-27',
   },
   {
     '@context': 'https://schema.org',
@@ -82,6 +82,59 @@ const schema = [
       ))
     }
 
+
+    <div class="mt-12 border-t border-slate-200 pt-8 dark:border-slate-800">
+      <h2 class="text-2xl font-semibold tracking-tight text-heading">先别急着订，免费版够不够</h2>
+      <div class="mt-4 overflow-x-auto">
+        <table class="w-full min-w-[640px] text-left text-sm">
+          <thead>
+            <tr class="border-b border-slate-200 text-muted dark:border-slate-800">
+              <th class="py-2 pr-4 font-medium">你怎么用</th>
+              <th class="py-2 pr-4 font-medium">先试什么</th>
+              <th class="py-2 font-medium">什么时候才该订</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100 dark:divide-slate-800/70">
+            {
+              [
+                ['偶尔问几句、写写文案', '各家免费版轮着用', '天天被额度卡住、等重置等到烦'],
+                ['天天写代码/长文档', '先订一家入门档月付', '一家额度不够用，再考虑升档，别四家一起订'],
+                ['重度 Agent/批量任务', '先月付高档试一周', '用量真顶满再年付，别一上来锁一年'],
+                ['天天用 Gmail/云盘', 'Gemini Pro（AI+5TB 存储一起）', '存储用不满就别为捆绑多付'],
+              ].map((r) => (
+                <tr>
+                  <td class="py-3 pr-4 font-semibold text-heading">{r[0]}</td>
+                  <td class="py-3 pr-4">{r[1]}</td>
+                  <td class="py-3 text-muted">{r[2]}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-3 text-sm leading-relaxed text-muted">
+        一句话：四家入门档都在 $20/月上下，贵不在单价，在四家一起订。先留一家主力，缺什么补什么。单家怎么订见<a
+          href="/article/chatgpt-subscription-guide/"
+          class="font-semibold text-primary hover:underline">ChatGPT 订阅指南</a
+        >与<a href="/article/claude-subscription-guide/" class="font-semibold text-primary hover:underline"
+          >Claude 订阅指南</a
+        >。
+      </p>
+    </div>
+
+    <div class="mt-12 border-t border-slate-200 pt-8 dark:border-slate-800">
+      <h2 class="text-2xl font-semibold tracking-tight text-heading">年付到底省不省</h2>
+      <ul class="mt-4 max-w-3xl list-disc space-y-2 pl-5 text-sm leading-relaxed text-muted">
+        <li>Claude Pro 年付 $200（折合约 $17/月），四家里唯一明确年付省钱的，确定长期用才锁。</li>
+        <li>ChatGPT 官方只有月付，所谓「年付低价号」不是官方渠道，别碰。</li>
+        <li>Gemini 官方未公布年付价，按月付算账，别按旧攻略的低价区年付价做预算。</li>
+        <li>Cursor/Grok Build Premium 年付 $300（折合 $25/月），写代码天天用才值，偶尔用月付 $30 更灵活。</li>
+      </ul>
+      <p class="mt-3 text-sm leading-relaxed text-muted">
+        判断顺序：先月付试一个月 → 用量顶满再升档 → 确定长期用再年付。年付省的是钱，锁的是退路。
+      </p>
+    </div>
+
     <div class="mt-12 border-t border-slate-200 pt-8 dark:border-slate-800">
       <h2 class="text-2xl font-semibold tracking-tight text-heading">开通卡在哪</h2>
       <div class="mt-4 grid gap-x-10 gap-y-6 md:grid-cols-2">
@@ -102,6 +155,12 @@ const schema = [
           <p class="mt-2 text-sm leading-relaxed text-muted">
             网上还在传的土耳其、尼日利亚低价区订法，很多是 2023
             年的旧帖。各家这两年陆续把低价区价格涨回来了，按旧攻略折腾半天，最后和官网价差不多，还多了封号风险。
+          </p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-heading">账号地区对齐</h3>
+          <p class="mt-2 text-sm leading-relaxed text-muted">
+            订之前三件事对齐：支付地区、常用出口地区、注册地区尽量一致，跳来跳去最容易触发验证。付不出去先解决支付，别先充钱给代充。
           </p>
         </div>
         <div>

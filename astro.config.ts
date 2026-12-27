@@ -1,3 +1,5 @@
+import { execFileSync } from 'node:child_process';
+import fs from 'node:fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 
@@ -45,6 +47,57 @@ const hasExternalScripts = false;
 const whenExternalScripts = (items: (() => AstroIntegration) | (() => AstroIntegration)[] = []) =>
   hasExternalScripts ? (Array.isArray(items) ? items.map((item) => item()) : [items()]) : [];
 
+
+// 路径 -> 内容文件（lastmod 用）：文章按 slug，场景/详情按数据源，其余按页面文件推导。
+const gitDateCache = new Map<string, Date | undefined>();
+const gitDateOf = (files: string[]): Date | undefined => {
+  let latest: Date | undefined;
+  for (const file of files) {
+    if (!gitDateCache.has(file)) {
+      let date: Date | undefined;
+      try {
+        const out = execFileSync('git', ['log', '-1', '--format=%cI', '--', file], {
+          cwd: __dirname,
+          encoding: 'utf8',
+        }).trim();
+        if (out) date = new Date(out);
+      } catch {
+        date = undefined;
+      }
+      gitDateCache.set(file, date);
+    }
+    const date = gitDateCache.get(file);
+    if (date && (!latest || date > latest)) latest = date;
+  }
+  return latest;
+};
+
+const sitemapLastmod = (pathname: string): Date | undefined => {
+  const clean = pathname.replace(/\/+$/, '') || '/';
+  const article = clean.match(/^\/article\/([^/]+)$/);
+  if (article) {
+    for (const ext of ['md', 'mdx']) {
+      const file = `src/data/post/${article[1]}.${ext}`;
+      if (fs.existsSync(path.join(__dirname, file))) return gitDateOf([file]);
+    }
+    return undefined;
+  }
+  if (/^\/scenes\/[^/]+$/.test(clean)) return gitDateOf(['src/data/scenes.ts', 'src/data/airports.ts']);
+  if (/^\/reviews\/airport\/[^/]+$/.test(clean)) return gitDateOf(['src/data/airports.ts']);
+  if (clean === '/blog') return gitDateOf(['src/data/post']);
+  const candidates =
+    clean === '/'
+      ? ['src/pages/index.astro', 'src/data/airports.ts']
+      : [
+          `src/pages${clean}/index.astro`,
+          `src/pages${clean}.astro`,
+          `src/pages${clean}.md`,
+          `src/pages${clean}/index.md`,
+        ];
+  const existing = candidates.filter((file) => fs.existsSync(path.join(__dirname, file)));
+  return existing.length ? gitDateOf(existing) : undefined;
+};
+
 export default defineConfig({
   output: 'static',
 
@@ -76,6 +129,12 @@ export default defineConfig({
       // 这些页 meta 是 noindex, follow，列进 sitemap 会让 GSC 报
       // “被 noindex 标记排除了”。分页本身保留 noindex（避免重复收录）。
       filter: (page) => !/\/blog\/\d+\/?$/.test(page),
+      // lastmod 取内容文件最近一次 git 提交时间，给搜索引擎真实更新信号；
+      // 取不到（无 git 历史/浅克隆）就不写，不编日期。动态页按其数据源文件算。
+      serialize: (item) => {
+        const lastmod = sitemapLastmod(new URL(item.url).pathname);
+        return lastmod ? { ...item, lastmod } : item;
+      },
     }),
     mdx(),
     icon({

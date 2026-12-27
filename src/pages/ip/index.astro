@@ -9,7 +9,7 @@ import { getCanonical } from '~/utils/permalinks';
 const metadata = {
   title: 'IP 供应商推荐：住宅 IP、静态 IP、机房 IP 怎么选',
   description:
-    'Decodo、Webshare、IPRoyal、Oxylabs 国外住宅与静态 IP，青果、快代理、站大爷国内代理，价格档位与用途一次看清，2026-12-21 核查。共享和独享的区别、标题价的坑，都写明了。',
+    'Decodo、Webshare、IPRoyal、Oxylabs 国外住宅与静态 IP，青果、快代理、站大爷国内代理，价格档位与用途一次看清，2026-12-21 核查。静态住宅、住宅轮换、机房 IP 区别与 ASN 自查三步，共享和独享的坑都写明了。',
 };
 
 const pageUrl = String(getCanonical('/ip/'));
@@ -20,7 +20,7 @@ const schema = [
     headline: metadata.title,
     description: metadata.description,
     url: pageUrl,
-    dateModified: VPS_IP_CHECKED_AT,
+    dateModified: '2026-12-27',
   },
   {
     '@context': 'https://schema.org',
@@ -160,6 +160,84 @@ const schema = [
         </tbody>
       </table>
     </div>
+
+
+    <h2 class="mt-14 text-2xl font-semibold tracking-tight text-heading">先分清两个轴，别被名字绕晕</h2>
+    <p class="mt-3 max-w-3xl text-sm leading-relaxed text-muted">
+      买 IP 时商家名字五花八门，其实只两个轴：出口挂在谁名下（住宅还是机房），和地址变不变（静态还是轮换）。
+    </p>
+    <div class="mt-6 overflow-x-auto">
+      <table class="w-full min-w-[720px] border-collapse text-sm">
+        <thead>
+          <tr class="border-b border-slate-200 text-left dark:border-slate-800">
+            <th class="py-3 pr-4 font-semibold text-heading"></th>
+            <th class="py-3 pr-4 font-semibold text-heading">住宅（家庭宽带名下）</th>
+            <th class="py-3 font-semibold text-heading">机房（服务器名下）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="border-b border-slate-100 align-top dark:border-slate-800/70">
+            <td class="py-4 pr-4 font-medium text-heading">静态（固定不变）</td>
+            <td class="py-4 pr-4 text-muted">静态住宅：信任度高、出口固定。跨境店铺一账号一 IP 用它。</td>
+            <td class="py-4 text-muted">静态机房：便宜快，但一看就是服务器。跑服务、做监测用它。</td>
+          </tr>
+          <tr class="border-b border-slate-100 align-top dark:border-slate-800/70">
+            <td class="py-4 pr-4 font-medium text-heading">轮换（每次换）</td>
+            <td class="py-4 pr-4 text-muted">
+              住宅轮换：每次请求换一个真实家庭 IP。看当地价格/广告、公开数据采集用它，按流量计费。
+            </td>
+            <td class="py-4 text-muted">机房轮换：最便宜量最大。抓对 IP 类型不敏感的公开页面用它。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="mt-4 max-w-3xl text-sm leading-relaxed text-muted">
+      判断口诀：账号场景看「固定 + 住宅」，采集场景看「轮换 + 量级」，只跑服务看「机房」就够。名字里带「住宅」不等于真住宅，验收看下一节。区别细讲见<a
+        href="/article/residential-vs-datacenter-ip/"
+        class="font-semibold text-primary hover:underline">住宅 IP 和机房 IP 区别怎么选 →</a
+      >
+    </p>
+
+    <h2 id="verify" class="mt-14 scroll-mt-24 text-2xl font-semibold tracking-tight text-heading">
+      买完自己验三步（别信标签）
+    </h2>
+    <ol class="mt-4 max-w-3xl list-decimal space-y-2 pl-5 text-sm leading-relaxed text-muted">
+      <li>
+        <strong class="text-heading">查出口归属</strong>：连上代理后打开 IP 检测页，看 ASN
+        归属——是家庭宽带运营商（如电信/联通/当地 ISP）还是云厂商/机房。显示云厂商，就是机房
+        IP，不管商家叫它什么。
+      </li>
+      <li>
+        <strong class="text-heading">查类型标记</strong>：检测页若标 hosting/datacenter，就是机房；标 residential/ISP
+        才对得上住宅宣传。两处对不上，直接找商家退或换。
+      </li>
+      <li>
+        <strong class="text-heading">查是否独享与固定</strong
+        >：隔天再连一次，出口 IP 变了就不是静态；同一 IP 若频繁弹验证码、多半是共享被滥用，账号场景换独享。
+      </li>
+    </ol>
+    <p class="mt-4 max-w-3xl text-sm leading-relaxed text-muted">
+      验的时候用本站<a href="/ip-check/" class="font-semibold text-primary hover:underline">IP 工具箱 →</a
+      >里的检测站，代理前后各测一次对比。
+    </p>
+
+    <h2 class="mt-14 text-2xl font-semibold tracking-tight text-heading">按场景选，一句话版</h2>
+    <ul class="mt-4 max-w-3xl list-disc space-y-2 pl-5 text-sm leading-relaxed text-muted">
+      <li>跨境店铺多账号：静态住宅独享，地区与店铺市场一致，买了别频繁换。</li>
+      <li>价格监测/广告验证：住宅轮换按 GB 买，先估图片视频流量再下单。</li>
+      <li>公开页面大批量采集：机房轮换，便宜优先，被限流就降频。</li>
+      <li>
+        自己搭服务/节点：不用买 IP 产品，看<a href="/vps/" class="font-semibold text-primary hover:underline"
+          >低价 VPS 专栏 →</a
+        >
+      </li>
+      <li>
+        只是日常上网用 AI/看视频：不用买 IP，按<a
+          href="/scenes/chatgpt-claude/"
+          class="font-semibold text-primary hover:underline">ChatGPT/Claude 场景榜单</a
+        >选机场更省心。
+      </li>
+    </ul>
 
     <h2 class="mt-14 text-2xl font-semibold tracking-tight text-heading">三个坑先说清</h2>
     <ul class="mt-4 max-w-3xl list-disc space-y-2 pl-5 text-sm leading-relaxed text-muted">

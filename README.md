@@ -9,7 +9,7 @@
 
 | 机场                                                                | 分组       | 起步价      | 流量     | 线路 / 特点                                                | 测评                                                         |
 | ------------------------------------------------------------------- | ---------- | ----------- | -------- | ---------------------------------------------------------- | ------------------------------------------------------------ |
-| [MESL](https://dash.makemesl.com/#/register?code=qNIhSDbI)          | 高端专线   | ¥155/年起   | 50G/月   | BGP + IPLC / IEPL 专线，10Gbps，170+ 原生及家宽 IP         | [详情](https://www.jichang.world/reviews/airport/mesl/)      |
+| [MESL](https://dash.makemesl.com/#/register?code=qNIhSDbI)          | 高端专线   | ¥155/年起   | 50G/月   | BGP + IPLC / IEPL 专线，10Gbps，原生及家宽 IP         | [详情](https://www.jichang.world/reviews/airport/mesl/)      |
 | [尔湾云](https://ewanwtt.net/auth/register?code=fq9y1j)             | 性价比均衡 | ¥24.99/月起 | 100GB    | IPLC 专线 + 隧道中转，原生住宅 IP                          | [详情](https://www.jichang.world/reviews/airport/erwan/)     |
 | [疾风云](https://j134.net/?code=uL6I)                               | 性价比均衡 | ¥24.99/月起 | 100GB    | BGP 中转 + IPLC 专线，全节点 1.0x 透明倍率，每日签到领流量 | [详情](https://www.jichang.world/reviews/airport/jifeng/)    |
 | [扬帆云](https://ml.yfqz1.net/register?code=cAQNg9T5)               | 性价比均衡 | ¥19.99/月起 | 100GB    | LV3 部分 IEPL 专线，LV4 全 IEPL 专线，月付门槛最低         | [详情](https://www.jichang.world/reviews/airport/yangfan/)   |

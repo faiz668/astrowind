@@ -69,6 +69,16 @@ const otherScenes = SCENES.filter((s) => s.slug !== scene.slug);
     <p class="mt-5 max-w-3xl text-base leading-relaxed text-heading md:text-lg">{scene.lead}</p>
     {scene.paragraphs.map((p) => <p class="mt-4 max-w-3xl leading-relaxed text-muted">{p}</p>)}
     <p class="mt-4 max-w-3xl text-sm text-muted">{scene.basis}</p>
+    {
+      scene.slug === 'chatgpt-claude' && (
+        <p class="mt-4 max-w-3xl text-sm leading-relaxed text-muted">
+          网络选稳了再订订阅：四家官方价、免费版够不够、年付省不省，看
+          <a href="/ai-subscriptions/" class="font-semibold text-primary hover:underline">
+            AI 订阅比价 →
+          </a>
+        </p>
+      )
+    }
   </section>
 
   <section class="mx-auto max-w-5xl px-5 pb-14">
@@ -104,6 +114,7 @@ const otherScenes = SCENES.filter((s) => s.slug !== scene.slug);
                   <p class="mt-1 text-xs text-muted">
                     {a.groupLabel} · {evidenceOf(a)}
                   </p>
+                  {a.riskNote && <p class="mt-1.5 text-xs font-medium text-amber-700 dark:text-amber-400">{a.riskNote}</p>}
                   <p class="mt-2 text-sm leading-relaxed text-muted md:hidden">{scene.reason(a)}</p>
                 </td>
                 <td class="py-5 pr-4 align-top whitespace-nowrap">

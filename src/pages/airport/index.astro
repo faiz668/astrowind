@@ -27,7 +27,7 @@ const cardsFor = (group: AirportGroup) =>
 
 const metadata = {
   title: '机场推荐',
-  description: `科学上网订阅推荐：全部 ${COUNT} 个机场按使用场景分组——顶级、性价比均衡、高端专线。`,
+  description: `科学上网订阅推荐：全部 ${COUNT} 个机场按使用场景分组——顶级、性价比均衡、高端专线，带起步价、流量与线路。按计费周期与流量选，再对照测评详情与风险状态；只收录稳定高质量机场，不推荐低价低质量机场。`,
 };
 const pageUrl = String(getCanonical('/airport/'));
 
@@ -66,7 +66,7 @@ const schema = {
   <StructuredData slot="head" schema={schema} />
   <Hero
     title="机场推荐"
-    subtitle={`全部 ${COUNT} 个机场按使用场景分组。先月付短周期验证，再对照测评与风险状态；陌生商家先月付。`}
+    subtitle={`全部 ${COUNT} 个机场按使用场景分组。按计费周期与流量选，再对照测评与风险状态。`}
     actions={[{ variant: 'primary', text: '返回首页', href: '/' }]}
   />
 
@@ -138,6 +138,18 @@ const schema = {
         href: '/scenes/',
       },
       { title: '机场测评', description: '机场类测评索引。', icon: 'tabler:rocket', href: '/reviews/airport/' },
+      {
+        title: '机场核对方法',
+        description: '价格、流量、线路怎么核对的，口径与边界写明。',
+        icon: 'tabler:clipboard-check',
+        href: '/reviews/airport-method/',
+      },
+      {
+        title: '住宅代理测试方法',
+        description: '住宅代理怎么验真假：轮换、粘性、地区命中与证据边界。',
+        icon: 'tabler:flask',
+        href: '/reviews/method/',
+      },
       { title: '代理软件', description: '按平台选 Mihomo / Sing-box 客户端。', icon: 'tabler:apps', href: '/clients/' },
     ]}
   />

@@ -39,6 +39,8 @@ interface Props {
   plansNote?: string;
   /** 购买前必看逐项数据（含每家单独的适合谁与数据来源） */
   detail?: AirportDetail;
+  /** 风险提示：有则在套餐区前醒目展示。 */
+  riskNote?: string;
 }
 
 const {
@@ -54,6 +56,7 @@ const {
   planScreenshot,
   plansNote,
   detail,
+  riskNote,
 } = Astro.props;
 const airportName = title.includes('·') ? title.split('·')[1].trim() : title;
 const startingPrice = facts.find((f) => f.label === '起步资费')?.value ?? '';
@@ -100,6 +103,13 @@ function linkifyClients(text: string): string {
   />
 
   <section class="mx-auto max-w-3xl px-4 py-10 sm:px-6">
+    {
+      riskNote && (
+        <p class="mb-6 rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-sm leading-relaxed text-amber-900 dark:border-amber-700 dark:bg-amber-950/40 dark:text-amber-200">
+          {riskNote}
+        </p>
+      )
+    }
     <dl class="divide-y divide-gray-200 dark:divide-gray-800">
       {
         facts.map((fact) => (

@@ -1,5 +1,6 @@
 ---
 title: '隐私政策'
+description: 'jichang.world 隐私政策：纯静态站、无账号系统不收用户信息表；仅用 Google Analytics 统计访问与邀请链接点击，主题偏好只存本地浏览器。'
 layout: '~/layouts/MarkdownLayout.astro'
 ---
 
@@ -13,7 +14,7 @@ layout: '~/layouts/MarkdownLayout.astro'
 
 ## 统计与 Cookie
 
-- 本站默认**不启用** Google Analytics（GA ID 为空）。只有在环境变量里填了你自己的 GA ID 并重新构建后，才会加载 GA 脚本；届时以 GA 自身的隐私政策为准。
+- 本站启用 Google Analytics 统计访问量，并统计邀请链接（带 sponsored 标记的外链）点击次数，用于判断榜单转化；事件只带机场名与页面路径，不带个人身份信息。GA 自身的 Cookie 与数据处理以 Google 隐私政策为准。
 - 本站自身不写追踪 Cookie；第三方工具站（IP 检测、测速等外链）有各自的 Cookie 与隐私政策，点开即对方站点。
 
 ## 外部链接

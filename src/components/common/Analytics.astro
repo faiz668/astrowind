@@ -1,9 +1,12 @@
 ---
 import { ANALYTICS } from 'astrowind:config';
+import { LISTED_AIRPORTS } from '~/data/airports';
 
 const id = ANALYTICS?.vendors?.googleAnalytics?.id ? String(ANALYTICS.vendors.googleAnalytics.id) : '';
 const partytown = !!ANALYTICS?.vendors?.googleAnalytics?.partytown;
 const scriptType = partytown ? 'text/partytown' : undefined;
+// 邀请链接 -> 机场名映射（数据源派生）：埋点只报机场名与页面路径，不报邀请码。
+const affiliateNames = Object.fromEntries(LISTED_AIRPORTS.map((a) => [new URL(a.officialUrl).hostname, a.name]));
 ---
 
 {id && <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${id}`} type={scriptType} />}
@@ -19,3 +22,34 @@ const scriptType = partytown ? 'text/partytown' : undefined;
     window.gtag('config', d);
   }
 </script>
+
+{
+  id && (
+    <script is:inline id="affiliate-click-tracking" data-names={JSON.stringify(affiliateNames)} type={scriptType}>
+      {`
+        (function () {
+          if (window.__affiliateClickTracking) return;
+          window.__affiliateClickTracking = true;
+          var names = {};
+          try {
+            names = JSON.parse(document.getElementById('affiliate-click-tracking').dataset.names || '{}');
+          } catch (e) {}
+          document.addEventListener(
+            'click',
+            function (event) {
+              var link = event.target && event.target.closest ? event.target.closest('a[rel~="sponsored"]') : null;
+              if (!link || typeof window.gtag !== 'function') return;
+              var href = link.getAttribute('href') || '';
+              window.gtag('event', 'affiliate_click', {
+                airport_name: names[link.hostname] || link.textContent.trim().slice(0, 40) || 'unknown',
+                page_path: window.location.pathname,
+                transport_type: 'beacon',
+              });
+            },
+            true
+          );
+        })();
+      `}
+    </script>
+  )
+}

@@ -1,5 +1,6 @@
 ---
 title: '服务条款'
+description: 'jichang.world 服务条款：机场选购指南、测评索引与教程免费开放、无需注册；价格以商家官网结算页为准，机场服务存在跑路与风控风险，购买前请复查。'
 layout: '~/layouts/MarkdownLayout.astro'
 ---
 

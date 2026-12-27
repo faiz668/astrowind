@@ -202,6 +202,7 @@ const structuredData = [
                   </p>
                   {i === 0 && <p class="mt-2 text-sm leading-relaxed text-heading">{advantage}长期用选它。</p>}
                   <p class="mt-1.5 text-xs text-muted">{evidenceOf(a)}</p>
+                  {a.riskNote && <p class="mt-1.5 text-xs font-medium text-amber-700 dark:text-amber-400">{a.riskNote}</p>}
                   <p class="mt-2 text-sm leading-relaxed text-muted md:hidden">{advantage}</p>
                 </td>
                 <td class="py-5 pr-4 align-top whitespace-nowrap">
@@ -289,7 +290,7 @@ const structuredData = [
           AI 订阅比价：ChatGPT、Claude 官方价格 <span aria-hidden="true" class="text-primary">→</span>
         </a>
         <p class="mt-1 max-w-3xl text-sm leading-relaxed text-muted">
-          订 AI 之前先看官方价：谁有年付优惠、没有海外卡怎么正规订，都写明了。
+          订 AI 之前先看官方价：免费版够不够、谁有年付优惠、没有海外卡怎么正规订，都写明了。
         </p>
       </li>
     </ul>
@@ -324,7 +325,7 @@ const structuredData = [
             一句话：一次交的钱越少，商家跑路你亏得越少。能月付的，跑路最多亏一个月；只卖季付、年付的，哪怕折算下来每月很便宜，也要想清楚再交。本站榜单能筛「仅看支持月付」，月付{
               ' '
             }
-            {MIN_MONTHLY} 元起。像 MESL 的 ¥12.9/月起，是先交一整年、再摊到每个月的价，不是每月只交 12.9。已经用顺了、打算长期用的人合适；第一次买，先月付试一个月更稳妥。
+            {MIN_MONTHLY} 元起。像 MESL 的 ¥12.9/月起，是先交一整年、再摊到每个月的价，不是每月只交 12.9。已经用顺了、打算长期用的人合适。
           </p>
         </div>
         <div>
@@ -360,7 +361,12 @@ const structuredData = [
             一句话：一个月二十块上下，是正常价。普通档月付二十左右；专线和家宽 IP
             贵到五十一百也正常，贵在那条专用通道，不在流量。一个月十块以下，还说自己是专线、能解锁的，基本是吹的。比价格时要看清是一次交多久：年付摊下来
             ¥12.9/月，和月付 ¥19.99
-            不是一回事，前者一次交一整年，后者随时能停。本站榜单的价格都标了周期，拿同一种比才公平。
+            不是一回事，前者一次交一整年，后者随时能停。本站榜单的价格都标了周期，拿同一种比才公平。预算卡得紧先看<a
+              href="/scenes/cheap/"
+              class="font-semibold text-primary hover:underline">便宜机场推荐</a
+            >，只想按月交看<a href="/scenes/monthly/" class="font-semibold text-primary hover:underline"
+              >月付机场推荐</a
+            >。
           </p>
         </div>
         <div>

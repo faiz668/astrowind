@@ -119,6 +119,8 @@ export interface Airport {
    * 见该家 detail.refund）。
    */
   returnWindowDays?: number;
+  /** 风险提示（有公开投诉记录时填）：详情页与榜单卡片同步展示，不下架时如实披露。 */
+  riskNote?: string;
 }
 
 export const GROUP_LABELS: Record<AirportGroup, string> = {
@@ -139,14 +141,14 @@ export const AIRPORTS: Airport[] = [
     price: '¥155/年起',
     displayPrice: '¥12.9/月起',
     traffic: '50G/月',
-    line: 'BGP + IPLC / IEPL 专线，10Gbps 超大带宽，170+ 原生及家宽 IP。',
-    description: '高端专线：10Gbps 超大带宽与纯净家宽 IP 专家。BGP + IPLC / IEPL 专线，170+ 原生及家宽 IP。',
+    line: 'BGP + IPLC / IEPL 专线，10Gbps 超大带宽，原生及家宽 IP。',
+    description: '高端专线：10Gbps 超大带宽与纯净家宽 IP 专家。BGP + IPLC / IEPL 专线，原生及家宽 IP。',
     metaDescription:
-      'MESL 高端专线测评：¥12.9/月起（年付折合，50G/月），10Gbps 带宽，170+ 原生及家宽 IP，BGP + IPLC / IEPL 专线，解锁 Netflix 4K、Disney+、HBO Max、ChatGPT Plus、动画疯、TikTok。支付宝、微信；2026.12 官网核实，价格以官网为准。',
+      'MESL 高端专线测评：¥12.9/月起（年付折合，50G/月），10Gbps 带宽，原生及家宽 IP，BGP + IPLC / IEPL 专线，解锁 Netflix 4K、Disney+、HBO Max、ChatGPT Plus、动画疯、TikTok。支付宝、微信；2026.12 官网核实，价格以官网为准。',
     facts: [
       { label: '起步资费', value: '¥155/年（50G/月）' },
       { label: '物理线路', value: 'BGP + IPLC / IEPL 专线' },
-      { label: '核心亮点', value: '10Gbps 超大带宽，170+ 原生及家宽 IP' },
+      { label: '核心亮点', value: '10Gbps 超大带宽，原生及家宽 IP' },
       { label: '场景分组', value: '高端专线' },
     ],
     officialUrl: 'https://dash.makemesl.com/#/register?code=qNIhSDbI',
@@ -156,7 +158,7 @@ export const AIRPORTS: Airport[] = [
       { slug: 'tag', blurb: '顶级：¥185/季 250G/月，海南-香港 IEPL。' },
       { slug: 'ssrdog', blurb: '高端专线：¥105/季 150G/月，深港 IEPL。' },
     ],
-    top3: { pick: '年付大带宽', advantage: '10Gbps 超大带宽，170+ 原生及家宽 IP。' },
+    top3: { pick: '年付大带宽', advantage: '10Gbps 超大带宽，原生及家宽 IP。' },
     searchDescription: '¥12.9/月起（年付折合）50G/月，10Gbps',
     searchKeywords: 'MESL 155 50G IPLC IEPL',
     cardSuffix: '年付折合约 ¥12.9/月。',
@@ -178,7 +180,7 @@ export const AIRPORTS: Airport[] = [
       { name: '新疆优化 100G', price: '¥35/月', traffic: '100GB/月', devices: '5 台', speed: '10Gbps' },
       { name: '新疆优化 200G', price: '¥60/月', traffic: '200GB/月', devices: '5 台', speed: '10Gbps' },
     ],
-    plansNote: '各套餐固定计费周期，无多档切换；均标 BGP+IPLC+IEPL、170+ 节点；标价即售价，未单独标明续费价。',
+    plansNote: '各套餐固定计费周期，无多档切换；均标 BGP+IPLC+IEPL；标价即售价，未单独标明续费价。',
     planScreenshot: {
       src: '/images/airports/mesl-plan.webp',
       alt: 'MESL 官网套餐页截图：Premium 50G、100G、200G 三档套餐与价格，2026-12-14',
@@ -193,7 +195,7 @@ export const AIRPORTS: Airport[] = [
       protocols:
         '主协议 anytls，Shadowsocks 已弃用；官方客户端覆盖 Windows、macOS、iOS、Android、tvOS、Android TV、Linux、OpenWrt、梅林、HarmonyOS NEXT（ClashBox），另有 Mesl 自有客户端与 Clash Verge、Shadowrocket、Surge 教程。',
       nodes:
-        '170+ 节点；家宽地区见 2026-10-27 文档（香港、澳门、台湾、日本、韩国、新加坡、马来西亚、泰国、越南、菲律宾、澳大利亚、新西兰、美国、加拿大、墨西哥、阿根廷、乌拉圭、厄瓜多尔、英国、德国、法国、奥地利、拉脱维亚、捷克、土耳其、巴林、哈萨克斯坦、埃塞俄比亚），以客户端实际显示为准。',
+        '家宽地区见 2026-10-27 文档（香港、澳门、台湾、日本、韩国、新加坡、马来西亚、泰国、越南、菲律宾、澳大利亚、新西兰、美国、加拿大、墨西哥、阿根廷、乌拉圭、厄瓜多尔、英国、德国、法国、奥地利、拉脱维亚、捷克、土耳其、巴林、哈萨克斯坦、埃塞俄比亚），以客户端实际显示为准。',
       fit: '预算充足、把机场当主力生产力工具、需要 10Gbps 大带宽与家宽 IP 的用户。',
       source: 'official',
     },
@@ -435,6 +437,8 @@ export const AIRPORTS: Airport[] = [
       { slug: 'tag', blurb: '顶级：¥185/季 250G/月，海南-香港 IEPL。' },
       { slug: 'jifeng', blurb: '性价比均衡：¥24.99/月 100GB，BGP 中转 + IPLC 专线。' },
     ],
+    riskNote:
+      '风险提示：2026-12-08 有节点超时、订阅复制不了、工单不可用的投诉记录；本站未实测其节点，且季付起步，下单请谨慎。',
     searchDescription: '¥105/季 150GB/月，深港 IEPL',
     searchKeywords: 'SSRDOG 105 150GB IEPL AnyTLS',
     cardSuffix: '季付折合约 ¥35/月。',
@@ -659,5 +663,5 @@ export function getAirportDisplayPrice(airport: Airport): string {
 
 /** 索引页卡片描述 = 对比区线路文案 + 月价后缀（仅 MESL、SSRDOG 有后缀）。 */
 export function getAirportCardDescription(airport: Airport): string {
-  return airport.line + (airport.cardSuffix ?? '');
+  return airport.line + (airport.cardSuffix ?? '') + (airport.riskNote ? ` ${airport.riskNote}` : '');
 }

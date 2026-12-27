@@ -58,19 +58,19 @@ export const SEARCH_INDEX: SearchEntry[] = [
   },
   {
     title: 'AI 订阅比价：ChatGPT、Claude、Gemini、Cursor 官方价格',
-    description: '四家 AI 各档官方月付年付价格与开通卡点',
+    description: '四家 AI 各档官方月付年付价格、免费版够不够、年付省不省与开通卡点',
     href: '/ai-subscriptions/',
     keywords: 'AI订阅 ChatGPT Plus Claude Pro Gemini Cursor 价格 怎么订',
   },
   {
     title: '低价 VPS 推荐：国外年付与国内云活动价',
-    description: 'RackNerd、CloudCone、OVH、Contabo 与腾讯云阿里云华为云低价套餐，续费与付款方式写明',
+    description: 'RackNerd、CloudCone、OVH、Contabo 与腾讯云阿里云华为云低价套餐，IPv6-only、NAT、续费与不退款代价写明',
     href: '/vps/',
     keywords: 'VPS 低价 年付 薅羊毛 RackNerd CloudCone 腾讯云 阿里云 轻量服务器',
   },
   {
     title: 'IP 供应商推荐：住宅 IP、静态 IP、机房 IP',
-    description: 'Decodo、Webshare、IPRoyal 与青果、快代理等国内外 IP 供应商价格与用途',
+    description: 'Decodo、Webshare、IPRoyal 与青果、快代理等国内外 IP 供应商价格与用途，静态住宅/住宅轮换/机房区别与 ASN 自查',
     href: '/ip/',
     keywords: '住宅IP 静态IP 机房IP 代理 Decodo Webshare IPRoyal 青果 快代理',
   },
