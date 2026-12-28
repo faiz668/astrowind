@@ -385,12 +385,12 @@
     },
     {
       "destination": "/tutorials/",
-      "source": "/tag/:path*",
+      "source": "/tag/(.*)",
       "statusCode": 301
     },
     {
       "destination": "/tutorials/",
-      "source": "/category/:path*",
+      "source": "/category/(.*)",
       "statusCode": 301
     },
     {
