@@ -192,6 +192,246 @@
       "destination": "/airport/",
       "source": "/reviews/",
       "statusCode": 301
+    },
+    {
+      "destination": "/article/clash-verge-rev-tutorial/",
+      "source": "/tag/clash",
+      "statusCode": 301
+    },
+    {
+      "destination": "/article/clash-verge-rev-tutorial/",
+      "source": "/tag/clash/",
+      "statusCode": 301
+    },
+    {
+      "destination": "/article/how-to-use-shadowrocket/",
+      "source": "/tag/shadowrocket",
+      "statusCode": 301
+    },
+    {
+      "destination": "/article/how-to-use-shadowrocket/",
+      "source": "/tag/shadowrocket/",
+      "statusCode": 301
+    },
+    {
+      "destination": "/article/how-to-use-v2rayng/",
+      "source": "/tag/v2rayng",
+      "statusCode": 301
+    },
+    {
+      "destination": "/article/how-to-use-v2rayng/",
+      "source": "/tag/v2rayng/",
+      "statusCode": 301
+    },
+    {
+      "destination": "/article/v2rayn-tutorial/",
+      "source": "/tag/v2rayn",
+      "statusCode": 301
+    },
+    {
+      "destination": "/article/v2rayn-tutorial/",
+      "source": "/tag/v2rayn/",
+      "statusCode": 301
+    },
+    {
+      "destination": "/article/flclash-tutorial/",
+      "source": "/tag/flclash",
+      "statusCode": 301
+    },
+    {
+      "destination": "/article/flclash-tutorial/",
+      "source": "/tag/flclash/",
+      "statusCode": 301
+    },
+    {
+      "destination": "/article/sing-box-tutorial/",
+      "source": "/tag/sing-box",
+      "statusCode": 301
+    },
+    {
+      "destination": "/article/sing-box-tutorial/",
+      "source": "/tag/sing-box/",
+      "statusCode": 301
+    },
+    {
+      "destination": "/article/surge-tutorial/",
+      "source": "/tag/surge",
+      "statusCode": 301
+    },
+    {
+      "destination": "/article/surge-tutorial/",
+      "source": "/tag/surge/",
+      "statusCode": 301
+    },
+    {
+      "destination": "/article/stash-tutorial/",
+      "source": "/tag/stash",
+      "statusCode": 301
+    },
+    {
+      "destination": "/article/stash-tutorial/",
+      "source": "/tag/stash/",
+      "statusCode": 301
+    },
+    {
+      "destination": "/article/quantumult-x-tutorial/",
+      "source": "/tag/quantumult-x",
+      "statusCode": 301
+    },
+    {
+      "destination": "/article/quantumult-x-tutorial/",
+      "source": "/tag/quantumult-x/",
+      "statusCode": 301
+    },
+    {
+      "destination": "/article/openclash-tutorial/",
+      "source": "/tag/openclash",
+      "statusCode": 301
+    },
+    {
+      "destination": "/article/openclash-tutorial/",
+      "source": "/tag/openclash/",
+      "statusCode": 301
+    },
+    {
+      "destination": "/article/passwall2-tutorial/",
+      "source": "/tag/passwall2",
+      "statusCode": 301
+    },
+    {
+      "destination": "/article/passwall2-tutorial/",
+      "source": "/tag/passwall2/",
+      "statusCode": 301
+    },
+    {
+      "destination": "/article/how-to-use-hiddify/",
+      "source": "/tag/hiddify",
+      "statusCode": 301
+    },
+    {
+      "destination": "/article/how-to-use-hiddify/",
+      "source": "/tag/hiddify/",
+      "statusCode": 301
+    },
+    {
+      "destination": "/article/how-to-use-nekobox/",
+      "source": "/tag/nekobox",
+      "statusCode": 301
+    },
+    {
+      "destination": "/article/how-to-use-nekobox/",
+      "source": "/tag/nekobox/",
+      "statusCode": 301
+    },
+    {
+      "destination": "/article/mihomo-party-tutorial/",
+      "source": "/tag/mihomo-party",
+      "statusCode": 301
+    },
+    {
+      "destination": "/article/mihomo-party-tutorial/",
+      "source": "/tag/mihomo-party/",
+      "statusCode": 301
+    },
+    {
+      "destination": "/article/chatgpt-subscription-guide/",
+      "source": "/tag/chatgpt",
+      "statusCode": 301
+    },
+    {
+      "destination": "/article/chatgpt-subscription-guide/",
+      "source": "/tag/chatgpt/",
+      "statusCode": 301
+    },
+    {
+      "destination": "/article/claude-subscription-guide/",
+      "source": "/tag/claude",
+      "statusCode": 301
+    },
+    {
+      "destination": "/article/claude-subscription-guide/",
+      "source": "/tag/claude/",
+      "statusCode": 301
+    },
+    {
+      "destination": "/vps/",
+      "source": "/tag/vps",
+      "statusCode": 301
+    },
+    {
+      "destination": "/vps/",
+      "source": "/tag/vps/",
+      "statusCode": 301
+    },
+    {
+      "destination": "/tutorials/",
+      "source": "/category/tutorials",
+      "statusCode": 301
+    },
+    {
+      "destination": "/tutorials/",
+      "source": "/category/tutorials/",
+      "statusCode": 301
+    },
+    {
+      "destination": "/tutorials/",
+      "source": "/category/guides",
+      "statusCode": 301
+    },
+    {
+      "destination": "/tutorials/",
+      "source": "/category/guides/",
+      "statusCode": 301
+    },
+    {
+      "destination": "/tutorials/",
+      "source": "/tag/:path*",
+      "statusCode": 301
+    },
+    {
+      "destination": "/tutorials/",
+      "source": "/category/:path*",
+      "statusCode": 301
+    },
+    {
+      "destination": "/tutorials/",
+      "source": "/tag",
+      "statusCode": 301
+    },
+    {
+      "destination": "/tutorials/",
+      "source": "/category",
+      "statusCode": 301
+    },
+    {
+      "destination": "/tutorials/",
+      "source": "/article/:id(\\d+)",
+      "statusCode": 301
+    },
+    {
+      "destination": "/tutorials/",
+      "source": "/article/:id(\\d+)/",
+      "statusCode": 301
+    },
+    {
+      "destination": "/tutorials/",
+      "source": "/articles",
+      "statusCode": 301
+    },
+    {
+      "destination": "/tutorials/",
+      "source": "/articles/",
+      "statusCode": 301
+    },
+    {
+      "destination": "/tutorials/",
+      "source": "/posts",
+      "statusCode": 301
+    },
+    {
+      "destination": "/tutorials/",
+      "source": "/posts/",
+      "statusCode": 301
     }
   ],
   "trailingSlash": true
