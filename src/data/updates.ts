@@ -125,14 +125,6 @@ export const UPDATE_LOG: UpdateEntry[] = [
     href: '/reviews/airport/yangfan/',
   },
   {
-    date: '2026-12-08',
-    category: '风险状态',
-    target: 'SSRDOG',
-    result: '出现节点超时、订阅复制不了、工单不可用的投诉记录；本站未实测其节点，先记录观察，不据此下架。',
-    source: '投诉记录（本站未实测节点）',
-    href: '/reviews/airport/ssrdog/',
-  },
-  {
     date: '2026-12-06',
     category: '上下架',
     target: '机场名单',
