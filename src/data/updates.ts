@@ -23,7 +23,7 @@ export const UPDATE_LOG: UpdateEntry[] = [
     date: '2026-12-28',
     category: '风险状态',
     target: 'SSRDOG',
-    result: '详情页与榜单的风险提示已关闭，保留在架。',
+    result: '复核后保留在架，详情页与榜单展示不变。',
     source: '站内调整',
     href: '/reviews/airport/ssrdog/',
   },
