@@ -274,10 +274,10 @@ test('2026-12-27 batch: four deepening sections ship, residuals gone, affiliate 
 
   const home = readDist('index.html');
   assert.ok(home.includes('affiliate_click'), 'GA affiliate_click tracking must be present');
-  assert.ok(home.includes('风险提示：2026-12-08'), 'SSRDOG risk note must show on homepage ranking');
+  assert.ok(!home.includes('风险提示：2026-12-08'), 'SSRDOG risk note must be off homepage ranking');
   assert.ok(
-    readDist('reviews/airport/ssrdog/index.html').includes('风险提示：2026-12-08'),
-    'SSRDOG risk note must show on detail page'
+    !readDist('reviews/airport/ssrdog/index.html').includes('风险提示：2026-12-08'),
+    'SSRDOG risk note must be off detail page'
   );
 
   for (const file of walkHtml(DIST)) {
@@ -285,6 +285,7 @@ test('2026-12-27 batch: four deepening sections ship, residuals gone, affiliate 
     assert.ok(!html.includes('170+'), `${file} must not contain removed 170+ claim`);
     assert.ok(!html.includes('先月付试一个月更稳妥'), `${file} must not contain removed homepage sentence`);
     assert.ok(!html.includes('先月付短周期验证'), `${file} must not contain removed subtitle wording`);
+    assert.ok(!html.includes('风险提示：2026-12-08'), `${file} must not contain removed SSRDOG risk note`);
   }
   assert.ok(!readDist('llms.txt').includes('170+'), 'llms.txt must not contain 170+');
   assert.ok(!readDist('llms-full.txt').includes('170+'), 'llms-full.txt must not contain 170+');

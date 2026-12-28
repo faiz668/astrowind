@@ -437,8 +437,6 @@ export const AIRPORTS: Airport[] = [
       { slug: 'tag', blurb: '顶级：¥185/季 250G/月，海南-香港 IEPL。' },
       { slug: 'jifeng', blurb: '性价比均衡：¥24.99/月 100GB，BGP 中转 + IPLC 专线。' },
     ],
-    riskNote:
-      '风险提示：2026-12-08 有节点超时、订阅复制不了、工单不可用的投诉记录；本站未实测其节点，且季付起步，下单请谨慎。',
     searchDescription: '¥105/季 150GB/月，深港 IEPL',
     searchKeywords: 'SSRDOG 105 150GB IEPL AnyTLS',
     cardSuffix: '季付折合约 ¥35/月。',

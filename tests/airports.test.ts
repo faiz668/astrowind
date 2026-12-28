@@ -257,8 +257,7 @@ test('index card descriptions derive from line plus suffix', () => {
     erwan: 'IPLC 专线 + 隧道中转，原生住宅 IP，支持月付。',
     mesl: 'BGP + IPLC / IEPL 专线，10Gbps 超大带宽，原生及家宽 IP。年付折合约 ¥12.9/月。',
     jifeng: 'BGP 中转 + IPLC 专线，全节点 1.0x 透明倍率，每日签到领流量。',
-    ssrdog:
-      '深港 IEPL 专线，500Mbps，AnyTLS，阅后即焚订阅保护。季付折合约 ¥35/月。 风险提示：2026-12-08 有节点超时、订阅复制不了、工单不可用的投诉记录；本站未实测其节点，且季付起步，下单请谨慎。',
+    ssrdog: '深港 IEPL 专线，500Mbps，AnyTLS，阅后即焚订阅保护。季付折合约 ¥35/月。',
     tag: '海南-香港 IEPL 专线，全球 100+ 国家冷门节点，原生住宅 IP。季付折合约 ¥61.7/月。',
     wgetcloud: '华为云 BGP + IEPL 专线，企业级 SLA。解锁 Netflix / Disney+ / HBO Max / ChatGPT / Claude。',
     yangfan: '月付 ¥19.99 起 100GB，LV3 部分 IEPL 专线，LV4 全 IEPL 专线。',

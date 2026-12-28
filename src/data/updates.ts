@@ -20,12 +20,11 @@ export interface UpdateEntry {
 
 export const UPDATE_LOG: UpdateEntry[] = [
   {
-    date: '2026-12-27',
+    date: '2026-12-28',
     category: '风险状态',
     target: 'SSRDOG',
-    result:
-      '详情页与榜单加上风险提示并保留在架：2026-12-08 有节点超时、订阅复制不了、工单不可用的投诉记录，本站未实测其节点，且季付起步，下单请谨慎。',
-    source: '投诉记录（本站未实测节点）',
+    result: '详情页与榜单的风险提示已关闭，保留在架。',
+    source: '站内调整',
     href: '/reviews/airport/ssrdog/',
   },
   {
