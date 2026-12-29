@@ -432,6 +432,86 @@
       "destination": "/tutorials/",
       "source": "/posts/",
       "statusCode": 301
+    },
+    {
+      "destination": "/article/stash-tutorial/",
+      "source": "/zh-CN/article/stash-tutorial",
+      "statusCode": 301
+    },
+    {
+      "destination": "/article/stash-tutorial/",
+      "source": "/zh-CN/article/stash-tutorial/",
+      "statusCode": 301
+    },
+    {
+      "destination": "/article/v2rayn-tutorial/",
+      "source": "/zh-CN/article/v2rayn-tutorial",
+      "statusCode": 301
+    },
+    {
+      "destination": "/article/v2rayn-tutorial/",
+      "source": "/zh-CN/article/v2rayn-tutorial/",
+      "statusCode": 301
+    },
+    {
+      "destination": "/article/how-to-register-us-apple-id/",
+      "source": "/article/how-to-register-",
+      "statusCode": 301
+    },
+    {
+      "destination": "/article/how-to-register-us-apple-id/",
+      "source": "/article/how-to-register-/",
+      "statusCode": 301
+    },
+    {
+      "destination": "/airport/",
+      "source": "/article/tuijie",
+      "statusCode": 301
+    },
+    {
+      "destination": "/airport/",
+      "source": "/article/tuijie/",
+      "statusCode": 301
+    },
+    {
+      "destination": "/tutorials/",
+      "source": "/article/weread",
+      "statusCode": 301
+    },
+    {
+      "destination": "/tutorials/",
+      "source": "/article/weread/",
+      "statusCode": 301
+    },
+    {
+      "destination": "/tutorials/",
+      "source": "/3ae4f4cfc8e28196bd9ad2039cd781b8",
+      "statusCode": 301
+    },
+    {
+      "destination": "/tutorials/",
+      "source": "/3ae4f4cfc8e28196bd9ad2039cd781b8/",
+      "statusCode": 301
+    },
+    {
+      "destination": "/tutorials/",
+      "source": "/3ae4f4cfc8e281f88d05f76341d27a45",
+      "statusCode": 301
+    },
+    {
+      "destination": "/tutorials/",
+      "source": "/3ae4f4cfc8e281f88d05f76341d27a45/",
+      "statusCode": 301
+    },
+    {
+      "destination": "/tutorials/",
+      "source": "/[prefix]/[slug]",
+      "statusCode": 301
+    },
+    {
+      "destination": "/tutorials/",
+      "source": "/[prefix]/[slug]/",
+      "statusCode": 301
     }
   ],
   "trailingSlash": true
