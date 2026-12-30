@@ -20,6 +20,15 @@ export interface UpdateEntry {
 
 export const UPDATE_LOG: UpdateEntry[] = [
   {
+    date: '2026-12-31',
+    category: '客户端版本',
+    target: 'sing-box',
+    result:
+      '上游最新稳定版为 v1.14.12，教程页下载表由 v1.13.14 同步更新至 v1.14.12，与客户端下载页一致。',
+    source: 'GitHub 上游实查',
+    href: '/sing-box-tutorial/',
+  },
+  {
     date: '2026-12-28',
     category: '风险状态',
     target: 'SSRDOG',
