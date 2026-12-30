@@ -26,7 +26,7 @@ export const UPDATE_LOG: UpdateEntry[] = [
     result:
       '上游最新稳定版为 v1.14.12，教程页下载表由 v1.13.14 同步更新至 v1.14.12，与客户端下载页一致。',
     source: 'GitHub 上游实查',
-    href: '/sing-box-tutorial/',
+    href: '/article/sing-box-tutorial/',
   },
   {
     date: '2026-12-28',
