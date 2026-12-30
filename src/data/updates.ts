@@ -21,6 +21,15 @@ export interface UpdateEntry {
 export const UPDATE_LOG: UpdateEntry[] = [
   {
     date: '2026-12-31',
+    category: '价格',
+    target: '腾讯云轻量',
+    result:
+      '官网特惠页复查：活动规则仍写到 2026-12-30、未延期，页面仍挂 109 元等卡片；本站 68/99 元档已标过期历史口径，不再当现价。',
+    source: '官网实查',
+    href: '/vps/tencent-lighthouse/',
+  },
+  {
+    date: '2026-12-31',
     category: '客户端版本',
     target: 'FlClash / Clash Party',
     result:
