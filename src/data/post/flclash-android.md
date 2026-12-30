@@ -16,7 +16,7 @@ tags:
 
 FlClash 是基于 Mihomo（Clash Meta）核心的开源代理客户端，安卓版和 Windows、macOS 版界面一致。把机场给的 Clash 订阅链接导入，选节点、点启动，手机流量就走节点。它本身不提供节点，速度取决于你买的机场线路，还没有订阅的先看[精选机场测评](/reviews/airport/)。电脑端用法看 [FlClash 全平台教程](/article/flclash-tutorial/)。
 
-安装包优先从官方 GitHub Release 下载（[chen08209/FlClash](https://github.com/chen08209/FlClash/releases)），选 `android-arm64-v8a` 的 APK，绝大多数近几年的安卓手机都是这个架构。代理类应用被杀毒软件误报很常见，但不要因此卸载杀毒或安装来路不明的改版，认准官方来源即可。
+安装包优先从官方 GitHub Release 下载（[concord-net/FlClash](https://github.com/concord-net/FlClash/releases)），选 `android-arm64` 的 APK，绝大多数近几年的安卓手机都是这个架构。代理类应用被杀毒软件误报很常见，但不要因此卸载杀毒或安装来路不明的改版，认准官方来源即可。
 
 ## 手机，平板，下载
 

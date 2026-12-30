@@ -1,6 +1,6 @@
 ---
 publishDate: 2026-07-31T00:00:00Z
-updateDate: 2026-12-23T00:00:00Z
+updateDate: 2026-12-31T00:00:00Z
 title: 'FlClash 教程 2026：下载安装、导入订阅与节点测速（Windows/macOS/Android）'
 excerpt: 'FlClash 教程：开源多平台代理客户端，支持 Windows、macOS、Android、Linux。本文讲官方下载、导入机场订阅、规则与全局模式区别、TUN 与系统代理怎么选，以及导入失败、启动后没网、延迟超时等常见报错排查。'
 image: '/images/tutorials/flclash-tutorial/banner.webp'
@@ -38,12 +38,12 @@ FlClash 的官方下载渠道主要通过 GitHub 仓库提供，避免第三方�
 
 ### 官方下载表格
 
-| 操作系统 (OS) | GitHub 官方 Release 下载地址                                                                                                                                                                                                                             |
-| ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Windows**   | [FlClash-windows-amd64-setup.exe](https://github.com/chen08209/FlClash/releases/download/v0.8.92/FlClash-0.8.92-windows-amd64-setup.exe) / [Zip 绿色版](https://github.com/chen08209/FlClash/releases/download/v0.8.92/FlClash-0.8.92-windows-amd64.zip) |
-| **macOS**     | [Apple Silicon (M系列芯片) DMG](https://github.com/chen08209/FlClash/releases/download/v0.8.92/FlClash-0.8.92-macos-arm64.dmg) / [Intel 芯片 DMG](https://github.com/chen08209/FlClash/releases/download/v0.8.92/FlClash-0.8.92-macos-amd64.dmg)         |
-| **Android**   | [FlClash-android-arm64-v8a.apk](https://github.com/chen08209/FlClash/releases/download/v0.8.92/FlClash-0.8.92-android-arm64-v8a.apk)                                                                                                                     |
-| **Linux**     | [FlClash-linux-amd64.AppImage](https://github.com/chen08209/FlClash/releases/download/v0.8.92/FlClash-0.8.92-linux-amd64.AppImage) / [DEB 安装包](https://github.com/chen08209/FlClash/releases/download/v0.8.92/FlClash-0.8.92-linux-amd64.deb)         |
+| 操作系统 (OS) | GitHub 官方 Release 下载地址                                                                                                                                                                                                                           |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Windows**   | [FlClash-0.9.7-windows-amd64-setup.exe](https://github.com/concord-net/FlClash/releases/download/v0.9.7/FlClash-0.9.7-windows-amd64-setup.exe)                                                                                                         |
+| **macOS**     | [Apple Silicon (M系列芯片) DMG](https://github.com/concord-net/FlClash/releases/download/v0.9.7/FlClash-0.9.7-macos-arm64.dmg) / [Intel 芯片 DMG](https://github.com/concord-net/FlClash/releases/download/v0.9.7/FlClash-0.9.7-macos-amd64.dmg)       |
+| **Android**   | [FlClash-0.9.7-android-arm64.apk](https://github.com/concord-net/FlClash/releases/download/v0.9.7/FlClash-0.9.7-android-arm64.apk)                                                                                                                     |
+| **Linux**     | [FlClash-0.9.7-linux-amd64.AppImage](https://github.com/concord-net/FlClash/releases/download/v0.9.7/FlClash-0.9.7-linux-amd64.AppImage) / [DEB 安装包](https://github.com/concord-net/FlClash/releases/download/v0.9.7/FlClash-0.9.7-linux-amd64.deb) |
 
 ---
 

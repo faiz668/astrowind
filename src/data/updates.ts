@@ -22,9 +22,17 @@ export const UPDATE_LOG: UpdateEntry[] = [
   {
     date: '2026-12-31',
     category: '客户端版本',
-    target: 'sing-box',
+    target: 'FlClash / Clash Party',
     result:
-      '上游最新稳定版为 v1.14.12，教程页下载表由 v1.13.14 同步更新至 v1.14.12，与客户端下载页一致。',
+      '教程页下载表与客户端下载页对齐：FlClash 由 v0.8.92 更新至 v0.9.7、Clash Party（Mihomo Party）由 v1.7.6 更新至 v2.0.6，新直链逐个实测可达。',
+    source: 'GitHub 上游实查',
+    href: '/clients/download/',
+  },
+  {
+    date: '2026-12-31',
+    category: '客户端版本',
+    target: 'sing-box',
+    result: '上游最新稳定版为 v1.14.12，教程页下载表由 v1.13.14 同步更新至 v1.14.12，与客户端下载页一致。',
     source: 'GitHub 上游实查',
     href: '/article/sing-box-tutorial/',
   },

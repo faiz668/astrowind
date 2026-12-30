@@ -117,7 +117,7 @@ Clash 规则在 iOS 平台的官方移植代表，提供近乎桌面级的规则
 
 - **核心优势**：卡片式美观界面、多端操作逻辑一致。
 - **适合人群**：看重界面美观与动画交互的用户。
-- **官方正版下载**：[GitHub Releases 官方直达](https://github.com/chen08209/FlClash/releases)
+- **官方正版下载**：[GitHub Releases 官方直达](https://github.com/concord-net/FlClash/releases)
 - **新手图文教程**：[查看 FlClash 使用教程](https://www.jichang.world/article/flclash-tutorial/)
 
 ---

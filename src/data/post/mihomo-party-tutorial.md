@@ -1,6 +1,6 @@
 ---
 publishDate: 2026-07-31T00:00:00Z
-updateDate: 2026-12-23T00:00:00Z
+updateDate: 2026-12-31T00:00:00Z
 title: 'Mihomo Party 详细使用教程与节点配置指南 (2026最新版)'
 excerpt: '2026最新 Mihomo Party 详细使用教程与节点配置指南。专为 macOS 与 Windows 设计的高颜值代理客户端，提供正版安装包下载、机场订阅导入、侧边栏快捷切换与覆写规则配置，新手开箱即用。'
 image: '/images/tutorials/mihomo-party-tutorial/banner.jpg'
@@ -32,32 +32,18 @@ tags:
 
 ### 官网下载
 
-**Mihomo Party官网**下载地址：[https://github.com/mihomo-party-org/mihomo-party/releases](https://github.com/mihomo-party-org/mihomo-party/releases) 新手使用建议下载稳定版本，即版本号后标记为 `Latest` 的版本。
+**Mihomo Party官网**下载地址：[https://github.com/mihomo-party-org/clash-party/releases](https://github.com/mihomo-party-org/clash-party/releases) 新手使用建议下载稳定版本，即版本号后标记为 `Latest` 的版本。
 
 ### 如何选择版本？
 
 在官网下载地址中，有众多版本可供下载，如下表所示，其中文件名当中的数字为版本号，版本号之后跟着的是平台名称及包名称。点击下方文件名可直接下载：
 
-| OS      | Latest Version                                                                                                                                                         | Description                         |
-| ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------- |
-| macOS   | [mihomo-party-catalina-1.7.6-arm64.pkg](https://github.com/mihomo-party-org/mihomo-party/releases/download/v1.7.6/mihomo-party-catalina-1.7.6-arm64.pkg)               | macOS 10.15+ ARM 64位 安装包        |
-| macOS   | [mihomo-party-catalina-1.7.6-x64.pkg](https://github.com/mihomo-party-org/mihomo-party/releases/download/v1.7.6/mihomo-party-catalina-1.7.6-x64.pkg)                   | macOS 10.15+ 64位 安装包            |
-| Linux   | [mihomo-party-linux-1.7.6-aarch64.rpm](https://github.com/mihomo-party-org/mihomo-party/releases/download/v1.7.6/mihomo-party-linux-1.7.6-aarch64.rpm)                 | Linux RPM ARM 64位 安装包           |
-| Linux   | [mihomo-party-linux-1.7.6-amd64.deb](https://github.com/mihomo-party-org/mihomo-party/releases/download/v1.7.6/mihomo-party-linux-1.7.6-amd64.deb)                     | Linux DEB 64位 安装包               |
-| Linux   | [mihomo-party-linux-1.7.6-arm64.deb](https://github.com/mihomo-party-org/mihomo-party/releases/download/v1.7.6/mihomo-party-linux-1.7.6-arm64.deb)                     | Linux DEB ARM 64位 安装包           |
-| Linux   | [mihomo-party-linux-1.7.6-x86_64.rpm](https://github.com/mihomo-party-org/mihomo-party/releases/download/v1.7.6/mihomo-party-linux-1.7.6-x86_64.rpm)                   | Linux RPM 64位 安装包               |
-| macOS   | [mihomo-party-macos-1.7.6-arm64.pkg](https://github.com/mihomo-party-org/mihomo-party/releases/download/v1.7.6/mihomo-party-macos-1.7.6-arm64.pkg)                     | macOS 11+ ARM 64位 安装包           |
-| macOS   | [mihomo-party-macos-1.7.6-x64.pkg](https://github.com/mihomo-party-org/mihomo-party/releases/download/v1.7.6/mihomo-party-macos-1.7.6-x64.pkg)                         | macOS 11+ 64位 安装包               |
-| Windows | [mihomo-party-win7-1.7.6-ia32-portable.7z](https://github.com/mihomo-party-org/mihomo-party/releases/download/v1.7.6/mihomo-party-win7-1.7.6-ia32-portable.7z)         | Windows7/8 32位 便捷版 压缩包       |
-| Windows | [mihomo-party-win7-1.7.6-ia32-setup.exe](https://github.com/mihomo-party-org/mihomo-party/releases/download/v1.7.6/mihomo-party-win7-1.7.6-ia32-setup.exe)             | Windows7/8 32位 安装版              |
-| Windows | [mihomo-party-win7-1.7.6-x64-portable.7z](https://github.com/mihomo-party-org/mihomo-party/releases/download/v1.7.6/mihomo-party-win7-1.7.6-x64-portable.7z)           | Windows7/8 64位 便捷版 压缩包       |
-| Windows | [mihomo-party-win7-1.7.6-x64-setup.exe](https://github.com/mihomo-party-org/mihomo-party/releases/download/v1.7.6/mihomo-party-win7-1.7.6-x64-setup.exe)               | Windows7/8 64位 安装版              |
-| Windows | [mihomo-party-windows-1.7.6-arm64-portable.7z](https://github.com/mihomo-party-org/mihomo-party/releases/download/v1.7.6/mihomo-party-windows-1.7.6-arm64-portable.7z) | Windows10/11 ARM 64位 便捷版 压缩包 |
-| Windows | [mihomo-party-windows-1.7.6-arm64-setup.exe](https://github.com/mihomo-party-org/mihomo-party/releases/download/v1.7.6/mihomo-party-windows-1.7.6-arm64-setup.exe)     | Windows10/11 ARM 64位 安装版        |
-| Windows | [mihomo-party-windows-1.7.6-ia32-portable.7z](https://github.com/mihomo-party-org/mihomo-party/releases/download/v1.7.6/mihomo-party-windows-1.7.6-ia32-portable.7z)   | Windows10/11 32位 便捷版 压缩包     |
-| Windows | [mihomo-party-windows-1.7.6-ia32-setup.exe](https://github.com/mihomo-party-org/mihomo-party/releases/download/v1.7.6/mihomo-party-windows-1.7.6-ia32-setup.exe)       | Windows10/11 32位 安装版            |
-| Windows | [mihomo-party-windows-1.7.6-x64-portable.7z](https://github.com/mihomo-party-org/mihomo-party/releases/download/v1.7.6/mihomo-party-windows-1.7.6-x64-portable.7z)     | Windows10/11 64位 便捷版 压缩包     |
-| Windows | [mihomo-party-windows-1.7.6-x64-setup.exe](https://github.com/mihomo-party-org/mihomo-party/releases/download/v1.7.6/mihomo-party-windows-1.7.6-x64-setup.exe)         | Windows10/11 64位 安装版            |
+| OS      | Latest Version                                                                                                                                              | Description           |
+| ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------- |
+| Windows | [clash-party-windows-2.0.6-x64-setup.exe](https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.6/clash-party-windows-2.0.6-x64-setup.exe) | Windows 64位 安装版   |
+| macOS   | [clash-party-macos-2.0.6-arm64.pkg](https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.6/clash-party-macos-2.0.6-arm64.pkg)             | macOS ARM 64位 安装包 |
+| macOS   | [clash-party-macos-2.0.6-x64.pkg](https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.6/clash-party-macos-2.0.6-x64.pkg)                 | macOS 64位 安装包     |
+| Linux   | [clash-party-linux-2.0.6-amd64.deb](https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.6/clash-party-linux-2.0.6-amd64.deb)             | Linux DEB 64位 安装包 |
 
 ---
 
