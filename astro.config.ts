@@ -126,10 +126,11 @@ export default defineConfig({
 
   integrations: [
     sitemap({
-      // 不把 noindex 的博客分页（/blog/2、/blog/3…）写进 sitemap：
-      // 这些页 meta 是 noindex, follow，列进 sitemap 会让 GSC 报
-      // “被 noindex 标记排除了”。分页本身保留 noindex（避免重复收录）。
-      filter: (page) => !/\/blog\/\d+\/?$/.test(page),
+      // 不把 noindex 的页写进 sitemap：博客分页（/blog/2、/blog/3…）与
+      // 站内搜索页 /search/ 的 meta 都是 noindex, follow，列进 sitemap
+      // 会让 GSC 报“被 noindex 标记排除了”（2026-12-31 邮件实查：
+      // 分页已排除，搜索页漏了）。两处本身保留 noindex。
+      filter: (page) => !/\/blog\/\d+\/?$/.test(page) && !/\/search\/?$/.test(page),
       // lastmod 取内容文件最近一次 git 提交时间，给搜索引擎真实更新信号；
       // 取不到（无 git 历史/浅克隆）就不写，不编日期。动态页按其数据源文件算。
       serialize: (item) => {

@@ -355,6 +355,12 @@ test('sitemap lists the blog, FAQ, method and both clients pages', () => {
   }
 });
 
+test('sitemap excludes noindex pages (search, blog pagination)', () => {
+  const sitemap = readDist('sitemap-0.xml');
+  assert.ok(!sitemap.includes('/search/'), 'noindex /search/ must not be in sitemap (GSC 2026-12-31)');
+  assert.ok(!/\/blog\/\d+\//.test(sitemap), 'noindex blog pagination must not be in sitemap');
+});
+
 test('clients pages emit ItemList of SoftwareApplication from clients.ts, no invented price or rating', () => {
   for (const rel of ['clients/index.html', 'clients/download/index.html']) {
     const schemas = ldJson(readDist(rel));
