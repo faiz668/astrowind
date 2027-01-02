@@ -163,21 +163,21 @@ export const CLIENTS: ClientApp[] = [
     platforms: 'Windows / macOS / Linux / Android / iOS',
     group: '桌面（Windows / macOS / Linux）',
     description: 'sing-box 内核全平台客户端，一键连接，新手上手最快，免费开源。',
-    version: 'v5.9.15',
+    version: 'v6.5.0',
     updated: '2026-11-19',
     downloads: [
       {
         label: 'Windows',
-        url: 'https://github.com/hiddify/hiddify-app/releases/download/v5.9.15/Hiddify-Windows-Setup-x64.exe',
+        url: 'https://github.com/hiddify/hiddify-app/releases/download/v6.5.0/Hiddify-Windows-Setup-x64.exe',
       },
-      { label: 'macOS', url: 'https://github.com/hiddify/hiddify-app/releases/download/v5.9.15/Hiddify-MacOS.dmg' },
+      { label: 'macOS', url: 'https://github.com/hiddify/hiddify-app/releases/download/v6.5.0/Hiddify-MacOS.dmg' },
       {
         label: 'Android',
-        url: 'https://github.com/hiddify/hiddify-app/releases/download/v5.9.15/Hiddify-Android-arm64.apk',
+        url: 'https://github.com/hiddify/hiddify-app/releases/download/v6.5.0/Hiddify-Android-arm64.apk',
       },
       {
         label: 'Linux (deb)',
-        url: 'https://github.com/hiddify/hiddify-app/releases/download/v5.9.15/Hiddify-Debian-x64.deb',
+        url: 'https://github.com/hiddify/hiddify-app/releases/download/v6.5.0/Hiddify-Debian-x64.deb',
       },
     ],
     releaseUrl: 'https://github.com/hiddify/hiddify-app/releases',
@@ -193,25 +193,25 @@ export const CLIENTS: ClientApp[] = [
     platforms: 'Windows / macOS / Linux / Android / iOS',
     group: '桌面（Windows / macOS / Linux）',
     description: '新一代代理内核本体，协议与规则能力强，适合进阶用户自配，免费开源。',
-    version: 'v1.14.12',
+    version: 'v1.14.13',
     updated: '2026-12-23',
     downloads: [
-      { label: 'Windows', url: 'https://github.com/SagerNet/sing-box/releases/download/v1.14.12/SFW-1.14.12-x64.exe' },
+      { label: 'Windows', url: 'https://github.com/SagerNet/sing-box/releases/download/v1.14.13/SFW-1.14.13-x64.exe' },
       {
         label: 'macOS (Apple 芯片)',
-        url: 'https://github.com/SagerNet/sing-box/releases/download/v1.14.12/SFM-1.14.12-Apple.pkg',
+        url: 'https://github.com/SagerNet/sing-box/releases/download/v1.14.13/SFM-1.14.13-Apple.pkg',
       },
       {
         label: 'macOS (Intel)',
-        url: 'https://github.com/SagerNet/sing-box/releases/download/v1.14.12/SFM-1.14.12-Intel.pkg',
+        url: 'https://github.com/SagerNet/sing-box/releases/download/v1.14.13/SFM-1.14.13-Intel.pkg',
       },
       {
         label: 'Android',
-        url: 'https://github.com/SagerNet/sing-box/releases/download/v1.14.12/SFA-1.14.12-arm64-v8a.apk',
+        url: 'https://github.com/SagerNet/sing-box/releases/download/v1.14.13/SFA-1.14.13-arm64-v8a.apk',
       },
       {
         label: 'Linux (deb)',
-        url: 'https://github.com/SagerNet/sing-box/releases/download/v1.14.12/SFL-1.14.12-amd64.deb',
+        url: 'https://github.com/SagerNet/sing-box/releases/download/v1.14.13/SFL-1.14.13-amd64.deb',
       },
     ],
     releaseUrl: 'https://github.com/SagerNet/sing-box/releases',
@@ -346,16 +346,16 @@ export const CLIENTS: ClientApp[] = [
     platforms: 'OpenWrt 路由器',
     group: '路由器（OpenWrt）',
     description: 'OpenWrt 代理插件，节点与分流规则灵活，适合软路由进阶玩法，免费开源。',
-    version: '26.12.1-1',
+    version: '27.1.1-1',
     updated: '2026-12-01',
     downloads: [
       {
         label: 'OpenWrt x86_64 (ipk 包)',
-        url: 'https://github.com/Openwrt-Passwall/openwrt-passwall2/releases/download/26.12.1-1/packages_ipk_x86_64.zip',
+        url: 'https://github.com/Openwrt-Passwall/openwrt-passwall2/releases/download/27.1.1-1/packages_ipk_x86_64.zip',
       },
       {
         label: 'OpenWrt aarch64 (ipk 包)',
-        url: 'https://github.com/Openwrt-Passwall/openwrt-passwall2/releases/download/26.12.1-1/packages_ipk_aarch64_generic.zip',
+        url: 'https://github.com/Openwrt-Passwall/openwrt-passwall2/releases/download/27.1.1-1/packages_ipk_aarch64_generic.zip',
       },
     ],
     releaseUrl: 'https://github.com/Openwrt-Passwall/openwrt-passwall2/releases',

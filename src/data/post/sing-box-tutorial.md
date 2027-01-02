@@ -41,21 +41,21 @@ sing-box 官方提供全平台客户端下载，官网下载地址：[https://si
 
 ### GitHub 官方下载
 
-sing-box GitHub 仓库下载地址：[https://github.com/SagerNet/sing-box/releases](https://github.com/SagerNet/sing-box/releases)，新手建议下载稳定版本（标记为 `Latest` 的版本）。当前最新稳定版为 **v1.14.12**。
+sing-box GitHub 仓库下载地址：[https://github.com/SagerNet/sing-box/releases](https://github.com/SagerNet/sing-box/releases)，新手建议下载稳定版本（标记为 `Latest` 的版本）。当前最新稳定版为 **v1.14.13**。
 
 ### 全平台下载表格
 
 | 操作系统     | 最新版文件名                         | 下载地址                                                                                                                 | 说明                               |
 | ------------ | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------ | ---------------------------------- |
-| Windows      | sing-box-1.14.12-windows-amd64.zip   | [下载 Windows x64](https://github.com/SagerNet/sing-box/releases/download/v1.14.12/sing-box-1.14.12-windows-amd64.zip)   | Windows 10+ x64 压缩包（含 GUI）   |
-| Windows      | sing-box-1.14.12-windows-386.zip     | [下载 Windows x86](https://github.com/SagerNet/sing-box/releases/download/v1.14.12/sing-box-1.14.12-windows-386.zip)     | Windows 10+ x86 压缩包             |
-| Windows      | sing-box-1.14.12-windows-arm64.zip   | [下载 Windows ARM64](https://github.com/SagerNet/sing-box/releases/download/v1.14.12/sing-box-1.14.12-windows-arm64.zip) | Windows ARM64 压缩包               |
-| macOS        | sing-box-1.14.12-darwin-arm64.tar.gz | [下载 macOS ARM64](https://github.com/SagerNet/sing-box/releases/download/v1.14.12/sing-box-1.14.12-darwin-arm64.tar.gz) | macOS 11+ Apple Silicon 安装包     |
-| macOS        | sing-box-1.14.12-darwin-amd64.tar.gz | [下载 macOS x64](https://github.com/SagerNet/sing-box/releases/download/v1.14.12/sing-box-1.14.12-darwin-amd64.tar.gz)   | macOS Intel 芯片安装包             |
-| Android      | SFA-1.14.12-arm64-v8a.apk            | [下载 Android ARM64](https://github.com/SagerNet/sing-box/releases/download/v1.14.12/SFA-1.14.12-arm64-v8a.apk)          | Android 5.0+ ARM64 设备            |
-| Android      | SFA-1.14.12-universal.apk            | [下载 Android 通用](https://github.com/SagerNet/sing-box/releases/download/v1.14.12/SFA-1.14.12-universal.apk)           | Android 5.0+ 通用安装包            |
+| Windows      | sing-box-1.14.13-windows-amd64.zip   | [下载 Windows x64](https://github.com/SagerNet/sing-box/releases/download/v1.14.13/sing-box-1.14.13-windows-amd64.zip)   | Windows 10+ x64 压缩包（含 GUI）   |
+| Windows      | sing-box-1.14.13-windows-386.zip     | [下载 Windows x86](https://github.com/SagerNet/sing-box/releases/download/v1.14.13/sing-box-1.14.13-windows-386.zip)     | Windows 10+ x86 压缩包             |
+| Windows      | sing-box-1.14.13-windows-arm64.zip   | [下载 Windows ARM64](https://github.com/SagerNet/sing-box/releases/download/v1.14.13/sing-box-1.14.13-windows-arm64.zip) | Windows ARM64 压缩包               |
+| macOS        | sing-box-1.14.13-darwin-arm64.tar.gz | [下载 macOS ARM64](https://github.com/SagerNet/sing-box/releases/download/v1.14.13/sing-box-1.14.13-darwin-arm64.tar.gz) | macOS 11+ Apple Silicon 安装包     |
+| macOS        | sing-box-1.14.13-darwin-amd64.tar.gz | [下载 macOS x64](https://github.com/SagerNet/sing-box/releases/download/v1.14.13/sing-box-1.14.13-darwin-amd64.tar.gz)   | macOS Intel 芯片安装包             |
+| Android      | SFA-1.14.13-arm64-v8a.apk            | [下载 Android ARM64](https://github.com/SagerNet/sing-box/releases/download/v1.14.13/SFA-1.14.13-arm64-v8a.apk)          | Android 5.0+ ARM64 设备            |
+| Android      | SFA-1.14.13-universal.apk            | [下载 Android 通用](https://github.com/SagerNet/sing-box/releases/download/v1.14.13/SFA-1.14.13-universal.apk)           | Android 5.0+ 通用安装包            |
 | iOS / iPadOS | App Store                            | [App Store 下载](https://apps.apple.com/us/app/sing-box-mt/id6785326793)                                                 | 国区暂无，需非大陆区 Apple ID 下载 |
-| Linux        | sing-box_1.14.12_linux_amd64.deb     | [下载 Linux DEB x64](https://github.com/SagerNet/sing-box/releases/download/v1.14.12/sing-box_1.14.12_linux_amd64.deb)   | Debian/Ubuntu 系统安装包           |
+| Linux        | sing-box_1.14.13_linux_amd64.deb     | [下载 Linux DEB x64](https://github.com/SagerNet/sing-box/releases/download/v1.14.13/sing-box_1.14.13_linux_amd64.deb)   | Debian/Ubuntu 系统安装包           |
 
 > **iOS 用户注意**：sing-box 是 iOS 平台上少有的免费客户端，支持 iOS、iPadOS、macOS 和 Apple TV。需使用非大陆区 Apple ID（美区/港区等）从 App Store 下载。
 
@@ -68,7 +68,7 @@ sing-box GitHub 仓库下载地址：[https://github.com/SagerNet/sing-box/relea
 
 ### 第一步：下载并安装
 
-1. 下载 `sing-box-1.14.12-windows-amd64.zip` 压缩包
+1. 下载 `sing-box-1.14.13-windows-amd64.zip` 压缩包
 1. **必须解压到文件夹**后再运行（直接双击压缩包内的 exe 会导致后续步骤失败）
 1. 备注：此版本要求 CPU 至少为 64 位
 

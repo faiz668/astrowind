@@ -20,6 +20,15 @@ export interface UpdateEntry {
 
 export const UPDATE_LOG: UpdateEntry[] = [
   {
+    date: '2027-01-02',
+    category: '客户端版本',
+    target: 'sing-box / Hiddify / PassWall2',
+    result:
+      '上游复查：sing-box 更新至 v1.14.13、Hiddify 更新至 v6.5.0、PassWall2 更新至 27.1.1-1，新直链逐个实测可达；其余客户端无新稳定版。',
+    source: 'GitHub 上游实查',
+    href: '/clients/download/',
+  },
+  {
     date: '2026-12-31',
     category: '价格',
     target: '腾讯云轻量',
